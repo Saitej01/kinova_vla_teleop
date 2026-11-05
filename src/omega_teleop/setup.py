@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'omega_tcp_reader = omega_teleop.omega_tcp_reader:main'
+            'omega_tcp_reader = omega_teleop.omega_tcp_reader:main',
+            'omega_position_teleop = omega_teleop.omega_position_teleop:main',
         ],
     },
 )

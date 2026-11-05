@@ -1,2 +1,3 @@
 [console_scripts]
+omega_position_teleop = omega_teleop.omega_position_teleop:main
 omega_tcp_reader = omega_teleop.omega_tcp_reader:main
