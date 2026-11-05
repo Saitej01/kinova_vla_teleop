@@ -1,0 +1,22 @@
+{
+  "package_name": "controller_manager_msgs",
+  "non_idl_tuples": [
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/ControllerState.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/ChainConnection.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/HardwareComponentState.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/HardwareInterface.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/NamedLifecycleState.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:msg/ControllerManagerActivity.msg",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ConfigureController.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ListControllers.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ListControllerTypes.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ListHardwareComponents.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ListHardwareInterfaces.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/LoadController.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/ReloadControllerLibraries.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/SetHardwareComponentState.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/SwitchController.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/UnloadController.srv",
+    "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager_msgs:srv/CleanupController.srv"
+  ]
+}

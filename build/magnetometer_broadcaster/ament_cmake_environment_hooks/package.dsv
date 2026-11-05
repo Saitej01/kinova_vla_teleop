@@ -1,0 +1,4 @@
+source;share/magnetometer_broadcaster/local_setup.bash
+source;share/magnetometer_broadcaster/local_setup.dsv
+source;share/magnetometer_broadcaster/local_setup.sh
+source;share/magnetometer_broadcaster/local_setup.zsh

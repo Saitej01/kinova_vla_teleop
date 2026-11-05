@@ -1,0 +1,10 @@
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/uninstall.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/kortex_driver_uninstall.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/kortex_driver.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/test.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/edit_cache.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/rebuild_cache.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/list_install_components.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/install.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/install/local.dir
+/home/simhatel-user/kinova_vla_teleop/build/kortex_driver/CMakeFiles/install/strip.dir

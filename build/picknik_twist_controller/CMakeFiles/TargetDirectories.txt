@@ -1,0 +1,10 @@
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/uninstall.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/picknik_twist_controller_uninstall.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/picknik_twist_controller.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/test.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/edit_cache.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/rebuild_cache.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/list_install_components.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/install.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/install/local.dir
+/home/simhatel-user/kinova_vla_teleop/build/picknik_twist_controller/CMakeFiles/install/strip.dir

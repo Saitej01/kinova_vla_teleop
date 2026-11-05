@@ -1,0 +1,36 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found launch_testing_ament_cmake: 3.4.12 (/opt/ros/jazzy/share/launch_testing_ament_cmake/cmake)
+-- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+-- Found PythonExtra: /usr/bin/python3  
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control_tests
+-- Install configuration: "Release"
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/ament_index/resource_index/package_run_dependencies/gz_ros2_control_tests
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/ament_index/resource_index/parent_prefix_path/gz_ros2_control_tests
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/environment/ament_prefix_path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/environment/ament_prefix_path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/environment/path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/environment/path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/local_setup.bash
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/local_setup.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/local_setup.zsh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/package.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/ament_index/resource_index/packages/gz_ros2_control_tests
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/cmake/gz_ros2_control_testsConfig.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/cmake/gz_ros2_control_testsConfig-version.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_tests/share/gz_ros2_control_tests/package.xml

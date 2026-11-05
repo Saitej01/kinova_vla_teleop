@@ -1,0 +1,129 @@
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual std::vector<std::shared_ptr<hardware_interface::CommandInterface> > pid_controller::PidController::[01;32m[Kon_export_reference_interfaces_list[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:391:31:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  391 |       [01;35m[Kcmd_interface->set_value(std::numeric_limits<double>::quiet_NaN())[m[K;
+      |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface_base.hpp:27[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/chainable_controller_interface.hpp:23[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/include/pid_controller/pid_controller.hpp:29[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:18[m[K:
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual std::vector<std::shared_ptr<hardware_interface::StateInterface> > pid_controller::PidController::[01;32m[Kon_export_state_interfaces_list[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:413:33:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  413 |       [01;35m[Kstate_interface->set_value(std::numeric_limits<double>::quiet_NaN())[m[K;
+      |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual controller_interface::CallbackReturn pid_controller::PidController::[01;32m[Kon_activate[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:446:29:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  446 |     [01;35m[Kref_interface->set_value(std::numeric_limits<double>::quiet_NaN())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:450:31:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  450 |     [01;35m[Kstate_interface->set_value(std::numeric_limits<double>::quiet_NaN())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:465:65:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  465 |             [01;35m[Kordered_exported_reference_interfaces_[i]->set_value(state.values[i])[m[K;
+      |             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:471:72:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  471 |             [01;35m[Kordered_exported_reference_interfaces_[dof_ + i]->set_value(state.values_dot[i])[m[K;
+      |             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:483:63:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  483 |           [01;35m[Kordered_exported_reference_interfaces_[i]->set_value(state_interface_value_op.value())[m[K;
+      |           [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual controller_interface::return_type pid_controller::PidController::[01;32m[Kupdate_reference_from_subscribers[m[K(const rclcpp::Time&, const rclcpp::Duration&)[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:536:59:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  536 |       [01;35m[Kordered_exported_reference_interfaces_[i]->set_value(current_ref_.values[i])[m[K;
+      |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:541:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  541 |         [01;35m[Kordered_exported_reference_interfaces_[dof_ + i]->set_value(current_ref_.values_dot[i])[m[K;
+      |         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual controller_interface::return_type pid_controller::PidController::[01;32m[Kupdate_and_write_commands[m[K(const rclcpp::Time&, const rclcpp::Duration&)[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/src/pid_controller.cpp:593:53:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  593 |     [01;35m[Kordered_exported_state_interfaces_[i]->set_value(measured_state_values_[i])[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:[m[K In member function ‘[01m[Kvirtual void PidControllerDualInterfaceTest_test_chained_feedforward_with_gain_dual_interface_Test::[01;32m[KTestBody[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:87:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+   87 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[0]->set_value([m[K
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+   88 | [01;35m[K    get_joint1_reference_position())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K                                
+In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:25[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.hpp:32[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:16[m[K:
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:89:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+   89 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[1]->set_value([m[K
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+   90 | [01;35m[K    get_joint2_reference_position())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K                                
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:91:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+   91 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[2]->set_value([m[K
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+   92 | [01;35m[K    get_joint1_reference_velocity())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K                                
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller_dual_interface.cpp:93:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+   93 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[3]->set_value([m[K
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+   94 | [01;35m[K    get_joint2_reference_velocity())[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K                                
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual void PidControllerTest_test_update_logic_chainable_not_use_subscriber_update_Test::[01;32m[KTestBody[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:467:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  467 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[0]->set_value(ref_interface_value)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:25[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.hpp:32[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:18[m[K:
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual void PidControllerTest_test_update_logic_angle_wraparound_off_Test::[01;32m[KTestBody[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:517:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  517 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[0]->set_value(10.0)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:[m[K In member function ‘[01m[Kvirtual void PidControllerTest_test_update_logic_angle_wraparound_on_Test::[01;32m[KTestBody[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/pid_controller/test/test_pid_controller.cpp:555:68:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  555 |   [01;35m[Kcontroller_->ordered_exported_reference_interfaces_[0]->set_value(10.0)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K

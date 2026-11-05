@@ -1,0 +1,16 @@
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/lib/ros_gz_image/image_bridge
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/package_run_dependencies/ros_gz_image
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/parent_prefix_path/ros_gz_image
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/ament_prefix_path.sh
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/ament_prefix_path.dsv
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/path.sh
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/path.dsv
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.bash
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.sh
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.zsh
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.dsv
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/package.dsv
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/packages/ros_gz_image
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/cmake/ros_gz_imageConfig.cmake
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/cmake/ros_gz_imageConfig-version.cmake
+/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/package.xml

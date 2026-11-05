@@ -1,0 +1,142 @@
+-- Found ros2_control_cmake: 0.4.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+-- Compiler warnings enabled for GNU
+-- Performing Test COMPILER_SUPPORTS_CXX20
+-- Performing Test COMPILER_SUPPORTS_CXX20 - Success
+-- Performing Test COMPILER_SUPPORTS_CXX17
+-- Performing Test COMPILER_SUPPORTS_CXX17 - Success
+-- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found controller_interface: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake)
+-- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_cyclonedds_cpp: 2.2.4 (/opt/ros/jazzy/share/rmw_cyclonedds_cpp/cmake)
+-- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found filters: 2.2.2 (/opt/ros/jazzy/share/filters/cmake)
+-- Found generate_parameter_library: 1.3.1 (/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library/share/generate_parameter_library/cmake)
+-- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+-- Found tf2: 0.36.23 (/opt/ros/jazzy/share/tf2/cmake)
+-- Found tf2_ros: 0.36.23 (/opt/ros/jazzy/share/tf2_ros/cmake)
+-- Found tf2_geometry_msgs: 0.36.23 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)
+-- Found eigen3_cmake_module: 0.3.1 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found ament_cmake_gmock: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gmock/cmake)
+-- Found controller_manager: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake)
+-- Found ros2_control_test_assets: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/share/ros2_control_test_assets/cmake)
+-- Found gmock sources under '/opt/ros/jazzy/src/gmock_vendor': C++ tests using 'Google Mock' will be built
+-- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/force_torque_sensor_broadcaster
+[  4%] [34m[1mRunning `/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin/generate_parameter_library_cpp /home/simhatel-user/kinova_vla_teleop/build/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster_parameters.hpp /home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster_parameters.yaml `[0m
+[  9%] [34m[1mRunning `/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin/generate_parameter_library_cpp /home/simhatel-user/kinova_vla_teleop/build/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/wrench_transformer_parameters.hpp /home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/wrench_transformer_parameters.yaml `[0m
+[ 19%] Built target gmock_main
+[ 33%] Built target gmock
+[ 42%] Built target dummy_filter
+[ 42%] Built target wrench_transformer_parameters
+[ 47%] [32mBuilding CXX object CMakeFiles/wrench_transformer.dir/src/wrench_transformer.cpp.o[0m
+[ 47%] Built target force_torque_sensor_broadcaster_parameters
+[ 52%] [32mBuilding CXX object CMakeFiles/force_torque_sensor_broadcaster.dir/src/force_torque_sensor_broadcaster.cpp.o[0m
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:[m[K In member function ‘[01m[Kvirtual std::vector<std::shared_ptr<hardware_interface::StateInterface> > force_torque_sensor_broadcaster::ForceTorqueSensorBroadcaster::[01;32m[Kon_export_state_interfaces_list[m[K()[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:247:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  247 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.force.x)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface_base.hpp:27[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/chainable_controller_interface.hpp:23[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster.hpp:26[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:19[m[K:
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:253:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  253 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.force.y)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:259:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  259 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.force.z)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:265:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  265 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.torque.x)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:271:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  271 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.torque.y)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster.cpp:277:18:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  277 |     [01;35m[Ksi->set_value(wrench_raw_.wrench.torque.z)[m[K;
+      |     [01;35m[K~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[ 57%] [32m[1mLinking CXX shared library libwrench_transformer.so[0m
+[ 57%] Built target wrench_transformer
+[ 61%] [32mBuilding CXX object CMakeFiles/wrench_transformer_node.dir/src/wrench_transformer_main.cpp.o[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/test_wrench_transformer.dir/test/test_wrench_transformer.cpp.o[0m
+[ 71%] [32m[1mLinking CXX shared library libforce_torque_sensor_broadcaster.so[0m
+[ 71%] Built target force_torque_sensor_broadcaster
+[ 80%] [32m[1mLinking CXX executable test_load_force_torque_sensor_broadcaster[0m
+[ 80%] [32mBuilding CXX object CMakeFiles/test_force_torque_sensor_broadcaster.dir/test/test_force_torque_sensor_broadcaster.cpp.o[0m
+[ 85%] Built target test_load_force_torque_sensor_broadcaster
+[ 90%] [32m[1mLinking CXX executable wrench_transformer_node[0m
+[ 90%] Built target wrench_transformer_node
+[ 95%] [32m[1mLinking CXX executable test_wrench_transformer[0m
+[ 95%] Built target test_wrench_transformer
+[100%] [32m[1mLinking CXX executable test_force_torque_sensor_broadcaster[0m
+[100%] Built target test_force_torque_sensor_broadcaster
+-- Install configuration: "Release"
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster_parameters.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/wrench_transformer_parameters.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster_parameters.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/wrench_transformer_parameters.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/libdummy_filter.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/test/dummy_filter_plugin.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster/wrench_transformer.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster/force_torque_sensor_broadcaster.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/libforce_torque_sensor_broadcaster.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/libforce_torque_sensor_broadcaster.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/libwrench_transformer.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/libwrench_transformer.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/force_torque_sensor_broadcaster/wrench_transformer_node
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/lib/force_torque_sensor_broadcaster/wrench_transformer_node" to ""
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/library_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/library_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/ament_index/resource_index/package_run_dependencies/force_torque_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/ament_index/resource_index/parent_prefix_path/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/ament_prefix_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/environment/path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/local_setup.bash
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/local_setup.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/local_setup.zsh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/package.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/ament_index/resource_index/packages/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/ament_index/resource_index/controller_interface__pluginlib__plugin/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/ament_index/resource_index/filters__pluginlib__plugin/force_torque_sensor_broadcaster
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/export_force_torque_sensor_broadcasterExport.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/export_force_torque_sensor_broadcasterExport-release.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/force_torque_sensor_broadcasterConfig.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/cmake/force_torque_sensor_broadcasterConfig-version.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/force_torque_sensor_broadcaster/share/force_torque_sensor_broadcaster/package.xml

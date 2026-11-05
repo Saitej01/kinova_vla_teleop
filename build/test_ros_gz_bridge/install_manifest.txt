@@ -1,0 +1,15 @@
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/ament_index/resource_index/package_run_dependencies/test_ros_gz_bridge
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/ament_index/resource_index/parent_prefix_path/test_ros_gz_bridge
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/environment/ament_prefix_path.sh
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/environment/ament_prefix_path.dsv
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/environment/path.sh
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/environment/path.dsv
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/local_setup.bash
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/local_setup.sh
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/local_setup.zsh
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/local_setup.dsv
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/package.dsv
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/ament_index/resource_index/packages/test_ros_gz_bridge
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/cmake/test_ros_gz_bridgeConfig.cmake
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/cmake/test_ros_gz_bridgeConfig-version.cmake
+/home/simhatel-user/kinova_vla_teleop/install/test_ros_gz_bridge/share/test_ros_gz_bridge/package.xml

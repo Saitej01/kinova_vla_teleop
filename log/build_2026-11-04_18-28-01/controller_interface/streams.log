@@ -1,0 +1,181 @@
+[0.014s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/controller_interface
+[0.062s] -- The CXX compiler identification is GNU 13.3.0
+[0.077s] -- Detecting CXX compiler ABI info
+[0.161s] -- Detecting CXX compiler ABI info - done
+[0.168s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.168s] -- Detecting CXX compile features
+[0.169s] -- Detecting CXX compile features - done
+[0.169s] -- Found ros2_control_cmake: 1.0.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+[0.169s] -- Compiler warnings enabled for GNU
+[0.169s] -- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+[0.171s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.271s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.335s] -- Found hardware_interface: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/share/hardware_interface/cmake)
+[0.365s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.372s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.381s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.391s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.522s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.524s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.569s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.582s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.605s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.687s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+[0.827s] -- Found ament_cmake_gmock: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gmock/cmake)
+[0.830s] -- Found gmock sources under '/opt/ros/jazzy/src/gmock_vendor': C++ tests using 'Google Mock' will be built
+[0.867s] -- The C compiler identification is GNU 13.3.0
+[0.879s] -- Detecting C compiler ABI info
+[0.950s] -- Detecting C compiler ABI info - done
+[0.959s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.959s] -- Detecting C compile features
+[0.959s] -- Detecting C compile features - done
+[0.963s] -- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+[0.964s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[1.065s] -- Configuring done (1.0s)
+[1.257s] -- Generating done (0.2s)
+[1.289s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/controller_interface
+[1.314s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/controller_interface
+[1.315s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/controller_interface -- -j32 -l32
+[1.357s] [ 10%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/src/gmock-all.cc.o[0m
+[1.357s] [ 10%] [34m[1mGenerating controller_interface/version.h[0m
+[1.357s] [ 10%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/opt/ros/jazzy/src/gtest_vendor/src/gtest-all.cc.o[0m
+[1.357s] [ 10%] [32mBuilding CXX object gmock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o[0m
+[1.372s] [ 10%] Built target ament_generate_version_header__controller_interface
+[1.390s] [ 18%] [32mBuilding CXX object CMakeFiles/controller_interface.dir/src/controller_interface_base.cpp.o[0m
+[1.391s] [ 18%] [32mBuilding CXX object CMakeFiles/controller_interface.dir/src/controller_interface.cpp.o[0m
+[1.391s] [ 18%] [32mBuilding CXX object CMakeFiles/controller_interface.dir/src/chainable_controller_interface.cpp.o[0m
+[2.504s] [ 21%] [32m[1mLinking CXX static library libgmock_main.a[0m
+[2.554s] [ 21%] Built target gmock_main
+[7.925s] [ 23%] [32m[1mLinking CXX shared library libcontroller_interface.so[0m
+[8.080s] [ 23%] Built target controller_interface
+[9.720s] [ 26%] [32m[1mLinking CXX static library libgmock.a[0m
+[9.776s] [ 26%] Built target gmock
+[9.791s] [ 28%] [32mBuilding CXX object CMakeFiles/test_controller_interface.dir/test/test_controller_interface.cpp.o[0m
+[9.791s] [ 34%] [32mBuilding CXX object CMakeFiles/test_gps_sensor.dir/test/test_gps_sensor.cpp.o[0m
+[9.791s] [ 34%] [32mBuilding CXX object CMakeFiles/test_semantic_component_interface.dir/test/test_semantic_component_interface.cpp.o[0m
+[9.792s] [ 42%] [32mBuilding CXX object CMakeFiles/test_semantic_component_command_interface.dir/test/test_semantic_component_command_interface.cpp.o[0m
+[9.792s] [ 42%] [32mBuilding CXX object CMakeFiles/test_range_sensor.dir/test/test_range_sensor.cpp.o[0m
+[9.792s] [ 42%] [32mBuilding CXX object CMakeFiles/test_controller_with_options.dir/test/test_controller_with_options.cpp.o[0m
+[9.792s] [ 44%] [32mBuilding CXX object CMakeFiles/test_chainable_controller_interface.dir/test/test_chainable_controller_interface.cpp.o[0m
+[9.793s] [ 47%] [32mBuilding CXX object CMakeFiles/test_test_utils.dir/test/test_test_utils.cpp.o[0m
+[9.793s] [ 52%] [32mBuilding CXX object CMakeFiles/test_imu_sensor.dir/test/test_imu_sensor.cpp.o[0m
+[9.793s] [ 52%] [32mBuilding CXX object CMakeFiles/test_magnetic_field_sensor.dir/test/test_magnetic_field_sensor.cpp.o[0m
+[9.793s] [ 55%] [32mBuilding CXX object CMakeFiles/test_pose_sensor.dir/test/test_pose_sensor.cpp.o[0m
+[9.793s] [ 57%] [32mBuilding CXX object CMakeFiles/test_force_torque_sensor.dir/test/test_force_torque_sensor.cpp.o[0m
+[9.793s] [ 60%] [32mBuilding CXX object CMakeFiles/test_controller_tf_prefix.dir/test/test_controller_tf_prefix.cpp.o[0m
+[9.795s] [ 63%] [32mBuilding CXX object CMakeFiles/test_led_rgb_device.dir/test/test_led_rgb_device.cpp.o[0m
+[11.630s] [ 65%] [32m[1mLinking CXX executable test_controller_tf_prefix[0m
+[12.865s] [ 65%] Built target test_controller_tf_prefix
+[16.312s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:[m[K In member function ‘[01m[Kvirtual void ChainableControllerInterfaceTest_export_state_interfaces_list_only_Test::[01;32m[KTestBody[m[K()[m[K’:
+[16.315s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:96:16:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+[16.315s]    95 |   [01;35m[Kcontroller.exported_state_interfaces_.at("testable_chainable_controller/test_state_ptr")[m[K
+[16.315s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.315s]    96 | [01;35m[K    ->set_value(EXPORTED_STATE_INTERFACE_VALUE)[m[K;
+[16.315s]       |     [01;35m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.316s] In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/include/controller_interface/controller_interface_base.hpp:27[m[K,
+[16.316s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/include/controller_interface/chainable_controller_interface.hpp:23[m[K,
+[16.316s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.hpp:23[m[K,
+[16.316s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:15[m[K:
+[16.318s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+[16.318s]   519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+[16.318s]       |                      [01;36m[K^~~~~~~~~[m[K
+[16.318s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:[m[K In member function ‘[01m[Kvirtual void ChainableControllerInterfaceTest_export_state_interfaces_list_plus_legacy_Test::[01;32m[KTestBody[m[K()[m[K’:
+[16.319s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:139:16:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+[16.319s]   138 |   [01;35m[Kcontroller.exported_state_interfaces_.at("testable_chainable_controller/test_state_ptr")[m[K
+[16.319s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.319s]   139 | [01;35m[K    ->set_value(EXPORTED_STATE_INTERFACE_VALUE)[m[K;
+[16.319s]       |     [01;35m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.319s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+[16.319s]   519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+[16.319s]       |                      [01;36m[K^~~~~~~~~[m[K
+[16.339s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:[m[K In member function ‘[01m[Kvirtual void ChainableControllerInterfaceTest_export_reference_interfaces_list_only_Test::[01;32m[KTestBody[m[K()[m[K’:
+[16.339s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:208:16:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+[16.339s]   207 |   [01;35m[Kcontroller.exported_reference_interfaces_.at("testable_chainable_controller/test_itf_ptr")[m[K
+[16.339s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.339s]   208 | [01;35m[K    ->set_value(INTERFACE_VALUE)[m[K;
+[16.339s]       |     [01;35m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~~[m[K
+[16.339s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+[16.339s]   519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+[16.339s]       |                      [01;36m[K^~~~~~~~~[m[K
+[16.359s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:[m[K In member function ‘[01m[Kvirtual void ChainableControllerInterfaceTest_export_reference_interfaces_list_plus_legacy_Test::[01;32m[KTestBody[m[K()[m[K’:
+[16.363s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_interface/test/test_chainable_controller_interface.cpp:251:16:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::Handle::[01;32m[Kset_value[m[K(const T&) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+[16.363s]   250 |   [01;35m[Kcontroller.exported_reference_interfaces_.at("testable_chainable_controller/test_itf_ptr")[m[K
+[16.363s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[16.363s]   251 | [01;35m[K    ->set_value(INTERFACE_VALUE)[m[K;
+[16.363s]       |     [01;35m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~~[m[K
+[16.363s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/handle.hpp:519:22:[m[K [01;36m[Knote: [m[Kdeclared here
+[16.364s]   519 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value)
+[16.364s]       |                      [01;36m[K^~~~~~~~~[m[K
+[18.191s] [ 68%] [32m[1mLinking CXX executable test_semantic_component_command_interface[0m
+[18.474s] [ 71%] [32m[1mLinking CXX executable test_force_torque_sensor[0m
+[18.841s] [ 71%] Built target test_semantic_component_command_interface
+[19.063s] [ 71%] Built target test_force_torque_sensor
+[19.084s] [ 73%] [32m[1mLinking CXX executable test_semantic_component_interface[0m
+[19.269s] [ 76%] [32m[1mLinking CXX executable test_led_rgb_device[0m
+[19.547s] [ 76%] Built target test_semantic_component_interface
+[19.558s] [ 78%] [32m[1mLinking CXX executable test_controller_interface[0m
+[19.767s] [ 78%] Built target test_led_rgb_device
+[19.790s] [ 78%] Built target test_controller_interface
+[19.950s] [ 81%] [32m[1mLinking CXX executable test_magnetic_field_sensor[0m
+[20.018s] [ 84%] [32m[1mLinking CXX executable test_pose_sensor[0m
+[20.165s] [ 84%] Built target test_magnetic_field_sensor
+[20.222s] [ 84%] Built target test_pose_sensor
+[20.889s] [ 86%] [32m[1mLinking CXX executable test_test_utils[0m
+[21.109s] [ 86%] Built target test_test_utils
+[21.132s] [ 89%] [32m[1mLinking CXX executable test_imu_sensor[0m
+[21.316s] [ 92%] [32m[1mLinking CXX executable test_controller_with_options[0m
+[21.353s] [ 92%] Built target test_imu_sensor
+[21.543s] [ 92%] Built target test_controller_with_options
+[21.853s] [ 94%] [32m[1mLinking CXX executable test_gps_sensor[0m
+[22.053s] [ 94%] Built target test_gps_sensor
+[22.288s] [ 97%] [32m[1mLinking CXX executable test_chainable_controller_interface[0m
+[22.569s] [ 97%] Built target test_chainable_controller_interface
+[22.939s] [100%] [32m[1mLinking CXX executable test_range_sensor[0m
+[23.160s] [100%] Built target test_range_sensor
+[23.200s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/controller_interface -- -j32 -l32
+[23.229s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/controller_interface
+[23.238s] -- Install configuration: "Release"
+[23.238s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface
+[23.238s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface
+[23.238s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/chainable_controller_interface.hpp
+[23.238s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/tf_prefix.hpp
+[23.238s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface_params.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/helpers.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface_base.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/test_utils.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/semantic_component_interface.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/imu_sensor.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/magnetic_field_sensor.hpp
+[23.239s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/force_torque_sensor.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/pose_sensor.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/gps_sensor.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/range_sensor.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/led_rgb_device.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/semantic_components/semantic_component_command_interface.hpp
+[23.240s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib/libcontroller_interface.so
+[23.241s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib/libcontroller_interface.so" to ""
+[23.241s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/library_path.sh
+[23.242s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/library_path.dsv
+[23.242s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/ament_index/resource_index/package_run_dependencies/controller_interface
+[23.242s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/ament_index/resource_index/parent_prefix_path/controller_interface
+[23.243s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/ament_prefix_path.sh
+[23.243s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/ament_prefix_path.dsv
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/path.sh
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/environment/path.dsv
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/local_setup.bash
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/local_setup.sh
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/local_setup.zsh
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/local_setup.dsv
+[23.244s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/package.dsv
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/ament_index/resource_index/packages/controller_interface
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/export_controller_interfaceExport.cmake
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/export_controller_interfaceExport-release.cmake
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/ament_cmake_export_targets-extras.cmake
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/ament_cmake_export_dependencies-extras.cmake
+[23.245s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/controller_interfaceConfig.cmake
+[23.246s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake/controller_interfaceConfig-version.cmake
+[23.246s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/package.xml
+[23.246s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/version.h
+[23.259s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/controller_interface' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/controller_interface

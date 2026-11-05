@@ -1,0 +1,348 @@
+-- Found ros2_control_cmake: 0.4.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+-- Compiler warnings enabled for GNU
+-- Performing Test COMPILER_SUPPORTS_CXX20
+-- Performing Test COMPILER_SUPPORTS_CXX20 - Success
+-- Performing Test COMPILER_SUPPORTS_CXX17
+-- Performing Test COMPILER_SUPPORTS_CXX17 - Success
+-- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+-- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found gz_sim_vendor: 0.0.13 (/opt/ros/jazzy/share/gz_sim_vendor/cmake)
+-- Looking for gz-sim8 -- found version 8.15.0
+-- Searching for dependencies of gz-sim8
+-- Looking for sdformat14 -- found version 14.9.0
+-- Searching for dependencies of sdformat14
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 10.0.0
+-- Looking for gz-math7 -- found version 7.7.0
+-- Searching for dependencies of gz-math7
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for dependencies of gz-utils2
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for dependencies of gz-utils2
+-- Searching for <gz-utils2> component [cli]
+-- Looking for gz-utils2-cli -- found version 2.2.1
+-- Searching for dependencies of gz-utils2-cli
+-- Looking for gz-plugin2 -- found version 2.0.4
+-- Searching for dependencies of gz-plugin2
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for <gz-plugin2> component [loader]
+-- Looking for gz-plugin2-loader -- found version 2.0.4
+-- Searching for dependencies of gz-plugin2-loader
+-- Searching for <gz-plugin2> component [register]
+-- Looking for gz-plugin2-register -- found version 2.0.4
+-- Searching for dependencies of gz-plugin2-register
+-- Looking for gz-transport13 -- found version 13.6.0
+-- Searching for dependencies of gz-transport13
+-- Config-file not installed for ZeroMQ -- checking for pkg-config
+-- Checking for module 'libzmq >= 4'
+--   Found libzmq, version 4.3.5
+-- Checking for module 'uuid'
+--   Found uuid, version 2.39.3
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Searching for dependencies of gz-msgs10
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for gz-math7 -- found version 7.7.0
+-- Searching for <gz-transport13> component [log]
+-- Looking for gz-transport13-log -- found version 13.6.0
+-- Searching for dependencies of gz-transport13-log
+-- Searching for <gz-transport13> component [parameters]
+-- Looking for gz-transport13-parameters -- found version 13.6.0
+-- Searching for dependencies of gz-transport13-parameters
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Looking for gz-common5 -- found version 5.9.0
+-- Searching for dependencies of gz-common5
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Searching for <gz-common5> component [av]
+-- Looking for gz-common5-av -- found version 5.9.0
+-- Searching for dependencies of gz-common5-av
+-- Checking for module 'libswscale'
+--   Found libswscale, version 7.5.100
+-- Checking for module 'libavdevice >= 56.4.100'
+--   Found libavdevice, version 60.3.100
+-- Checking for module 'libavformat'
+--   Found libavformat, version 60.16.100
+-- Checking for module 'libavcodec'
+--   Found libavcodec, version 60.31.102
+-- Checking for module 'libavutil'
+--   Found libavutil, version 58.29.100
+-- Searching for <gz-common5> component [events]
+-- Looking for gz-common5-events -- found version 5.9.0
+-- Searching for dependencies of gz-common5-events
+-- Looking for gz-math7 -- found version 7.7.0
+-- Searching for <gz-common5> component [graphics]
+-- Looking for gz-common5-graphics -- found version 5.9.0
+-- Searching for dependencies of gz-common5-graphics
+-- Looking for gz-math7 -- found version 7.7.0
+-- Searching for <gz-common5> component [io]
+-- Looking for gz-common5-io -- found version 5.9.0
+-- Searching for dependencies of gz-common5-io
+-- Searching for <gz-common5> component [profiler]
+-- Looking for gz-common5-profiler -- found version 5.9.0
+-- Searching for dependencies of gz-common5-profiler
+-- Looking for gz-fuel_tools9 -- found version 9.1.1
+-- Searching for dependencies of gz-fuel_tools9
+-- Checking for module 'jsoncpp'
+--   Found jsoncpp, version 1.9.5
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.5
+-- Checking for module 'libzip'
+--   Found libzip, version 1.7.3
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for gz-common5 -- found version 5.9.0
+-- Searching for dependencies of gz-common5
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Searching for <gz-common5> component [testing]
+-- Looking for gz-common5-testing -- found version 5.9.0
+-- Searching for dependencies of gz-common5-testing
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Looking for gz-gui8 -- found version 8.4.0
+-- Searching for dependencies of gz-gui8
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-common5 -- found version 5.9.0
+-- Looking for gz-plugin2 -- found version 2.0.4
+-- Looking for gz-transport13 -- found version 13.6.0
+-- Looking for gz-rendering8 -- found version 8.3.0
+-- Searching for dependencies of gz-rendering8
+-- Looking for gz-math7 -- found version 7.7.0
+-- Searching for dependencies of gz-math7
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for <gz-math7> component [eigen3]
+-- Looking for gz-math7-eigen3 -- found version 7.7.0
+-- Searching for dependencies of gz-math7-eigen3
+-- Looking for gz-common5 -- found version 5.9.0
+-- Searching for dependencies of gz-common5
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Searching for <gz-common5> component [graphics]
+-- Searching for <gz-common5> component [events]
+-- Searching for <gz-common5> component [geospatial]
+-- Looking for gz-common5-geospatial -- found version 5.9.0
+-- Searching for dependencies of gz-common5-geospatial
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-common5 -- found version 5.9.0
+-- Looking for gz-plugin2 -- found version 2.0.4
+-- Searching for dependencies of gz-plugin2
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for <gz-plugin2> component [all]
+-- Looking for all libraries of gz-plugin2 -- found version 2.0.4
+-- Looking for gz-plugin2 -- found version 2.0.4
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Looking for gz-physics7 -- found version 7.9.0
+-- Searching for dependencies of gz-physics7
+-- Looking for gz-common5 -- found version 5.9.0
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-plugin2 -- found version 2.0.4
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Searching for <gz-physics7> component [heightmap]
+-- Looking for gz-physics7-heightmap -- found version 7.9.0
+-- Searching for dependencies of gz-physics7-heightmap
+-- Looking for gz-common5 -- found version 5.9.0
+-- Searching for <gz-physics7> component [mesh]
+-- Looking for gz-physics7-mesh -- found version 7.9.0
+-- Searching for dependencies of gz-physics7-mesh
+-- Looking for gz-common5 -- found version 5.9.0
+-- Searching for <gz-physics7> component [sdf]
+-- Looking for gz-physics7-sdf -- found version 7.9.0
+-- Searching for dependencies of gz-physics7-sdf
+-- Looking for sdformat14 -- found version 14.9.0
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-common5 -- found version 5.9.0
+-- Looking for gz-transport13 -- found version 13.6.0
+-- Looking for gz-rendering8 -- found version 8.3.0
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Looking for sdformat14 -- found version 14.9.0
+-- Searching for <gz-sensors8> component [air_pressure]
+-- Looking for gz-sensors8-air_pressure -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-air_pressure
+-- Searching for <gz-sensors8> component [air_speed]
+-- Looking for gz-sensors8-air_speed -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-air_speed
+-- Searching for <gz-sensors8> component [altimeter]
+-- Looking for gz-sensors8-altimeter -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-altimeter
+-- Searching for <gz-sensors8> component [imu]
+-- Looking for gz-sensors8-imu -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-imu
+-- Searching for <gz-sensors8> component [force_torque]
+-- Looking for gz-sensors8-force_torque -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-force_torque
+-- Searching for <gz-sensors8> component [logical_camera]
+-- Looking for gz-sensors8-logical_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-logical_camera
+-- Searching for <gz-sensors8> component [magnetometer]
+-- Looking for gz-sensors8-magnetometer -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-magnetometer
+-- Searching for <gz-sensors8> component [navsat]
+-- Looking for gz-sensors8-navsat -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-navsat
+-- Searching for <gz-sensors8> component [dvl]
+-- Looking for gz-sensors8-dvl -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-dvl
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-common5 -- found version 5.9.0
+-- Looking for gz-transport13 -- found version 13.6.0
+-- Looking for gz-rendering8 -- found version 8.3.0
+-- Looking for gz-msgs10 -- found version 10.4.0
+-- Looking for sdformat14 -- found version 14.9.0
+-- Searching for <gz-sensors8> component [rendering]
+-- Looking for gz-sensors8-rendering -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-rendering
+-- Searching for <gz-sensors8> component [rendering]
+-- Searching for <gz-sensors8> component [lidar]
+-- Looking for gz-sensors8-lidar -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-lidar
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [gpu_lidar]
+-- Looking for gz-sensors8-gpu_lidar -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-gpu_lidar
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [camera]
+-- Looking for gz-sensors8-camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-camera
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [boundingbox_camera]
+-- Looking for gz-sensors8-boundingbox_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-boundingbox_camera
+-- Searching for <gz-sensors8> component [segmentation_camera]
+-- Looking for gz-sensors8-segmentation_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-segmentation_camera
+-- Searching for <gz-sensors8> component [depth_camera]
+-- Looking for gz-sensors8-depth_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-depth_camera
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [rgbd_camera]
+-- Looking for gz-sensors8-rgbd_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-rgbd_camera
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [thermal_camera]
+-- Looking for gz-sensors8-thermal_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-thermal_camera
+-- Looking for gz-sensors8 -- found version 8.3.0
+-- Searching for <gz-sensors8> component [wide_angle_camera]
+-- Looking for gz-sensors8-wide_angle_camera -- found version 8.3.0
+-- Searching for dependencies of gz-sensors8-wide_angle_camera
+-- Looking for gz-rendering8 -- found version 8.3.0
+-- Looking for gz-math7 -- found version 7.7.0
+-- Looking for gz-utils2 -- found version 2.2.1
+-- Found pluginlib: 5.4.6 (/opt/ros/jazzy/share/pluginlib/cmake)
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_cyclonedds_cpp: 2.2.4 (/opt/ros/jazzy/share/rmw_cyclonedds_cpp/cmake)
+-- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+-- Found rclcpp_action: 28.1.22 (/opt/ros/jazzy/share/rclcpp_action/cmake)
+-- Found rclcpp_lifecycle: 28.1.22 (/opt/ros/jazzy/share/rclcpp_lifecycle/cmake)
+-- Found control_msgs: 5.11.0 (/home/simhatel-user/kinova_vla_teleop/install/control_msgs/share/control_msgs/cmake)
+-- Found control_toolbox: 4.11.1 (/home/simhatel-user/kinova_vla_teleop/install/control_toolbox/share/control_toolbox/cmake)
+-- Found eigen3_cmake_module: 0.3.1 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found gz_ros2_control: 1.2.20 (/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake)
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control_demos
+[ 12%] Built target example_effort
+[ 25%] Built target example_diff_drive
+[ 37%] Built target example_tricycle_drive
+[ 50%] Built target example_ackermann_drive
+[ 62%] Built target example_position
+[ 75%] Built target example_gripper
+[ 87%] Built target example_velocity
+[ 93%] [32m[1mLinking CXX shared library libgz_custom_hardware_plugins.so[0m
+[100%] Built target gz_custom_hardware_plugins
+-- Install configuration: "Release"
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/cart_example_position.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/mecanum_drive_example.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/cart_example_effort.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/ackermann_drive_example.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/pendulum_example_position.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/cart_example_ft_sensor.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/gripper_mimic_joint_example_position.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/cart_example_velocity.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/diff_drive_example.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/gripper_mimic_joint_example_effort.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/tricycle_drive_example.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/pendulum_example_effort.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/diff_drive_example_namespaced.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/gripper_mimic_joint_example_position.launch.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/gripper_mimic_joint_example_effort.launch.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//launch/cart_example_velocity_custom_plugin.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/cart_controller_position.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/tricycle_drive_controller.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/mecanum_drive_controller.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/diff_drive_controller.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/ackermann_drive_controller.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/gripper_controller_effort.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/gripper_controller_position.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/cart_controller_velocity.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/cart_controller_effort.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//config/cart_controller_ft_sensor.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//sdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//sdf/test_ackermann_drive.xacro.sdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//sdf/test_diff_drive.xacro.sdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_cart_effort.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_cart_velocity_custom_plugin.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_tricycle_drive.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_cart_ft_sensor.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_gripper_mimic_joint_position.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_cart_position.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_mecanum_drive.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_diff_drive.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_pendulum_position.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_cart_velocity.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_ackermann_drive.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_gripper_mimic_joint_effort.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//urdf/test_pendulum_effort.xacro.urdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//worlds
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos//worlds/empty_ft_sensor.sdf
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_position
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_velocity
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_effort
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_diff_drive
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_tricycle_drive
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_ackermann_drive
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/gz_ros2_control_demos/example_gripper
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/libgz_custom_hardware_plugins.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/lib/libgz_custom_hardware_plugins.so" to ""
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/library_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/library_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/gz_custom_hardware_plugins.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/ament_index/resource_index/package_run_dependencies/gz_ros2_control_demos
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/ament_index/resource_index/parent_prefix_path/gz_ros2_control_demos
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/ament_prefix_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/environment/path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/local_setup.bash
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/local_setup.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/local_setup.zsh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/package.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/ament_index/resource_index/packages/gz_ros2_control_demos
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/ament_index/resource_index/gz_ros2_control__pluginlib__plugin/gz_ros2_control_demos
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/cmake/export_gz_custom_hardware_pluginsExport.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/cmake/export_gz_custom_hardware_pluginsExport-release.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/cmake/gz_ros2_control_demosConfig.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/cmake/gz_ros2_control_demosConfig-version.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control_demos/share/gz_ros2_control_demos/package.xml

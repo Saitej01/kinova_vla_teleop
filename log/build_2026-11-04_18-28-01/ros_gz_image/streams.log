@@ -1,0 +1,93 @@
+[0.008s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_image -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image
+[0.053s] -- The C compiler identification is GNU 13.3.0
+[0.097s] -- The CXX compiler identification is GNU 13.3.0
+[0.110s] -- Detecting C compiler ABI info
+[0.172s] -- Detecting C compiler ABI info - done
+[0.181s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.182s] -- Detecting C compile features
+[0.182s] -- Detecting C compile features - done
+[0.189s] -- Detecting CXX compiler ABI info
+[0.263s] -- Detecting CXX compiler ABI info - done
+[0.273s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.273s] -- Detecting CXX compile features
+[0.273s] -- Detecting CXX compile features - done
+[0.275s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.436s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.509s] -- Found image_transport: 5.1.8 (/opt/ros/jazzy/share/image_transport/cmake)
+[0.535s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.541s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.549s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.558s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.595s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.597s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.654s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.672s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.693s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.779s] -- Found ros_gz_bridge: 1.0.25 (/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake)
+[0.801s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.804s] -- Searching for dependencies of gz-msgs10
+[0.893s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+[0.894s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.894s] -- Searching for dependencies of gz-utils2
+[0.895s] -- Looking for gz-math7 -- found version 7.7.0
+[0.895s] -- Searching for dependencies of gz-math7
+[0.895s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.900s] -- Checking for module 'tinyxml2'
+[0.907s] --   Found tinyxml2, version 10.0.0
+[0.930s] -- Looking for gz-transport13 -- found version 13.6.0
+[0.930s] -- Searching for dependencies of gz-transport13
+[0.953s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[0.957s] -- Checking for module 'libzmq >= 4'
+[0.967s] --   Found libzmq, version 4.3.5
+[0.992s] -- Found ZeroMQ: TRUE (Required is at least version "4") 
+[0.996s] -- Checking for module 'uuid'
+[1.004s] --   Found uuid, version 2.39.3
+[1.026s] -- Found UUID: TRUE  
+[1.026s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.026s] -- Searching for dependencies of gz-utils2
+[1.026s] -- Searching for <gz-utils2> component [cli]
+[1.027s] -- Looking for gz-utils2-cli -- found version 2.2.1
+[1.027s] -- Searching for dependencies of gz-utils2-cli
+[1.028s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.152s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.152s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.154s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.212s] -- Added test 'copyright' to check source files copyright and LICENSE
+[1.212s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[1.212s] -- Configured cppcheck include dirs: /home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_image/include
+[1.212s] -- Configured cppcheck exclude dirs and/or files: 
+[1.213s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[1.213s] -- Configured cpplint exclude dirs and/or files: 
+[1.213s] -- Added test 'lint_cmake' to check CMake code style
+[1.214s] -- Added test 'uncrustify' to check C / C++ code style
+[1.214s] -- Configured uncrustify additional arguments: 
+[1.214s] -- Added test 'xmllint' to check XML markup files
+[1.215s] -- Configuring done (1.2s)
+[1.225s] -- Generating done (0.0s)
+[1.228s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/ros_gz_image
+[1.237s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_image -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image
+[1.238s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/ros_gz_image -- -j32 -l32
+[1.280s] [ 50%] [32mBuilding CXX object CMakeFiles/image_bridge.dir/src/image_bridge.cpp.o[0m
+[4.521s] [100%] [32m[1mLinking CXX executable image_bridge[0m
+[5.113s] [100%] Built target image_bridge
+[5.120s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/ros_gz_image -- -j32 -l32
+[5.120s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/ros_gz_image
+[5.125s] -- Install configuration: "Release"
+[5.125s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/lib/ros_gz_image/image_bridge
+[5.125s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/lib/ros_gz_image/image_bridge" to ""
+[5.125s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/package_run_dependencies/ros_gz_image
+[5.125s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/parent_prefix_path/ros_gz_image
+[5.125s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/ament_prefix_path.sh
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/ament_prefix_path.dsv
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/path.sh
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/environment/path.dsv
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.bash
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.sh
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.zsh
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/local_setup.dsv
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/package.dsv
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ament_index/resource_index/packages/ros_gz_image
+[5.126s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/cmake/ros_gz_imageConfig.cmake
+[5.127s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/cmake/ros_gz_imageConfig-version.cmake
+[5.127s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_image/share/ros_gz_image/package.xml
+[5.128s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_image' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/ros_gz_image

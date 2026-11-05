@@ -1,0 +1,88 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ros2_control_cmake: 1.0.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+-- Compiler warnings enabled for GNU
+-- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found controller_interface: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake)
+-- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+-- Found generate_parameter_library: 1.3.1 (/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library/share/generate_parameter_library/cmake)
+-- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+-- Found ament_cmake_gmock: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gmock/cmake)
+-- Found controller_manager: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake)
+-- Found ros2_control_test_assets: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/share/ros2_control_test_assets/cmake)
+-- Found gmock sources under '/opt/ros/jazzy/src/gmock_vendor': C++ tests using 'Google Mock' will be built
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/gps_sensor_broadcaster
+[  8%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/opt/ros/jazzy/src/gtest_vendor/src/gtest-all.cc.o[0m
+[ 33%] [34m[1mRunning `/opt/ros/jazzy/bin/generate_parameter_library_cpp /home/simhatel-user/kinova_vla_teleop/build/gps_sensor_broadcaster/include/gps_sensor_broadcaster/gps_sensor_broadcaster_parameters.hpp /home/simhatel-user/kinova_vla_teleop/src/ros2_controllers/gps_sensor_broadcaster/src/gps_sensor_broadcaster_parameters.yaml `[0m
+[ 33%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/src/gmock-all.cc.o[0m
+[ 33%] [32mBuilding CXX object gmock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o[0m
+[ 33%] Built target gps_sensor_broadcaster_parameters
+[ 41%] [32mBuilding CXX object CMakeFiles/gps_sensor_broadcaster.dir/src/gps_sensor_broadcaster.cpp.o[0m
+[ 50%] [32m[1mLinking CXX static library libgmock_main.a[0m
+[ 50%] Built target gmock_main
+[ 58%] [32m[1mLinking CXX shared library libgps_sensor_broadcaster.so[0m
+[ 58%] Built target gps_sensor_broadcaster
+[ 66%] [32m[1mLinking CXX static library libgmock.a[0m
+[ 66%] Built target gmock
+[ 75%] [32mBuilding CXX object CMakeFiles/test_gps_sensor_broadcaster.dir/test/test_gps_sensor_broadcaster.cpp.o[0m
+[ 83%] [32mBuilding CXX object CMakeFiles/test_load_gps_sensor_broadcaster.dir/test/test_load_gps_sensor_broadcaster.cpp.o[0m
+[ 91%] [32m[1mLinking CXX executable test_load_gps_sensor_broadcaster[0m
+[ 91%] Built target test_load_gps_sensor_broadcaster
+[100%] [32m[1mLinking CXX executable test_gps_sensor_broadcaster[0m
+[100%] Built target test_gps_sensor_broadcaster
+-- Install configuration: "Release"
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/include/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/include/gps_sensor_broadcaster/gps_sensor_broadcaster_parameters.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/gps_sensor_broadcaster.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/include/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/include/gps_sensor_broadcaster/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/include/gps_sensor_broadcaster/gps_sensor_broadcaster/gps_sensor_broadcaster.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/lib/libgps_sensor_broadcaster.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/lib/libgps_sensor_broadcaster.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/library_path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/library_path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/ament_index/resource_index/package_run_dependencies/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/ament_index/resource_index/parent_prefix_path/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/ament_prefix_path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/ament_prefix_path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/environment/path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/local_setup.bash
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/local_setup.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/local_setup.zsh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/package.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/ament_index/resource_index/packages/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/ament_index/resource_index/controller_interface__pluginlib__plugin/gps_sensor_broadcaster
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/export_gps_sensor_broadcasterExport.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/export_gps_sensor_broadcasterExport-release.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/gps_sensor_broadcasterConfig.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/cmake/gps_sensor_broadcasterConfig-version.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/gps_sensor_broadcaster/share/gps_sensor_broadcaster/package.xml

@@ -1,0 +1,364 @@
+[0.016s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control
+[0.049s] -- The C compiler identification is GNU 13.3.0
+[0.076s] -- The CXX compiler identification is GNU 13.3.0
+[0.085s] -- Detecting C compiler ABI info
+[0.140s] -- Detecting C compiler ABI info - done
+[0.148s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.148s] -- Detecting C compile features
+[0.149s] -- Detecting C compile features - done
+[0.155s] -- Detecting CXX compiler ABI info
+[0.210s] -- Detecting CXX compiler ABI info - done
+[0.218s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.218s] -- Detecting CXX compile features
+[0.218s] -- Detecting CXX compile features - done
+[0.219s] -- Found ros2_control_cmake: 1.0.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+[0.219s] -- Compiler warnings enabled for GNU
+[0.219s] -- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+[0.220s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.301s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.357s] -- Found controller_manager: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake)
+[0.385s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.395s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.403s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.412s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.451s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.452s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.501s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.515s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.529s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.687s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+[0.826s] -- Found yaml_cpp_vendor: 9.0.1 (/opt/ros/jazzy/share/yaml_cpp_vendor/cmake)
+[0.826s] -- Setting yaml-cpp_DIR to: '/opt/ros/jazzy/share/yaml_cpp_vendor/cmake/../../../opt/yaml_cpp_vendor/share/cmake/yaml-cpp'
+[0.827s] -- Found gz_sim_vendor: 0.0.13 (/opt/ros/jazzy/share/gz_sim_vendor/cmake)
+[0.850s] -- Looking for gz-sim8 -- found version 8.15.0
+[0.853s] -- Searching for dependencies of gz-sim8
+[0.855s] -- Looking for sdformat14 -- found version 14.9.0
+[0.855s] -- Searching for dependencies of sdformat14
+[0.859s] -- Checking for module 'tinyxml2'
+[0.870s] --   Found tinyxml2, version 10.0.0
+[0.893s] -- Looking for gz-math7 -- found version 7.7.0
+[0.893s] -- Searching for dependencies of gz-math7
+[0.895s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.895s] -- Searching for dependencies of gz-utils2
+[0.896s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.896s] -- Searching for dependencies of gz-utils2
+[0.896s] -- Searching for <gz-utils2> component [cli]
+[0.897s] -- Looking for gz-utils2-cli -- found version 2.2.1
+[0.897s] -- Searching for dependencies of gz-utils2-cli
+[0.900s] -- Looking for gz-plugin2 -- found version 2.0.4
+[0.900s] -- Searching for dependencies of gz-plugin2
+[0.900s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.900s] -- Searching for <gz-plugin2> component [loader]
+[0.902s] -- Looking for gz-plugin2-loader -- found version 2.0.4
+[0.902s] -- Searching for dependencies of gz-plugin2-loader
+[0.902s] -- Searching for <gz-plugin2> component [register]
+[0.903s] -- Looking for gz-plugin2-register -- found version 2.0.4
+[0.903s] -- Searching for dependencies of gz-plugin2-register
+[0.905s] -- Looking for gz-transport13 -- found version 13.6.0
+[0.905s] -- Searching for dependencies of gz-transport13
+[0.920s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+[0.925s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[0.928s] -- Checking for module 'libzmq >= 4'
+[0.938s] --   Found libzmq, version 4.3.5
+[0.962s] -- Found ZeroMQ: TRUE (Required is at least version "4") 
+[0.966s] -- Checking for module 'uuid'
+[0.974s] --   Found uuid, version 2.39.3
+[0.996s] -- Found UUID: TRUE  
+[0.996s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.997s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.997s] -- Searching for dependencies of gz-msgs10
+[1.007s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.007s] -- Looking for gz-math7 -- found version 7.7.0
+[1.011s] -- Searching for <gz-transport13> component [log]
+[1.014s] -- Looking for gz-transport13-log -- found version 13.6.0
+[1.014s] -- Searching for dependencies of gz-transport13-log
+[1.015s] -- Searching for <gz-transport13> component [parameters]
+[1.016s] -- Looking for gz-transport13-parameters -- found version 13.6.0
+[1.016s] -- Searching for dependencies of gz-transport13-parameters
+[1.017s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.018s] -- Looking for gz-common5 -- found version 5.9.0
+[1.019s] -- Searching for dependencies of gz-common5
+[1.019s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.019s] -- Looking for dlfcn.h - found
+[1.020s] -- Looking for libdl - found
+[1.020s] -- Found DL: TRUE  
+[1.025s] -- Searching for <gz-common5> component [av]
+[1.027s] -- Looking for gz-common5-av -- found version 5.9.0
+[1.027s] -- Searching for dependencies of gz-common5-av
+[1.030s] -- Checking for module 'libswscale'
+[1.041s] --   Found libswscale, version 7.5.100
+[1.064s] -- Found SWSCALE: TRUE  
+[1.067s] -- Checking for module 'libavdevice >= 56.4.100'
+[1.077s] --   Found libavdevice, version 60.3.100
+[1.105s] -- Found AVDEVICE: TRUE (Required is at least version "56.4.100") 
+[1.108s] -- Checking for module 'libavformat'
+[1.118s] --   Found libavformat, version 60.16.100
+[1.141s] -- Found AVFORMAT: TRUE  
+[1.144s] -- Checking for module 'libavcodec'
+[1.154s] --   Found libavcodec, version 60.31.102
+[1.178s] -- Found AVCODEC: TRUE  
+[1.182s] -- Checking for module 'libavutil'
+[1.190s] --   Found libavutil, version 58.29.100
+[1.213s] -- Found AVUTIL: TRUE  
+[1.213s] -- Searching for <gz-common5> component [events]
+[1.216s] -- Looking for gz-common5-events -- found version 5.9.0
+[1.216s] -- Searching for dependencies of gz-common5-events
+[1.216s] -- Looking for gz-math7 -- found version 7.7.0
+[1.216s] -- Searching for <gz-common5> component [graphics]
+[1.218s] -- Looking for gz-common5-graphics -- found version 5.9.0
+[1.218s] -- Searching for dependencies of gz-common5-graphics
+[1.218s] -- Looking for gz-math7 -- found version 7.7.0
+[1.220s] -- Found GzAssimp: TRUE (found version "5.3.0") 
+[1.220s] -- Searching for <gz-common5> component [io]
+[1.222s] -- Looking for gz-common5-io -- found version 5.9.0
+[1.222s] -- Searching for dependencies of gz-common5-io
+[1.222s] -- Searching for <gz-common5> component [profiler]
+[1.224s] -- Looking for gz-common5-profiler -- found version 5.9.0
+[1.224s] -- Searching for dependencies of gz-common5-profiler
+[1.226s] -- Looking for gz-fuel_tools9 -- found version 9.1.1
+[1.226s] -- Searching for dependencies of gz-fuel_tools9
+[1.278s] -- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "8.5.0")  
+[1.285s] -- Checking for module 'jsoncpp'
+[1.295s] --   Found jsoncpp, version 1.9.5
+[1.317s] -- Found JSONCPP: TRUE  
+[1.326s] -- Checking for module 'yaml-0.1'
+[1.335s] --   Found yaml-0.1, version 0.2.5
+[1.357s] -- Found YAML: TRUE  
+[1.360s] -- Checking for module 'libzip'
+[1.370s] --   Found libzip, version 1.7.3
+[1.393s] -- Found ZIP: TRUE  
+[1.393s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.393s] -- Looking for gz-common5 -- found version 5.9.0
+[1.393s] -- Searching for dependencies of gz-common5
+[1.394s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.394s] -- Looking for dlfcn.h - found
+[1.394s] -- Looking for libdl - found
+[1.399s] -- Searching for <gz-common5> component [testing]
+[1.402s] -- Looking for gz-common5-testing -- found version 5.9.0
+[1.402s] -- Searching for dependencies of gz-common5-testing
+[1.403s] -- Looking for gz-math7 -- found version 7.7.0
+[1.403s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.406s] -- Looking for gz-gui8 -- found version 8.4.0
+[1.406s] -- Searching for dependencies of gz-gui8
+[1.419s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.419s] -- Looking for gz-math7 -- found version 7.7.0
+[1.420s] -- Looking for gz-common5 -- found version 5.9.0
+[1.420s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.420s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.421s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.422s] -- Searching for dependencies of gz-rendering8
+[1.422s] -- Looking for gz-math7 -- found version 7.7.0
+[1.422s] -- Searching for dependencies of gz-math7
+[1.422s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.422s] -- Searching for <gz-math7> component [eigen3]
+[1.423s] -- Looking for gz-math7-eigen3 -- found version 7.7.0
+[1.423s] -- Searching for dependencies of gz-math7-eigen3
+[1.424s] -- Looking for gz-common5 -- found version 5.9.0
+[1.424s] -- Searching for dependencies of gz-common5
+[1.424s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.424s] -- Looking for dlfcn.h - found
+[1.424s] -- Looking for libdl - found
+[1.429s] -- Searching for <gz-common5> component [graphics]
+[1.429s] -- Searching for <gz-common5> component [events]
+[1.429s] -- Searching for <gz-common5> component [geospatial]
+[1.431s] -- Looking for gz-common5-geospatial -- found version 5.9.0
+[1.432s] -- Searching for dependencies of gz-common5-geospatial
+[1.432s] -- Looking for gz-math7 -- found version 7.7.0
+[1.432s] -- Looking for gz-common5 -- found version 5.9.0
+[1.433s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.433s] -- Searching for dependencies of gz-plugin2
+[1.433s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.433s] -- Searching for <gz-plugin2> component [all]
+[1.437s] -- Looking for all libraries of gz-plugin2 -- found version 2.0.4
+[1.437s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.438s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.444s] -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so  found components: OpenGL 
+[1.445s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.461s] -- Looking for gz-physics7 -- found version 7.9.0
+[1.461s] -- Searching for dependencies of gz-physics7
+[1.461s] -- Looking for gz-common5 -- found version 5.9.0
+[1.462s] -- Looking for gz-math7 -- found version 7.7.0
+[1.462s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.462s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.463s] -- Searching for <gz-physics7> component [heightmap]
+[1.466s] -- Looking for gz-physics7-heightmap -- found version 7.9.0
+[1.466s] -- Searching for dependencies of gz-physics7-heightmap
+[1.466s] -- Looking for gz-common5 -- found version 5.9.0
+[1.466s] -- Searching for <gz-physics7> component [mesh]
+[1.469s] -- Looking for gz-physics7-mesh -- found version 7.9.0
+[1.469s] -- Searching for dependencies of gz-physics7-mesh
+[1.469s] -- Looking for gz-common5 -- found version 5.9.0
+[1.470s] -- Searching for <gz-physics7> component [sdf]
+[1.471s] -- Looking for gz-physics7-sdf -- found version 7.9.0
+[1.471s] -- Searching for dependencies of gz-physics7-sdf
+[1.471s] -- Looking for sdformat14 -- found version 14.9.0
+[1.473s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.473s] -- Searching for dependencies of gz-sensors8
+[1.483s] -- Looking for gz-math7 -- found version 7.7.0
+[1.484s] -- Looking for gz-common5 -- found version 5.9.0
+[1.484s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.484s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.485s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.485s] -- Looking for sdformat14 -- found version 14.9.0
+[1.485s] -- Searching for <gz-sensors8> component [air_pressure]
+[1.487s] -- Looking for gz-sensors8-air_pressure -- found version 8.3.0
+[1.487s] -- Searching for dependencies of gz-sensors8-air_pressure
+[1.487s] -- Searching for <gz-sensors8> component [air_speed]
+[1.489s] -- Looking for gz-sensors8-air_speed -- found version 8.3.0
+[1.489s] -- Searching for dependencies of gz-sensors8-air_speed
+[1.489s] -- Searching for <gz-sensors8> component [altimeter]
+[1.490s] -- Looking for gz-sensors8-altimeter -- found version 8.3.0
+[1.490s] -- Searching for dependencies of gz-sensors8-altimeter
+[1.491s] -- Searching for <gz-sensors8> component [imu]
+[1.492s] -- Looking for gz-sensors8-imu -- found version 8.3.0
+[1.493s] -- Searching for dependencies of gz-sensors8-imu
+[1.493s] -- Searching for <gz-sensors8> component [force_torque]
+[1.494s] -- Looking for gz-sensors8-force_torque -- found version 8.3.0
+[1.494s] -- Searching for dependencies of gz-sensors8-force_torque
+[1.494s] -- Searching for <gz-sensors8> component [logical_camera]
+[1.496s] -- Looking for gz-sensors8-logical_camera -- found version 8.3.0
+[1.496s] -- Searching for dependencies of gz-sensors8-logical_camera
+[1.496s] -- Searching for <gz-sensors8> component [magnetometer]
+[1.498s] -- Looking for gz-sensors8-magnetometer -- found version 8.3.0
+[1.498s] -- Searching for dependencies of gz-sensors8-magnetometer
+[1.498s] -- Searching for <gz-sensors8> component [navsat]
+[1.499s] -- Looking for gz-sensors8-navsat -- found version 8.3.0
+[1.500s] -- Searching for dependencies of gz-sensors8-navsat
+[1.500s] -- Searching for <gz-sensors8> component [dvl]
+[1.501s] -- Looking for gz-sensors8-dvl -- found version 8.3.0
+[1.501s] -- Searching for dependencies of gz-sensors8-dvl
+[1.502s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.502s] -- Searching for dependencies of gz-sensors8
+[1.511s] -- Looking for gz-math7 -- found version 7.7.0
+[1.512s] -- Looking for gz-common5 -- found version 5.9.0
+[1.512s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.512s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.512s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.512s] -- Looking for sdformat14 -- found version 14.9.0
+[1.512s] -- Searching for <gz-sensors8> component [rendering]
+[1.514s] -- Looking for gz-sensors8-rendering -- found version 8.3.0
+[1.514s] -- Searching for dependencies of gz-sensors8-rendering
+[1.515s] -- Searching for <gz-sensors8> component [rendering]
+[1.515s] -- Searching for <gz-sensors8> component [lidar]
+[1.516s] -- Looking for gz-sensors8-lidar -- found version 8.3.0
+[1.516s] -- Searching for dependencies of gz-sensors8-lidar
+[1.516s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.517s] -- Searching for <gz-sensors8> component [gpu_lidar]
+[1.518s] -- Looking for gz-sensors8-gpu_lidar -- found version 8.3.0
+[1.518s] -- Searching for dependencies of gz-sensors8-gpu_lidar
+[1.518s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.519s] -- Searching for <gz-sensors8> component [camera]
+[1.520s] -- Looking for gz-sensors8-camera -- found version 8.3.0
+[1.520s] -- Searching for dependencies of gz-sensors8-camera
+[1.520s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.521s] -- Searching for <gz-sensors8> component [boundingbox_camera]
+[1.522s] -- Looking for gz-sensors8-boundingbox_camera -- found version 8.3.0
+[1.522s] -- Searching for dependencies of gz-sensors8-boundingbox_camera
+[1.523s] -- Searching for <gz-sensors8> component [segmentation_camera]
+[1.524s] -- Looking for gz-sensors8-segmentation_camera -- found version 8.3.0
+[1.524s] -- Searching for dependencies of gz-sensors8-segmentation_camera
+[1.525s] -- Searching for <gz-sensors8> component [depth_camera]
+[1.526s] -- Looking for gz-sensors8-depth_camera -- found version 8.3.0
+[1.526s] -- Searching for dependencies of gz-sensors8-depth_camera
+[1.526s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.527s] -- Searching for <gz-sensors8> component [rgbd_camera]
+[1.528s] -- Looking for gz-sensors8-rgbd_camera -- found version 8.3.0
+[1.528s] -- Searching for dependencies of gz-sensors8-rgbd_camera
+[1.528s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.529s] -- Searching for <gz-sensors8> component [thermal_camera]
+[1.530s] -- Looking for gz-sensors8-thermal_camera -- found version 8.3.0
+[1.530s] -- Searching for dependencies of gz-sensors8-thermal_camera
+[1.530s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.531s] -- Searching for <gz-sensors8> component [wide_angle_camera]
+[1.532s] -- Looking for gz-sensors8-wide_angle_camera -- found version 8.3.0
+[1.532s] -- Searching for dependencies of gz-sensors8-wide_angle_camera
+[1.533s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.533s] -- Looking for gz-math7 -- found version 7.7.0
+[1.533s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.544s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.592s] -- Configuring done (1.6s)
+[1.622s] -- Generating done (0.0s)
+[1.628s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control
+[1.639s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control
+[1.639s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control -- -j32 -l32
+[1.674s] [ 16%] [32mBuilding CXX object CMakeFiles/ign_ros2_control-system.dir/src/gz_ros2_control_plugin.cpp.o[0m
+[1.674s] [ 33%] [32mBuilding CXX object CMakeFiles/gz_hardware_plugins.dir/src/gz_system.cpp.o[0m
+[1.675s] [ 50%] [32mBuilding CXX object CMakeFiles/gz_ros2_control-system.dir/src/gz_ros2_control_plugin.cpp.o[0m
+[4.569s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_system.cpp:[m[K In member function ‘[01m[Kvirtual gz_ros2_control::CallbackReturn gz_ros2_control::GazeboSimSystem::[01;32m[Kon_init[m[K(const hardware_interface::HardwareInfo&)[m[K’:
+[4.569s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_system.cpp:600:51:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn hardware_interface::HardwareComponentInterface::[01;32m[Kon_init[m[K(const hardware_interface::HardwareInfo&)[m[K’ is deprecated: Use on_init(const HardwareComponentInterfaceParams & params) instead. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+[4.569s]   600 |   if ([01;35m[Khardware_interface::SystemInterface::on_init(info)[m[K != CallbackReturn::SUCCESS) {
+[4.569s]       |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~[m[K
+[4.569s] In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/system_interface.hpp:18[m[K,
+[4.569s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/include/gz_ros2_control/gz_system_interface.hpp:27[m[K,
+[4.569s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/include/gz_ros2_control/gz_system.hpp:24[m[K,
+[4.569s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_system.cpp:15[m[K:
+[4.569s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/hardware_component_interface.hpp:144:26:[m[K [01;36m[Knote: [m[Kdeclared here
+[4.569s]   144 |   virtual CallbackReturn [01;36m[Kon_init[m[K(const HardwareInfo & hardware_info);
+[4.569s]       |                          [01;36m[K^~~~~~~[m[K
+[4.637s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:[m[K In member function ‘[01m[Kvirtual bool gz_ros2_control::GZResourceManager::[01;32m[Kload_and_initialize_components[m[K(const std::string&, unsigned int)[m[K’:
+[4.637s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:114:23:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid hardware_interface::ResourceManager::[01;32m[Kimport_component[m[K(std::unique_ptr<hardware_interface::SystemInterface>, const hardware_interface::HardwareInfo&)[m[K’ is deprecated: Use import_component(std::unique_ptr<SystemInterface> system, const HardwareComponentParams & params) instead [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+[4.637s]   114 |       [01;35m[Kimport_component(std::move(gzSimSystem), individual_hardware_info)[m[K;
+[4.638s]       |       [01;35m[K~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[4.638s] In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/controller_manager.hpp:51[m[K,
+[4.638s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:33[m[K:
+[4.638s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/resource_manager.hpp:467:3:[m[K [01;36m[Knote: [m[Kdeclared here
+[4.638s]   467 |   [01;36m[Kimport_component[m[K(std::unique_ptr<SystemInterface> system, const HardwareInfo & hardware_info);
+[4.638s]       |   [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[4.662s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:[m[K In member function ‘[01m[Kvirtual bool gz_ros2_control::GZResourceManager::[01;32m[Kload_and_initialize_components[m[K(const std::string&, unsigned int)[m[K’:
+[4.662s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:114:23:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid hardware_interface::ResourceManager::[01;32m[Kimport_component[m[K(std::unique_ptr<hardware_interface::SystemInterface>, const hardware_interface::HardwareInfo&)[m[K’ is deprecated: Use import_component(std::unique_ptr<SystemInterface> system, const HardwareComponentParams & params) instead [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+[4.662s]   114 |       [01;35m[Kimport_component(std::move(gzSimSystem), individual_hardware_info)[m[K;
+[4.662s]       |       [01;35m[K~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[4.662s] In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/controller_manager.hpp:51[m[K,
+[4.662s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/gz_ros2_control/gz_ros2_control/src/gz_ros2_control_plugin.cpp:33[m[K:
+[4.663s] [01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/resource_manager.hpp:467:3:[m[K [01;36m[Knote: [m[Kdeclared here
+[4.663s]   467 |   [01;36m[Kimport_component[m[K(std::unique_ptr<SystemInterface> system, const HardwareInfo & hardware_info);
+[4.663s]       |   [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[9.279s] [ 66%] [32m[1mLinking CXX shared library libgz_hardware_plugins.so[0m
+[9.470s] [ 66%] Built target gz_hardware_plugins
+[10.364s] [ 83%] [32m[1mLinking CXX shared library libign_ros2_control-system.so[0m
+[10.366s] [100%] [32m[1mLinking CXX shared library libgz_ros2_control-system.so[0m
+[10.575s] [100%] Built target ign_ros2_control-system
+[10.593s] [100%] Built target gz_ros2_control-system
+[10.601s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control -- -j32 -l32
+[10.602s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control
+[10.606s] -- Install configuration: "Release"
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/include/gz_ros2_control
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/include/gz_ros2_control/gz_ros2_control
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/include/gz_ros2_control/gz_ros2_control/gz_system_interface.hpp
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/include/gz_ros2_control/gz_ros2_control/gz_ros2_control_plugin.hpp
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/include/gz_ros2_control/gz_ros2_control/gz_system.hpp
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libgz_ros2_control-system.so
+[10.607s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libgz_ros2_control-system.so" to ""
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libgz_hardware_plugins.so
+[10.607s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libgz_hardware_plugins.so" to ""
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/export_gz_ros2_control.cmake
+[10.607s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/export_gz_ros2_control-release.cmake
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/library_path.sh
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/library_path.dsv
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libign_ros2_control-system.so
+[10.608s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/lib/libign_ros2_control-system.so" to ""
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/gz_hardware_plugins.xml
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/gz_ros2_control.dsv
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/ament_index/resource_index/package_run_dependencies/gz_ros2_control
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/ament_index/resource_index/parent_prefix_path/gz_ros2_control
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/ament_prefix_path.sh
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/ament_prefix_path.dsv
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/path.sh
+[10.608s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/environment/path.dsv
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/local_setup.bash
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/local_setup.sh
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/local_setup.zsh
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/local_setup.dsv
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/package.dsv
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/ament_index/resource_index/packages/gz_ros2_control
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/ament_index/resource_index/gz_ros2_control__pluginlib__plugin/gz_ros2_control
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/export_gz_ros2_controlExport.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/export_gz_ros2_controlExport-release.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/ament_cmake_export_include_directories-extras.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/ament_cmake_export_libraries-extras.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/ament_cmake_export_targets-extras.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/ament_cmake_export_dependencies-extras.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/gz_ros2_controlConfig.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/cmake/gz_ros2_controlConfig-version.cmake
+[10.609s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/gz_ros2_control/share/gz_ros2_control/package.xml
+[10.610s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing:/home/simhatel-user/kinova_vla_teleop/install/controller_interface:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface:/home/simhatel-user/kinova_vla_teleop/install/joint_limits:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs:/home/simhatel-user/kinova_vla_teleop/install/control_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface_testing/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/lib:/home/simhatel-user/kinova_vla_teleop/install/joint_limits/lib:/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/lib:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/lib/python3.12/site-packages:/home/simhatel-user/kinova_vla_teleop/install/control_msgs/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/gz_ros2_control

@@ -1,0 +1,83 @@
+[0.005s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example_cmake_python -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example
+[0.038s] -- The C compiler identification is GNU 13.3.0
+[0.073s] -- The CXX compiler identification is GNU 13.3.0
+[0.081s] -- Detecting C compiler ABI info
+[0.132s] -- Detecting C compiler ABI info - done
+[0.138s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.138s] -- Detecting C compile features
+[0.138s] -- Detecting C compile features - done
+[0.143s] -- Detecting CXX compiler ABI info
+[0.199s] -- Detecting CXX compiler ABI info - done
+[0.204s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.204s] -- Detecting CXX compile features
+[0.204s] -- Detecting CXX compile features - done
+[0.205s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.287s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.337s] -- Found generate_parameter_library: 1.3.1 (/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library/share/generate_parameter_library/cmake)
+[0.339s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.358s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.364s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.371s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.380s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.417s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.419s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.463s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.474s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.489s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.542s] -- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+[0.544s] -- Found rclcpp_lifecycle: 28.1.22 (/opt/ros/jazzy/share/rclcpp_lifecycle/cmake)
+[0.658s] -- Configuring done (0.6s)
+[0.660s] -- Generating done (0.0s)
+[0.661s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example
+[0.667s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example_cmake_python -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example
+[0.668s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example -- -j32 -l32
+[0.698s] [100%] [34m[1mRunning `/opt/ros/jazzy/bin/generate_parameter_library_python /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example/generate_parameter_module_temp/admittance_parameters.py /home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example_cmake_python/cmake_generate_parameter_module_example/parameters.yaml cmake_generate_parameter_module_example.custom_validation`[0m
+[0.704s] [100%] Built target ament_cmake_python_copy_cmake_generate_parameter_module_example
+[0.798s] running egg_info
+[0.799s] creating cmake_generate_parameter_module_example.egg-info
+[0.806s] writing cmake_generate_parameter_module_example.egg-info/PKG-INFO
+[0.806s] writing dependency_links to cmake_generate_parameter_module_example.egg-info/dependency_links.txt
+[0.806s] writing top-level names to cmake_generate_parameter_module_example.egg-info/top_level.txt
+[0.807s] writing manifest file 'cmake_generate_parameter_module_example.egg-info/SOURCES.txt'
+[0.829s] reading manifest file 'cmake_generate_parameter_module_example.egg-info/SOURCES.txt'
+[0.830s] writing manifest file 'cmake_generate_parameter_module_example.egg-info/SOURCES.txt'
+[0.844s] [100%] Built target ament_cmake_python_build_cmake_generate_parameter_module_example_egg
+[0.946s] Running /home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages/generate_parameter_library_py/generate_python_module.py /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example/generate_parameter_module_temp/admittance_parameters.py /home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example_cmake_python/cmake_generate_parameter_module_example/parameters.yaml cmake_generate_parameter_module_example.custom_validation
+[1.802s] [100%] Built target admittance_parameters
+[1.809s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example -- -j32 -l32
+[1.809s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example
+[1.815s] -- Install configuration: "Release"
+[1.815s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/admittance_parameters.py
+[1.815s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/pythonpath.sh
+[1.815s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/pythonpath.dsv
+[1.815s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example-1.3.1-py3.12.egg-info
+[1.815s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example-1.3.1-py3.12.egg-info/top_level.txt
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example-1.3.1-py3.12.egg-info/dependency_links.txt
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example-1.3.1-py3.12.egg-info/SOURCES.txt
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example-1.3.1-py3.12.egg-info/PKG-INFO
+[1.816s] -- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/minimal_publisher.py
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/custom_validation.py
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/__init__.py
+[1.816s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/parameters.yaml
+[1.850s] Listing '/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example'...
+[1.850s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/__init__.py'...
+[1.850s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/admittance_parameters.py'...
+[1.850s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/custom_validation.py'...
+[1.850s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/lib/python3.12/site-packages/cmake_generate_parameter_module_example/minimal_publisher.py'...
+[1.853s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/ament_index/resource_index/package_run_dependencies/cmake_generate_parameter_module_example
+[1.853s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/ament_index/resource_index/parent_prefix_path/cmake_generate_parameter_module_example
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/ament_prefix_path.sh
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/ament_prefix_path.dsv
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/path.sh
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/environment/path.dsv
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/local_setup.bash
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/local_setup.sh
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/local_setup.zsh
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/local_setup.dsv
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/package.dsv
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/ament_index/resource_index/packages/cmake_generate_parameter_module_example
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/cmake/cmake_generate_parameter_module_exampleConfig.cmake
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/cmake/cmake_generate_parameter_module_exampleConfig-version.cmake
+[1.854s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/cmake_generate_parameter_module_example/share/cmake_generate_parameter_module_example/package.xml
+[1.855s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/bin:${PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example

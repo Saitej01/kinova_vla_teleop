@@ -1,0 +1,102 @@
+[  7%] Built target gtest_main
+[  7%] Built target gtest
+[ 10%] Built target create
+[ 10%] Built target ament_cmake_python_copy_ros_gz_sim_setup
+[ 14%] Built target ros_gz_sim_set_entity_pose
+[ 18%] Built target ros_gz_sim
+[ 18%] Built target ament_cmake_python_copy_ros_gz_sim
+[ 21%] Built target remove
+[ 25%] Built target gzserver
+[ 29%] Built target ros_gz_sim_delete_entity
+[ 32%] Built target ros_gz_sim_spawn_entity
+[ 36%] Built target test_remove
+[ 40%] Built target test_create
+[ 43%] Built target test_set_entity_pose
+[ 47%] Built target test_stopwatch
+[ 50%] Built target set_entity_pose
+[ 54%] Built target delete_entity
+[ 58%] Built target test_delete_entity
+[ 61%] Built target spawn_entity
+[ 65%] Built target test_spawn_entity
+[100%] Built target gzserver_component
+running egg_info
+writing ros_gz_sim.egg-info/PKG-INFO
+writing dependency_links to ros_gz_sim.egg-info/dependency_links.txt
+writing entry points to ros_gz_sim.egg-info/entry_points.txt
+writing top-level names to ros_gz_sim.egg-info/top_level.txt
+reading manifest file 'ros_gz_sim.egg-info/SOURCES.txt'
+writing manifest file 'ros_gz_sim.egg-info/SOURCES.txt'
+[100%] Built target ament_cmake_python_build_ros_gz_sim_egg
+-- Install configuration: "Release"
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/pythonpath.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/pythonpath.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info/top_level.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info/dependency_links.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info/entry_points.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info/SOURCES.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim-1.0.25-py3.12.egg-info/PKG-INFO
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/actions
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/actions/gz_spawn_model.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/actions/gzserver.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/actions/__init__.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/__init__.py
+Listing '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim'...
+Listing '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/python3.12/site-packages/ros_gz_sim/actions'...
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/gzserver
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/gzserver.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/set_entity_pose.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/Stopwatch.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/gz_simulation_interfaces.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/delete_entity.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/include/ros_gz_sim/spawn_entity.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_sim.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_remove_model.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_server.launch
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_server.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_spawn_model.launch
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/gz_spawn_model.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/ros_gz_sim.launch
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/ros_gz_sim.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/launch/ros_gz_spawn_model.launch.py
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/create
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/delete_entity
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/remove
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/set_entity_pose
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/spawn_entity
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/gzserver
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/libgzserver_component.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/libros_gz_sim.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/libros_gz_sim_spawn_entity.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/libros_gz_sim_set_entity_pose.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/libros_gz_sim_delete_entity.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_create
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_remove
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_spawn_entity
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_set_entity_pose
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_delete_entity
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/lib/ros_gz_sim/test_stopwatch
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ament_index/resource_index/package_run_dependencies/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ament_index/resource_index/parent_prefix_path/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/ament_prefix_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/environment/path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/local_setup.bash
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/local_setup.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/local_setup.zsh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/package.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ament_index/resource_index/packages/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ament_index/resource_index/rclcpp_components/ros_gz_sim
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/export_gzserver_componentExport.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/export_gzserver_componentExport-release.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ros_gz_simExport.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ros_gz_simExport-release.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ros_gz_simConfig.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/cmake/ros_gz_simConfig-version.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_sim/share/ros_gz_sim/package.xml

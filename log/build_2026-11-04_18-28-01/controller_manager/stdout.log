@@ -1,0 +1,229 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ros2_control_cmake: 1.0.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_cmake/share/ros2_control_cmake/cmake)
+-- Compiler warnings enabled for GNU
+-- Detected GCC Version: 13.3.0 (Major: 13, Minor: 3)
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found controller_interface: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_interface/share/controller_interface/cmake)
+-- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+-- Found controller_manager_msgs: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/controller_manager_msgs/share/controller_manager_msgs/cmake)
+-- Found diagnostic_msgs: 5.3.8 (/opt/ros/jazzy/share/diagnostic_msgs/cmake)
+-- Found diagnostic_updater: 4.2.7 (/opt/ros/jazzy/share/diagnostic_updater/cmake)
+-- Found generate_parameter_library: 1.3.1 (/home/simhatel-user/kinova_vla_teleop/install/generate_parameter_library/share/generate_parameter_library/cmake)
+-- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+-- Found ament_cmake_gmock: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gmock/cmake)
+-- Found ros2_control_test_assets: 4.50.0 (/home/simhatel-user/kinova_vla_teleop/install/ros2_control_test_assets/share/ros2_control_test_assets/cmake)
+-- Found example_interfaces: 0.12.1 (/opt/ros/jazzy/share/example_interfaces/cmake)
+-- Found gmock sources under '/opt/ros/jazzy/src/gmock_vendor': C++ tests using 'Google Mock' will be built
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Found ament_cmake_pytest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_pytest/cmake)
+-- Found launch_testing_ament_cmake: 3.4.12 (/opt/ros/jazzy/share/launch_testing_ament_cmake/cmake)
+-- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+-- Found PythonExtra: /usr/bin/python3  
+-- Configuring done (3.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/controller_manager
+[  1%] [32mBuilding CXX object gmock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o[0m
+[  3%] [34m[1mRunning `/opt/ros/jazzy/bin/generate_parameter_library_cpp /home/simhatel-user/kinova_vla_teleop/build/controller_manager/include/controller_manager/controller_manager_parameters.hpp /home/simhatel-user/kinova_vla_teleop/src/ros2_control/controller_manager/src/controller_manager_parameters.yaml `[0m
+[  5%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/opt/ros/jazzy/src/gtest_vendor/src/gtest-all.cc.o[0m
+[  9%] [34m[1mGenerating controller_manager/version.h[0m
+[  9%] [32mBuilding CXX object gmock/CMakeFiles/gmock.dir/src/gmock-all.cc.o[0m
+[  9%] Built target ament_cmake_python_copy_controller_manager
+[  9%] Built target ament_cmake_python_copy_controller_manager_setup
+[  9%] Built target ament_generate_version_header__controller_manager
+running install_scripts
+running egg_info
+creating controller_manager.egg-info
+writing controller_manager.egg-info/PKG-INFO
+writing dependency_links to controller_manager.egg-info/dependency_links.txt
+writing entry points to controller_manager.egg-info/entry_points.txt
+writing top-level names to controller_manager.egg-info/top_level.txt
+writing manifest file 'controller_manager.egg-info/SOURCES.txt'
+reading manifest file 'controller_manager.egg-info/SOURCES.txt'
+writing manifest file 'controller_manager.egg-info/SOURCES.txt'
+running egg_info
+writing controller_manager.egg-info/PKG-INFO
+writing dependency_links to controller_manager.egg-info/dependency_links.txt
+writing entry points to controller_manager.egg-info/entry_points.txt
+writing top-level names to controller_manager.egg-info/top_level.txt
+reading manifest file 'controller_manager.egg-info/SOURCES.txt'
+writing manifest file 'controller_manager.egg-info/SOURCES.txt'
+[  9%] Built target ament_cmake_python_build_controller_manager_egg
+Installing hardware_spawner script to scripts
+Installing spawner script to scripts
+Installing unspawner script to scripts
+[  9%] Built target ament_cmake_python_build_controller_manager_scripts
+[  9%] Built target controller_manager_parameters
+[ 11%] [32mBuilding CXX object CMakeFiles/controller_manager.dir/src/controller_manager.cpp.o[0m
+[ 13%] [32m[1mLinking CXX static library libgmock_main.a[0m
+[ 13%] Built target gmock_main
+[ 15%] [32m[1mLinking CXX static library libgmock.a[0m
+[ 15%] Built target gmock
+[ 16%] [32m[1mLinking CXX shared library libcontroller_manager.so[0m
+[ 16%] Built target controller_manager
+[ 20%] [32mBuilding CXX object CMakeFiles/test_controller_failed_init.dir/test/test_controller_failed_init/test_controller_failed_init.cpp.o[0m
+[ 20%] [32mBuilding CXX object CMakeFiles/test_controller_manager_with_resource_manager.dir/test/test_controller_manager_with_resource_manager.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/test_controller.dir/test/test_controller/test_controller.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/test_sleeping_policies.dir/test/test_sleeping_policies.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/test_chainable_controller.dir/test/test_chainable_controller/test_chainable_controller.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/ros2_control_node.dir/src/sleeping_policies.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/test_controller_failed_activate.dir/test/test_controller_failed_activate/test_controller_failed_activate.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/test_controller_with_interfaces.dir/test/test_controller_with_interfaces/test_controller_with_interfaces.cpp.o[0m
+[ 33%] [32mBuilding CXX object CMakeFiles/ros2_control_node.dir/src/ros2_control_node.cpp.o[0m
+[ 35%] [32mBuilding CXX object CMakeFiles/test_sleeping_policies.dir/src/sleeping_policies.cpp.o[0m
+[ 37%] [32m[1mLinking CXX shared library libtest_controller_failed_init.so[0m
+[ 39%] [32m[1mLinking CXX shared library libtest_controller_failed_activate.so[0m
+[ 39%] Built target test_controller_failed_init
+[ 39%] Built target test_controller_failed_activate
+[ 41%] [32m[1mLinking CXX shared library libtest_controller_with_interfaces.so[0m
+[ 41%] Built target test_controller_with_interfaces
+[ 43%] [32m[1mLinking CXX shared library libtest_controller.so[0m
+[ 43%] Built target test_controller
+[ 47%] [32mBuilding CXX object CMakeFiles/test_load_controller.dir/test/test_load_controller.cpp.o[0m
+[ 47%] [32mBuilding CXX object CMakeFiles/test_hardware_spawner.dir/test/test_hardware_spawner.cpp.o[0m
+[ 49%] [32mBuilding CXX object CMakeFiles/test_hardware_management_srvs.dir/test/test_hardware_management_srvs.cpp.o[0m
+[ 52%] [32mBuilding CXX object CMakeFiles/test_controller_manager_with_namespace.dir/test/test_controller_manager_with_namespace.cpp.o[0m
+[ 52%] [32mBuilding CXX object CMakeFiles/test_controller_manager_hardware_error_handling.dir/test/test_controller_manager_hardware_error_handling.cpp.o[0m
+[ 60%] [32mBuilding CXX object CMakeFiles/test_release_interfaces.dir/test/test_release_interfaces.cpp.o[0m
+[ 60%] [32mBuilding CXX object CMakeFiles/test_controller_manager_urdf_passing.dir/test/test_controller_manager_urdf_passing.cpp.o[0m
+[ 60%] [32mBuilding CXX object CMakeFiles/test_advanced_spawner.dir/test/test_advanced_spawner.cpp.o[0m
+[ 60%] [32mBuilding CXX object CMakeFiles/test_spawner_unspawner.dir/test/test_spawner_unspawner.cpp.o[0m
+[ 62%] [32m[1mLinking CXX executable test_controller_manager_with_resource_manager[0m
+[ 64%] [32m[1mLinking CXX executable ros2_control_node[0m
+[ 64%] Built target test_controller_manager_with_resource_manager
+[ 64%] Built target ros2_control_node
+[ 66%] [32m[1mLinking CXX executable test_sleeping_policies[0m
+[ 66%] Built target test_sleeping_policies
+[ 67%] [32m[1mLinking CXX shared library libtest_chainable_controller.so[0m
+[ 67%] Built target test_chainable_controller
+[ 73%] [32mBuilding CXX object CMakeFiles/test_controller_manager_srvs.dir/test/test_controller_manager_srvs.cpp.o[0m
+[ 73%] [32mBuilding CXX object CMakeFiles/test_controller_manager.dir/test/test_controller_manager.cpp.o[0m
+[ 73%] [32mBuilding CXX object CMakeFiles/test_cleanup_controller.dir/test/test_cleanup_controller.cpp.o[0m
+[ 75%] [32mBuilding CXX object CMakeFiles/test_controllers_chaining_with_controller_manager.dir/test/test_controllers_chaining_with_controller_manager.cpp.o[0m
+[ 77%] [32m[1mLinking CXX executable test_hardware_spawner[0m
+[ 77%] Built target test_hardware_spawner
+[ 79%] [32m[1mLinking CXX executable test_controller_manager_urdf_passing[0m
+[ 81%] [32m[1mLinking CXX executable test_controller_manager_with_namespace[0m
+[ 81%] Built target test_controller_manager_urdf_passing
+[ 81%] Built target test_controller_manager_with_namespace
+[ 83%] [32m[1mLinking CXX executable test_load_controller[0m
+[ 83%] Built target test_load_controller
+[ 84%] [32m[1mLinking CXX executable test_controller_manager_hardware_error_handling[0m
+[ 84%] Built target test_controller_manager_hardware_error_handling
+[ 86%] [32m[1mLinking CXX executable test_release_interfaces[0m
+[ 86%] Built target test_release_interfaces
+[ 88%] [32m[1mLinking CXX executable test_hardware_management_srvs[0m
+[ 90%] [32m[1mLinking CXX executable test_cleanup_controller[0m
+[ 90%] Built target test_hardware_management_srvs
+[ 90%] Built target test_cleanup_controller
+[ 92%] [32m[1mLinking CXX executable test_advanced_spawner[0m
+[ 92%] Built target test_advanced_spawner
+[ 94%] [32m[1mLinking CXX executable test_controllers_chaining_with_controller_manager[0m
+[ 94%] Built target test_controllers_chaining_with_controller_manager
+[ 96%] [32m[1mLinking CXX executable test_spawner_unspawner[0m
+[ 96%] Built target test_spawner_unspawner
+[ 98%] [32m[1mLinking CXX executable test_controller_manager[0m
+[ 98%] Built target test_controller_manager
+[100%] [32m[1mLinking CXX executable test_controller_manager_srvs[0m
+[100%] Built target test_controller_manager_srvs
+-- Install configuration: "Release"
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager_parameters.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_controller/test_controller.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_controller_failed_init/test_controller_failed_init.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_failed_init.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_failed_init.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_chainable_controller/test_chainable_controller.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_chainable_controller.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_chainable_controller.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_controller_with_interfaces/test_controller_with_interfaces.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_with_interfaces.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_with_interfaces.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_controller_failed_activate/test_controller_failed_activate.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_failed_activate.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libtest_controller_failed_activate.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/test/test_ros2_control_node.yaml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/test/test_launch_utils/test_ros2_control_node_combined.yaml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/controller_spec.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/controller_manager.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/sleeping_policies.hpp
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libcontroller_manager.so
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/libcontroller_manager.so" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager/ros2_control_node
+-- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager/ros2_control_node" to ""
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/pythonpath.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/pythonpath.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info/top_level.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info/dependency_links.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info/entry_points.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info/SOURCES.txt
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager-4.50.0-py3.12.egg-info/PKG-INFO
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager/
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager//unspawner
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager//hardware_spawner
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/controller_manager//spawner
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/unspawner.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/controller_manager_services.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/hardware_spawner.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/__init__.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/test_utils.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/launch_utils.py
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/spawner.py
+Listing '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/__init__.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/controller_manager_services.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/hardware_spawner.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/launch_utils.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/spawner.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/test_utils.py'...
+Compiling '/home/simhatel-user/kinova_vla_teleop/install/controller_manager/lib/python3.12/site-packages/controller_manager/unspawner.py'...
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/library_path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/library_path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/ament_index/resource_index/package_run_dependencies/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/ament_index/resource_index/parent_prefix_path/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/ament_prefix_path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/ament_prefix_path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/path.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/environment/path.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/local_setup.bash
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/local_setup.sh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/local_setup.zsh
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/package.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/ament_index/resource_index/packages/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/ament_index/resource_index/controller_interface__pluginlib__plugin/controller_manager
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/export_controller_managerExport.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/export_controller_managerExport-release.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/controller_managerConfig.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/cmake/controller_managerConfig-version.cmake
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/share/controller_manager/package.xml
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/controller_manager/include/controller_manager/controller_manager/version.h

@@ -1,0 +1,41 @@
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:[m[K In member function ‘[01m[Kvirtual controller_interface::return_type picknik_twist_controller::PicknikTwistController::[01;32m[Kupdate[m[K(const rclcpp::Time&, const rclcpp::Duration&)[m[K’:
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:148:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  148 |   [01;35m[Kcommand_interfaces_[0].set_value((*twist_commands)->linear.x)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface_base.hpp:30[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/install/controller_interface/include/controller_interface/controller_interface/controller_interface.hpp:21[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/include/picknik_twist_controller/picknik_twist_controller.hpp:31[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:24[m[K:
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:149:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  149 |   [01;35m[Kcommand_interfaces_[1].set_value((*twist_commands)->linear.y)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:150:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  150 |   [01;35m[Kcommand_interfaces_[2].set_value((*twist_commands)->linear.z)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:151:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  151 |   [01;35m[Kcommand_interfaces_[3].set_value((*twist_commands)->angular.x)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:152:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  152 |   [01;35m[Kcommand_interfaces_[4].set_value((*twist_commands)->angular.y)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/src/picknik_controllers/picknik_twist_controller/src/picknik_twist_controller.cpp:153:35:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kbool hardware_interface::LoanedCommandInterface::[01;32m[Kset_value[m[K(const T&, unsigned int) [35m[K[with T = double][m[K[m[K’, declared with attribute ‘[01m[Knodiscard[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+  153 |   [01;35m[Kcommand_interfaces_[5].set_value((*twist_commands)->angular.z)[m[K;
+      |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/loaned_command_interface.hpp:118:22:[m[K [01;36m[Knote: [m[Kdeclared here
+  118 |   [[nodiscard]] bool [01;36m[Kset_value[m[K(const T & value, unsigned int max_tries = 10)
+      |                      [01;36m[K^~~~~~~~~[m[K

@@ -1,0 +1,236 @@
+[0.004s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros2_kortex/kortex_api -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/kortex_api
+[0.013s] [33mCMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
+[0.013s]   The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+[0.013s]   not set.  The policy's OLD behavior will be used.  When using a URL
+[0.013s]   download, the timestamps of extracted files should preferably be that of
+[0.013s]   the time of extraction, otherwise code that depends on the extracted
+[0.013s]   contents might not be rebuilt if the URL changes.  The OLD behavior
+[0.013s]   preserves the timestamps from the archive instead, but this is usually not
+[0.013s]   what you want.  Update your project to the NEW behavior or specify the
+[0.013s]   DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+[0.013s]   robustness issue.
+[0.013s] Call Stack (most recent call first):
+[0.013s]   CMakeLists.txt:4 (FetchContent_Declare)
+[0.013s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[0.013s] [0m
+[26.408s] -- The C compiler identification is GNU 13.3.0
+[26.458s] -- The CXX compiler identification is GNU 13.3.0
+[26.473s] -- Detecting C compiler ABI info
+[26.553s] -- Detecting C compiler ABI info - done
+[26.560s] -- Check for working C compiler: /usr/bin/cc - skipped
+[26.560s] -- Detecting C compile features
+[26.561s] -- Detecting C compile features - done
+[26.569s] -- Detecting CXX compiler ABI info
+[26.655s] -- Detecting CXX compiler ABI info - done
+[26.663s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[26.663s] -- Detecting CXX compile features
+[26.663s] -- Detecting CXX compile features - done
+[26.665s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[26.798s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[26.920s] -- Configuring done (26.9s)
+[26.921s] -- Generating done (0.0s)
+[26.922s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/kortex_api
+[26.926s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros2_kortex/kortex_api -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/kortex_api
+[26.927s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/kortex_api -- -j32 -l32
+[26.956s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/kortex_api -- -j32 -l32
+[26.957s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/kortex_api
+[26.965s] -- Install configuration: "Release"
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/version.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/SessionManager.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/TransportClientUdp.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/TransportClientTcp.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/FrameHandler.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/RouterClient.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ITransportClient.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/NotificationHandler.h
+[26.965s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/IRouterClient.h
+[26.966s] -- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Frame.h
+[26.966s] -- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/version.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/HeaderInfo.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KinovaTcpUtilities.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KError.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/TransportBridgeDummy.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KDetailedException.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KBasicException.h
+[26.966s] -- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Errors.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ControlConfig.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfig.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Test.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Session.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/InterconnectCyclicMessage.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/GripperCyclicMessage.pb.h
+[26.966s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/DeviceManager.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/DeviceConfig.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorCyclic.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ProductConfiguration.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/GripperCyclic.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/VisionConfig.pb.h
+[26.967s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Base.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/GripperConfig.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Common.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseCyclic.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Frame.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/InterconnectConfig.pb.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/InterconnectCyclic.pb.h
+[26.968s] -- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/GripperCyclicClientRpc.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ControlConfigClientRpc.h
+[26.968s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/InterconnectCyclicClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/VisionConfigClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/TestClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/SessionClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/DeviceConfigClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/InterconnectConfigClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/DeviceManagerClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorCyclicClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfigClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseCyclicClientRpc.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_type_handler.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/generated_message_util.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/unknown_field_set.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/type_resolver.h
+[26.969s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/time_util.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/message_differencer.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/field_mask_util.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/delimited_message_util.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/field_comparator.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/type_resolver_util.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/util/json_util.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/text_format.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_entry.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/descriptor.pb.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_field_inl.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/generated_enum_reflection.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/type.pb.h
+[26.970s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/has_bits.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/arenastring.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/wire_format.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/timestamp.pb.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_power.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/status.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/once.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_arm_gcc.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/macros.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_arm64_gcc.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/fastmem.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/stl_util.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/mutex.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_generic_c11_atomic.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/common.h
+[26.971s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_arm_qnx.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/singleton.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_generic_gcc.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_x86_msvc.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomic_sequence_num.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/shared_ptr.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/stringpiece.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_ppc_gcc.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_solaris.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/casts.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/template_util.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/logging.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_x86_gcc.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/bytestream.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/scoped_ptr.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/platform_macros.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_mips_gcc.h
+[26.972s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/callback.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/port.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/type_traits.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/hash.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomicops_internals_tsan.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/source_context.pb.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/empty.pb.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/wire_format_lite_inl.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/message.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/repeated_field.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/wrappers.pb.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/reflection.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/wire_format_lite.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/metadata_lite.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_field.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/any.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/dynamic_message.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_entry_lite.h
+[26.973s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/service.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/reflection_ops.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/python
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/python/python_generator.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/parser.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/javanano
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/javanano/javanano_generator.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/ruby
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/ruby/ruby_generator.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/cpp
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/cpp/cpp_generator.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/csharp
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/csharp/csharp_names.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/csharp/csharp_generator.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/plugin.h
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/objectivec
+[26.974s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/objectivec/objectivec_helpers.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/objectivec/objectivec_generator.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/js
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/js/js_generator.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/js/well_known_types_embed.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/php
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/php/php_generator.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/code_generator.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/java
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/java/java_generator.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/java/java_names.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/importer.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/command_line_interface.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/compiler/plugin.pb.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/descriptor_database.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/generated_message_reflection.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/strtod.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/zero_copy_stream_impl_lite.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/tokenizer.h
+[26.975s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/zero_copy_stream.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/zero_copy_stream_impl.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/coded_stream.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/gzip_stream.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/io/printer.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/extension_set.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_field_lite.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/generated_enum_util.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/api.pb.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/struct.pb.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/generated_message_table_driven.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/duration.pb.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/metadata.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/arena_impl.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/any.pb.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/descriptor.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/arena.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/message_lite.h
+[26.976s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/field_mask.pb.h
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/ament_index/resource_index/package_run_dependencies/kortex_api
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/ament_index/resource_index/parent_prefix_path/kortex_api
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/environment/ament_prefix_path.sh
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/environment/ament_prefix_path.dsv
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/environment/path.sh
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/environment/path.dsv
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/local_setup.bash
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/local_setup.sh
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/local_setup.zsh
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/local_setup.dsv
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/package.dsv
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/ament_index/resource_index/packages/kortex_api
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/cmake/ament_cmake_export_include_directories-extras.cmake
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/cmake/kortex_apiConfig.cmake
+[26.977s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/cmake/kortex_apiConfig-version.cmake
+[26.978s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/kortex_api/share/kortex_api/package.xml
+[26.980s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/kortex_api' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/kortex_api

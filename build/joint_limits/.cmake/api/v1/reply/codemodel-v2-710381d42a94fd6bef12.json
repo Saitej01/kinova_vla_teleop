@@ -1,0 +1,247 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-ceb2d917acd04b584da3.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					]
+				},
+				{
+					"build" : "gmock",
+					"jsonFile" : "directory-gmock-Release-4c8667082ed8f149e75b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gmock_vendor",
+					"targetIndexes" : 
+					[
+						1,
+						2
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-Release-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 2,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "joint_limits",
+					"targetIndexes" : 
+					[
+						0,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gmock",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						1,
+						2
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						2
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_generate_version_header__joint_limits::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_generate_version_header__joint_limits-Release-70f3f8ac70b5d599d08d.json",
+					"name" : "ament_generate_version_header__joint_limits",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gmock::@0590522bda6a4df7f28a",
+					"jsonFile" : "target-gmock-Release-e4df61b73b237e4e5efb.json",
+					"name" : "gmock",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gmock_main::@0590522bda6a4df7f28a",
+					"jsonFile" : "target-gmock_main-Release-c5efa9c6b1e02f88f665.json",
+					"name" : "gmock_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-Release-aa553d2450f20f158813.json",
+					"name" : "gtest",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-Release-a3154a79699eba2dfa05.json",
+					"name" : "gtest_main",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_limiter_interface::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_limiter_interface-Release-313879cceed5c30906d6.json",
+					"name" : "joint_limiter_interface",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_limits_helpers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_limits_helpers-Release-fca5dca385fb613e75a3.json",
+					"name" : "joint_limits_helpers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_limits_rosparam_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_limits_rosparam_test-Release-9afbb2d3d9c92cd1153a.json",
+					"name" : "joint_limits_rosparam_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_limits_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_limits_uninstall-Release-736482c1d9fe60474cdf.json",
+					"name" : "joint_limits_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_limits_urdf_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_limits_urdf_test-Release-2076b824dbda9ed19ef6.json",
+					"name" : "joint_limits_urdf_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_saturation_limiter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_saturation_limiter-Release-31ba92897384bf12a59d.json",
+					"name" : "joint_saturation_limiter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_joint_range_limiter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_joint_range_limiter-Release-3a6938fca2acbf5010e1.json",
+					"name" : "test_joint_range_limiter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_joint_saturation_limiter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_joint_saturation_limiter-Release-d302469b5feb777cbc91.json",
+					"name" : "test_joint_saturation_limiter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_joint_soft_limiter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_joint_soft_limiter-Release-41769952b8ac0f47f265.json",
+					"name" : "test_joint_soft_limiter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-Release-252343e73e3ea412575e.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/simhatel-user/kinova_vla_teleop/build/joint_limits",
+		"source" : "/home/simhatel-user/kinova_vla_teleop/src/ros2_control/joint_limits"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

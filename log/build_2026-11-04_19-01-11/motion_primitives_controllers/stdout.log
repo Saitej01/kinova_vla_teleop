@@ -1,0 +1,39 @@
+[  7%] Built target motion_primitives_forward_controller_parameters
+[ 23%] Built target gmock_main
+[ 46%] Built target gmock
+[ 69%] Built target motion_primitives_controllers
+[ 84%] Built target test_load_motion_primitives_forward_controller
+[100%] Built target test_motion_primitives_forward_controller
+-- Install configuration: "Release"
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include/motion_primitives_controllers/motion_primitives_forward_controller_parameters.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/controller_plugins.xml
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/lib/libmotion_primitives_controllers.so
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include/motion_primitives_controllers/motion_primitives_forward_controller.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/include/motion_primitives_controllers/motion_primitives_base_controller.hpp
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/library_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/library_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/ament_index/resource_index/package_run_dependencies/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/ament_index/resource_index/parent_prefix_path/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/ament_prefix_path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/path.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/environment/path.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/local_setup.bash
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/local_setup.sh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/local_setup.zsh
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/local_setup.dsv
+-- Installing: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/package.dsv
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/ament_index/resource_index/packages/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/ament_index/resource_index/controller_interface__pluginlib__plugin/motion_primitives_controllers
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/export_motion_primitives_controllersExport.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/export_motion_primitives_controllersExport-release.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/ament_cmake_export_libraries-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/motion_primitives_controllersConfig.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/cmake/motion_primitives_controllersConfig-version.cmake
+-- Up-to-date: /home/simhatel-user/kinova_vla_teleop/install/motion_primitives_controllers/share/motion_primitives_controllers/package.xml

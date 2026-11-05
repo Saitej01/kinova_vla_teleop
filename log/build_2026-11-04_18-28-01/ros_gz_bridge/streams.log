@@ -1,0 +1,339 @@
+[0.006s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge
+[0.040s] -- The C compiler identification is GNU 13.3.0
+[0.072s] -- The CXX compiler identification is GNU 13.3.0
+[0.082s] -- Detecting C compiler ABI info
+[0.134s] -- Detecting C compiler ABI info - done
+[0.141s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.142s] -- Detecting C compile features
+[0.142s] -- Detecting C compile features - done
+[0.148s] -- Detecting CXX compiler ABI info
+[0.203s] -- Detecting CXX compiler ABI info - done
+[0.211s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.211s] -- Detecting CXX compile features
+[0.211s] -- Detecting CXX compile features - done
+[0.213s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.295s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.349s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.369s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.375s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.382s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.390s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.426s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.428s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.476s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.492s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.508s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.548s] -- Found rclcpp_components: 28.1.22 (/opt/ros/jazzy/share/rclcpp_components/cmake)
+[0.566s] -- Found yaml_cpp_vendor: 9.0.1 (/opt/ros/jazzy/share/yaml_cpp_vendor/cmake)
+[0.566s] -- Setting yaml-cpp_DIR to: '/opt/ros/jazzy/share/yaml_cpp_vendor/cmake/../../../opt/yaml_cpp_vendor/share/cmake/yaml-cpp'
+[0.568s] -- Found gz_transport_vendor: 0.0.9 (/opt/ros/jazzy/share/gz_transport_vendor/cmake)
+[0.574s] -- Looking for gz-transport13 -- found version 13.6.0
+[0.578s] -- Searching for dependencies of gz-transport13
+[0.648s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+[0.656s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[0.659s] -- Checking for module 'libzmq >= 4'
+[0.668s] --   Found libzmq, version 4.3.5
+[0.692s] -- Found ZeroMQ: TRUE (Required is at least version "4") 
+[0.695s] -- Checking for module 'uuid'
+[0.703s] --   Found uuid, version 2.39.3
+[0.723s] -- Found UUID: TRUE  
+[0.724s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.724s] -- Searching for dependencies of gz-utils2
+[0.724s] -- Searching for <gz-utils2> component [cli]
+[0.725s] -- Looking for gz-utils2-cli -- found version 2.2.1
+[0.725s] -- Searching for dependencies of gz-utils2-cli
+[0.727s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.727s] -- Searching for dependencies of gz-msgs10
+[0.737s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.737s] -- Looking for gz-math7 -- found version 7.7.0
+[0.738s] -- Searching for dependencies of gz-math7
+[0.738s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.741s] -- Checking for module 'tinyxml2'
+[0.749s] --   Found tinyxml2, version 10.0.0
+[0.771s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.830s] -- Found builtin_interfaces: 2.0.4 (/opt/ros/jazzy/share/builtin_interfaces/cmake)
+[0.847s] -- Found actuator_msgs: 0.0.1 (/opt/ros/jazzy/share/actuator_msgs/cmake)
+[0.855s] -- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.863s] -- Found gps_msgs: 3.1.1 (/opt/ros/jazzy/share/gps_msgs/cmake)
+[0.873s] -- Found marine_acoustic_msgs: 2.1.0 (/opt/ros/jazzy/share/marine_acoustic_msgs/cmake)
+[0.887s] -- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.887s] -- Found rcl_interfaces: 2.0.4 (/opt/ros/jazzy/share/rcl_interfaces/cmake)
+[0.902s] -- Found ros_gz_interfaces: 1.0.25 (/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/share/ros_gz_interfaces/cmake)
+[0.903s] -- Found rosgraph_msgs: 2.0.4 (/opt/ros/jazzy/share/rosgraph_msgs/cmake)
+[0.915s] -- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.915s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.944s] -- Found tf2_msgs: 0.36.23 (/opt/ros/jazzy/share/tf2_msgs/cmake)
+[0.955s] -- Found trajectory_msgs: 5.3.8 (/opt/ros/jazzy/share/trajectory_msgs/cmake)
+[0.965s] -- Found vision_msgs: 4.1.1 (/opt/ros/jazzy/share/vision_msgs/cmake)
+[1.068s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.124s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[1.206s] -- Found PythonExtra: /usr/bin/python3  
+[1.217s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[1.219s] -- Found Threads: TRUE  
+[1.234s] -- Added test 'copyright' to check source files copyright and LICENSE
+[1.235s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[1.236s] -- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/include>;$<BUILD_INTERFACE:/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src>;/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/include;/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/test;/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/test/subscribers;/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src
+[1.236s] -- Configured cppcheck exclude dirs and/or files: 
+[1.238s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[1.238s] -- Configured cpplint exclude dirs and/or files: 
+[1.238s] -- Added test 'flake8' to check Python code syntax and style conventions
+[1.238s] -- Configured 'flake8' exclude dirs and/or files: 
+[1.239s] -- Added test 'lint_cmake' to check CMake code style
+[1.239s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[1.241s] -- Added test 'uncrustify' to check C / C++ code style
+[1.241s] -- Configured uncrustify additional arguments: 
+[1.241s] -- Added test 'xmllint' to check XML markup files
+[1.243s] -- Configuring done (1.2s)
+[1.313s] -- Generating done (0.1s)
+[1.332s] -- Build files have been written to: /home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge
+[1.342s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge
+[1.343s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge -- -j32 -l32
+[1.372s] [  1%] [34m[1mGenerating factories for interface types[0m
+[1.377s] [  2%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[1.379s] [  2%] [32mBuilding CXX object CMakeFiles/bridge_node.dir/rclcpp_components/node_main_bridge_node.cpp.o[0m
+[1.379s] [  3%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[1.382s] [  3%] Built target ament_cmake_python_copy_ros_gz_bridge
+[1.383s] [  3%] Built target ament_cmake_python_copy_ros_gz_bridge_setup
+[1.490s] running egg_info
+[1.491s] creating ros_gz_bridge.egg-info
+[1.499s] writing ros_gz_bridge.egg-info/PKG-INFO
+[1.499s] writing dependency_links to ros_gz_bridge.egg-info/dependency_links.txt
+[1.499s] writing entry points to ros_gz_bridge.egg-info/entry_points.txt
+[1.499s] writing top-level names to ros_gz_bridge.egg-info/top_level.txt
+[1.499s] writing manifest file 'ros_gz_bridge.egg-info/SOURCES.txt'
+[1.525s] reading manifest file 'ros_gz_bridge.egg-info/SOURCES.txt'
+[1.525s] writing manifest file 'ros_gz_bridge.egg-info/SOURCES.txt'
+[1.543s] [  3%] Built target ament_cmake_python_build_ros_gz_bridge_egg
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/ros_gz_bridge.cpp.o[0m
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/bridge_handle.cpp.o[0m
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/service_factory_interface.cpp.o[0m
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/bridge_handle_gz_to_ros.cpp.o[0m
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/service_factories/ros_gz_interfaces.cpp.o[0m
+[1.580s] [  9%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/bridge_handle_ros_to_gz.cpp.o[0m
+[1.580s] [ 14%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/gps_msgs.cpp.o[0m
+[1.580s] [ 17%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/builtin_interfaces.cpp.o[0m
+[1.580s] [ 18%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/std_msgs.cpp.o[0m
+[1.583s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/utils.cpp.o[0m
+[1.583s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/factory_interface.cpp.o[0m
+[1.583s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/geometry_msgs.cpp.o[0m
+[1.583s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/sensor_msgs.cpp.o[0m
+[1.583s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/nav_msgs.cpp.o[0m
+[1.584s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/rosgraph_msgs.cpp.o[0m
+[1.584s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/bridge_config.cpp.o[0m
+[1.584s] [ 20%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/rcl_interfaces.cpp.o[0m
+[1.584s] [ 24%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/ros_gz_interfaces.cpp.o[0m
+[1.584s] [ 26%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/actuator_msgs.cpp.o[0m
+[1.584s] [ 26%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/builtin_interfaces.cpp.o[0m
+[1.584s] [ 26%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/marine_acoustic_msgs.cpp.o[0m
+[1.584s] [ 26%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/get_mappings.cpp.o[0m
+[1.584s] [ 26%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/get_factory.cpp.o[0m
+[1.584s] [ 27%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/geometry_msgs.cpp.o[0m
+[1.584s] [ 28%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/trajectory_msgs.cpp.o[0m
+[1.584s] [ 29%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/tf2_msgs.cpp.o[0m
+[1.584s] [ 30%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/src/convert/vision_msgs.cpp.o[0m
+[1.584s] [ 31%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/actuator_msgs.cpp.o[0m
+[1.584s] [ 32%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/gps_msgs.cpp.o[0m
+[1.846s] [ 33%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/marine_acoustic_msgs.cpp.o[0m
+[2.071s] [ 34%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[2.186s] [ 34%] Built target gtest_main
+[2.206s] [ 35%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/nav_msgs.cpp.o[0m
+[2.503s] [ 36%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/rcl_interfaces.cpp.o[0m
+[2.533s] [ 37%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/ros_gz_interfaces.cpp.o[0m
+[2.564s] [ 38%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/rosgraph_msgs.cpp.o[0m
+[2.578s] [ 39%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/sensor_msgs.cpp.o[0m
+[2.582s] [ 40%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/std_msgs.cpp.o[0m
+[2.614s] [ 41%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/tf2_msgs.cpp.o[0m
+[2.650s] [ 42%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/trajectory_msgs.cpp.o[0m
+[2.670s] [ 43%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge.dir/generated/factories/vision_msgs.cpp.o[0m
+[4.668s] [ 44%] [32m[1mLinking CXX executable bridge_node[0m
+[4.806s] [ 44%] Built target bridge_node
+[7.283s] In file included from [01m[K/usr/include/c++/13/mutex:43[m[K,
+[7.283s]                  from [01m[K/usr/include/gz/transport13/gz/transport/Node.hh:23[m[K,
+[7.283s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge.hpp:23[m[K,
+[7.283s]                  from [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:15[m[K:
+[7.283s] In constructor ‘[01m[Kconstexpr std::chrono::duration<_Rep, _Period>::[01;32m[Kduration[m[K(const _Rep2&) [35m[K[with _Rep2 = int; <template-parameter-2-2> = void; _Rep = long int; _Period = std::ratio<1, 1000>][m[K[m[K’,
+[7.283s]     inlined from ‘[01m[Kros_gz_bridge::RosGzBridge::[01;32m[KRosGzBridge[m[K(const rclcpp::NodeOptions&)[m[K’ at [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:115:45[m[K:
+[7.283s] [01m[K/usr/include/c++/13/bits/chrono.h:574:17:[m[K [01;35m[Kwarning: [m[K‘[01m[Kheartbeat[m[K’ may be used uninitialized [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wmaybe-uninitialized-Wmaybe-uninitialized]8;;[m[K]
+[7.283s]   574 |           : __r([01;35m[Kstatic_cast<rep>(__rep)[m[K) { }
+[7.283s]       |                 [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~[m[K
+[7.283s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:[m[K In constructor ‘[01m[Kros_gz_bridge::RosGzBridge::[01;32m[KRosGzBridge[m[K(const rclcpp::NodeOptions&)[m[K’:
+[7.283s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:113:7:[m[K [01;36m[Knote: [m[K‘[01m[Kheartbeat[m[K’ was declared here
+[7.283s]   113 |   int [01;36m[Kheartbeat[m[K;
+[7.284s]       |       [01;36m[K^~~~~~~~~[m[K
+[7.736s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:[m[K In member function ‘[01m[Kvoid ros_gz_bridge::RosGzBridge::[01;32m[Kspin[m[K()[m[K’:
+[7.736s] [01m[K/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge/src/ros_gz_bridge.cpp:125:10:[m[K [01;35m[Kwarning: [m[K‘[01m[Kexpand_names[m[K’ may be used uninitialized [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wmaybe-uninitialized-Wmaybe-uninitialized]8;;[m[K]
+[7.736s]   125 |     bool [01;35m[Kexpand_names[m[K;
+[7.736s]       |          [01;35m[K^~~~~~~~~~~~[m[K
+[9.878s] [ 45%] [32m[1mLinking CXX static library libgtest.a[0m
+[9.937s] [ 45%] Built target gtest
+[9.953s] [ 50%] [32mBuilding CXX object CMakeFiles/test_utils.dir/test/utils/ros_test_msg.cpp.o[0m
+[9.953s] [ 50%] [32mBuilding CXX object CMakeFiles/test_rcl_interfaces.dir/src/convert/rcl_interfaces.cpp.o[0m
+[9.953s] [ 50%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge_gid_filtering.dir/test/test_gid_filtering.cpp.o[0m
+[9.953s] [ 50%] [32mBuilding CXX object CMakeFiles/test_utils.dir/test/utils/gz_test_msg.cpp.o[0m
+[9.953s] [ 50%] [32mBuilding CXX object CMakeFiles/test_rcl_interfaces.dir/src/convert/rcl_interfaces_TEST.cpp.o[0m
+[12.390s] [ 51%] [32m[1mLinking CXX executable test_rcl_interfaces[0m
+[12.549s] [ 51%] Built target test_rcl_interfaces
+[16.234s] [ 52%] [32m[1mLinking CXX executable ros_gz_bridge_gid_filtering[0m
+[16.369s] [ 52%] Built target ros_gz_bridge_gid_filtering
+[18.110s] [ 53%] [32m[1mLinking CXX static library libtest_utils.a[0m
+[18.169s] [ 53%] Built target test_utils
+[18.180s] [ 57%] [34m[1mGenerating test helpers[0m
+[18.180s] [ 57%] [34m[1mGenerating test helpers[0m
+[18.180s] [ 57%] [34m[1mGenerating test helpers[0m
+[18.180s] [ 57%] [34m[1mGenerating test helpers[0m
+[18.188s] [ 60%] [32mBuilding CXX object CMakeFiles/test_ros_client.dir/test/serverclient/ros_client.cpp.o[0m
+[18.189s] [ 60%] [32mBuilding CXX object CMakeFiles/test_gz_server.dir/test/serverclient/gz_server.cpp.o[0m
+[18.189s] [ 60%] [32mBuilding CXX object CMakeFiles/test_launch_action_subscriber.dir/test/subscribers/launch_action_subscriber.cpp.o[0m
+[18.575s] [ 61%] [32mBuilding CXX object CMakeFiles/test_gz_subscriber.dir/generated/test/gz_subscriber.cpp.o[0m
+[18.598s] [ 62%] [32mBuilding CXX object CMakeFiles/test_ros_publisher.dir/generated/test/ros_publisher.cpp.o[0m
+[18.603s] [ 63%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/test/subscribers/ros_subscriber.cpp.o[0m
+[18.609s] [ 64%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/builtin_interfaces_subscriber.cpp.o[0m
+[18.612s] [ 65%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/actuator_msgs_subscriber.cpp.o[0m
+[18.614s] [ 66%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/geometry_msgs_subscriber.cpp.o[0m
+[18.616s] [ 67%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/gps_msgs_subscriber.cpp.o[0m
+[18.624s] [ 68%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/marine_acoustic_msgs_subscriber.cpp.o[0m
+[18.626s] [ 69%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/nav_msgs_subscriber.cpp.o[0m
+[18.630s] [ 70%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/rcl_interfaces_subscriber.cpp.o[0m
+[18.630s] [ 71%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/ros_gz_interfaces_subscriber.cpp.o[0m
+[18.630s] [ 72%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/sensor_msgs_subscriber.cpp.o[0m
+[18.634s] [ 73%] [32mBuilding CXX object CMakeFiles/test_gz_publisher.dir/generated/test/gz_publisher.cpp.o[0m
+[18.638s] [ 74%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/rosgraph_msgs_subscriber.cpp.o[0m
+[18.639s] [ 75%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/std_msgs_subscriber.cpp.o[0m
+[18.657s] [ 76%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/trajectory_msgs_subscriber.cpp.o[0m
+[18.659s] [ 77%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/tf2_msgs_subscriber.cpp.o[0m
+[18.668s] [ 78%] [32mBuilding CXX object CMakeFiles/test_ros_subscriber.dir/generated/test/vision_msgs_subscriber.cpp.o[0m
+[26.731s] [ 79%] [32m[1mLinking CXX executable test_ros_client[0m
+[27.157s] [ 79%] Built target test_ros_client
+[27.768s] [ 80%] [32m[1mLinking CXX executable test_gz_server[0m
+[28.076s] [ 80%] Built target test_gz_server
+[28.426s] [ 81%] [32m[1mLinking CXX executable test_gz_publisher[0m
+[28.801s] [ 81%] Built target test_gz_publisher
+[40.999s] [ 82%] [32m[1mLinking CXX executable test_launch_action_subscriber[0m
+[41.262s] [ 82%] Built target test_launch_action_subscriber
+[44.955s] [ 83%] [32m[1mLinking CXX executable test_gz_subscriber[0m
+[45.163s] [ 83%] Built target test_gz_subscriber
+[68.567s] [ 84%] [32m[1mLinking CXX executable test_ros_subscriber[0m
+[69.245s] [ 84%] Built target test_ros_subscriber
+[72.204s] [ 85%] [32m[1mLinking CXX shared library libros_gz_bridge.so[0m
+[73.128s] [ 85%] Built target ros_gz_bridge
+[73.143s] [ 85%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge_bridge_config.dir/test/bridge_config.cpp.o[0m
+[73.143s] [ 86%] [32mBuilding CXX object CMakeFiles/parameter_bridge.dir/src/parameter_bridge.cpp.o[0m
+[73.143s] [ 87%] [32mBuilding CXX object CMakeFiles/static_bridge.dir/src/static_bridge.cpp.o[0m
+[73.143s] [ 89%] [32mBuilding CXX object CMakeFiles/test_sensor_msgs.dir/src/convert/sensor_msgs_TEST.cpp.o[0m
+[73.143s] [ 89%] [32mBuilding CXX object CMakeFiles/test_ros_gz_interfaces.dir/src/convert/ros_gz_interfaces.cpp.o[0m
+[73.143s] [ 90%] [32mBuilding CXX object CMakeFiles/bridge_types.dir/src/bridge_types.cpp.o[0m
+[73.143s] [ 92%] [32mBuilding CXX object CMakeFiles/test_ros_gz_interfaces.dir/src/convert/ros_gz_interfaces_TEST.cpp.o[0m
+[73.143s] [ 92%] [32mBuilding CXX object CMakeFiles/ros_gz_bridge_node_lifetime.dir/test/test_node_lifetime.cpp.o[0m
+[73.455s] [ 93%] [32m[1mLinking CXX executable bridge_types[0m
+[74.228s] [ 93%] Built target bridge_types
+[74.374s] [ 94%] [32m[1mLinking CXX executable ros_gz_bridge_bridge_config[0m
+[74.571s] [ 95%] [32m[1mLinking CXX executable test_sensor_msgs[0m
+[74.983s] [ 95%] Built target ros_gz_bridge_bridge_config
+[75.094s] [ 96%] [32m[1mLinking CXX executable static_bridge[0m
+[75.151s] [ 97%] [32m[1mLinking CXX executable parameter_bridge[0m
+[75.315s] [ 97%] Built target test_sensor_msgs
+[75.717s] [ 97%] Built target static_bridge
+[75.764s] [ 97%] Built target parameter_bridge
+[75.934s] [ 98%] [32m[1mLinking CXX executable ros_gz_bridge_node_lifetime[0m
+[76.470s] [ 98%] Built target ros_gz_bridge_node_lifetime
+[76.737s] [ 99%] [32m[1mLinking CXX executable test_ros_gz_interfaces[0m
+[77.585s] [ 99%] Built target test_ros_gz_interfaces
+[82.170s] [100%] [32m[1mLinking CXX executable test_ros_publisher[0m
+[82.482s] [100%] Built target test_ros_publisher
+[82.504s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge -- -j32 -l32
+[82.504s] Invoking command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge
+[82.510s] -- Install configuration: "Release"
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/pythonpath.sh
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/pythonpath.dsv
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info/top_level.txt
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info/dependency_links.txt
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info/entry_points.txt
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info/SOURCES.txt
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge-1.0.25-py3.12.egg-info/PKG-INFO
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge
+[82.511s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions
+[82.512s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions/ros_gz_bridge.py
+[82.512s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions/__init__.py
+[82.512s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/__init__.py
+[82.512s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/mappings.py
+[82.535s] Listing '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge'...
+[82.535s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/__init__.py'...
+[82.535s] Listing '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions'...
+[82.535s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions/__init__.py'...
+[82.535s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/actions/ros_gz_bridge.py'...
+[82.535s] Compiling '/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/python3.12/site-packages/ros_gz_bridge/mappings.py'...
+[82.537s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/bridge_node
+[82.538s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/bridge_node" to ""
+[82.538s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/libros_gz_bridge.so
+[82.556s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/libros_gz_bridge.so" to ""
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/bridge_config.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/marine_acoustic_msgs.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/trajectory_msgs.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/sensor_msgs.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/vision_msgs.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/builtin_interfaces.hpp
+[82.557s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/std_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/nav_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/ros_gz_interfaces.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/actuator_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/rcl_interfaces.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/gps_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/geometry_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/rosgraph_msgs.hpp
+[82.558s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert/tf2_msgs.hpp
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/convert_decl.hpp
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/include/ros_gz_bridge/ros_gz_bridge/ros_gz_bridge.hpp
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/launch
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/launch/ros_gz_bridge.launch
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/launch/clock_bridge.launch
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/launch/ros_gz_bridge.launch.py
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/parameter_bridge
+[82.559s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/parameter_bridge" to ""
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/static_bridge
+[82.559s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/static_bridge" to ""
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/bridge_types
+[82.559s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/bridge_types" to ""
+[82.559s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_launch_action_subscriber
+[82.560s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_launch_action_subscriber" to ""
+[82.560s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_publisher
+[82.562s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_publisher" to ""
+[82.563s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_subscriber
+[82.576s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_subscriber" to ""
+[82.576s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_publisher
+[82.576s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_publisher" to ""
+[82.576s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_subscriber
+[82.577s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_subscriber" to ""
+[82.577s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_server
+[82.577s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_gz_server" to ""
+[82.577s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_client
+[82.577s] -- Set non-toolchain portion of runtime path of "/home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/lib/ros_gz_bridge/test_ros_client" to ""
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/library_path.sh
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/library_path.dsv
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ament_index/resource_index/package_run_dependencies/ros_gz_bridge
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ament_index/resource_index/parent_prefix_path/ros_gz_bridge
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/ament_prefix_path.sh
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/ament_prefix_path.dsv
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/path.sh
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/environment/path.dsv
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/local_setup.bash
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/local_setup.sh
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/local_setup.zsh
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/local_setup.dsv
+[82.578s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/package.dsv
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ament_index/resource_index/packages/ros_gz_bridge
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ament_index/resource_index/rclcpp_components/ros_gz_bridge
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/export_ros_gz_bridgeExport.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/export_ros_gz_bridgeExport-release.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ament_cmake_export_include_directories-extras.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ament_cmake_export_libraries-extras.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ament_cmake_export_targets-extras.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ament_cmake_export_dependencies-extras.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ros_gz_bridgeConfig.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/cmake/ros_gz_bridgeConfig-version.cmake
+[82.579s] -- Installing: /home/simhatel-user/kinova_vla_teleop/install/ros_gz_bridge/share/ros_gz_bridge/package.xml
+[82.581s] Invoked command in '/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge' returned '0': AMENT_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/simhatel-user/kinova_vla_teleop/install/ros_gz_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge

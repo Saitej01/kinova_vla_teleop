@@ -1,0 +1,23 @@
+In file included from [01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock.h:58[m[K,
+                 from [01m[K/home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example/test/example_test_gmock.cpp:35[m[K:
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:73:49:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   73 | constexpr bool StartsWith(const char (&prefix)[N[01;35m[K][m[K, const char (&str)[M]) {
+      |                                                 [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:73:71:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   73 | constexpr bool StartsWith(const char (&prefix)[N], const char (&str)[M[01;35m[K][m[K) {
+      |                                                                       [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:78:47:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   78 | constexpr bool EndsWith(const char (&suffix)[N[01;35m[K][m[K, const char (&str)[M]) {
+      |                                               [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:78:69:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   78 | constexpr bool EndsWith(const char (&suffix)[N], const char (&str)[M[01;35m[K][m[K) {
+      |                                                                     [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:83:40:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   83 | constexpr bool Equals(const char (&a)[N[01;35m[K][m[K, const char (&b)[M]) {
+      |                                        [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:83:60:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   83 | constexpr bool Equals(const char (&a)[N], const char (&b)[M[01;35m[K][m[K) {
+      |                                                            [01;35m[K^[m[K
+[01m[K/opt/ros/jazzy/src/gmock_vendor/include/gmock/gmock-function-mocker.h:88:49:[m[K [01;35m[Kwarning: [m[Kconversion to ‘[01m[Klong unsigned int[m[K’ from ‘[01m[Kint[m[K’ may change the sign of the result [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-conversion-Wsign-conversion]8;;[m[K]
+   88 | constexpr bool ValidateSpec(const char (&spec)[N[01;35m[K][m[K) {
+      |                                                 [01;35m[K^[m[K

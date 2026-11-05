@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "control_msgs__rs",
+		"source" : "/home/simhatel-user/kinova_vla_teleop/build/control_msgs/control_msgs__rs"
+	}
+}

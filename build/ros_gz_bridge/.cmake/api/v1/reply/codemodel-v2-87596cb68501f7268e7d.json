@@ -1,0 +1,319 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-2f3cb9642ea5f85da24f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10.2"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-Release-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						5,
+						6
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "ros_gz_bridge",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_ros_gz_bridge_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_ros_gz_bridge_egg-Release-fa378a4ffe675cb75120.json",
+					"name" : "ament_cmake_python_build_ros_gz_bridge_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_ros_gz_bridge::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_ros_gz_bridge-Release-4eb508be271f9361fd8e.json",
+					"name" : "ament_cmake_python_copy_ros_gz_bridge",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_ros_gz_bridge_setup::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_ros_gz_bridge_setup-Release-b447718ea44a79b95f88.json",
+					"name" : "ament_cmake_python_copy_ros_gz_bridge_setup",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bridge_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bridge_node-Release-a8acbb9950865cfefb82.json",
+					"name" : "bridge_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bridge_types::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bridge_types-Release-8f6219342b3236b13112.json",
+					"name" : "bridge_types",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-Release-cbb631d817541a1bffb3.json",
+					"name" : "gtest",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-Release-8a6780d21137c6bf2e5d.json",
+					"name" : "gtest_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "parameter_bridge::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-parameter_bridge-Release-eae48e99ee9ee51227aa.json",
+					"name" : "parameter_bridge",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ros_gz_bridge::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ros_gz_bridge-Release-b59b7ed2acaab60cf3b3.json",
+					"name" : "ros_gz_bridge",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ros_gz_bridge_bridge_config::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ros_gz_bridge_bridge_config-Release-d254e33aaee094db3ec6.json",
+					"name" : "ros_gz_bridge_bridge_config",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ros_gz_bridge_gid_filtering::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ros_gz_bridge_gid_filtering-Release-12675a00dbe8ffe9f713.json",
+					"name" : "ros_gz_bridge_gid_filtering",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ros_gz_bridge_node_lifetime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ros_gz_bridge_node_lifetime-Release-5c9bf8bd8a53b55ed84b.json",
+					"name" : "ros_gz_bridge_node_lifetime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ros_gz_bridge_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ros_gz_bridge_uninstall-Release-8a149d1b4b7cb29eb4bb.json",
+					"name" : "ros_gz_bridge_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "static_bridge::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-static_bridge-Release-a559eda07f5ac99f98ed.json",
+					"name" : "static_bridge",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_gz_publisher::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_gz_publisher-Release-e2dc9e953dea4a0b6740.json",
+					"name" : "test_gz_publisher",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_gz_server::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_gz_server-Release-a9f82e6cdc717024d3b6.json",
+					"name" : "test_gz_server",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_gz_subscriber::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_gz_subscriber-Release-2b7ec415fb78899d097e.json",
+					"name" : "test_gz_subscriber",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_launch_action_subscriber::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_launch_action_subscriber-Release-3058a423a1e634db160e.json",
+					"name" : "test_launch_action_subscriber",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_rcl_interfaces::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_rcl_interfaces-Release-0048ee467adeee07e036.json",
+					"name" : "test_rcl_interfaces",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_ros_client::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_ros_client-Release-797cedfe5d5e7d559de4.json",
+					"name" : "test_ros_client",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_ros_gz_interfaces::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_ros_gz_interfaces-Release-2b33e6f987857906f01a.json",
+					"name" : "test_ros_gz_interfaces",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_ros_publisher::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_ros_publisher-Release-18cc463e1097abdc6b76.json",
+					"name" : "test_ros_publisher",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_ros_subscriber::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_ros_subscriber-Release-4ff5baf6ed9a3126a617.json",
+					"name" : "test_ros_subscriber",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_sensor_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_sensor_msgs-Release-0256110111bfd8e608d8.json",
+					"name" : "test_sensor_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_utils::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_utils-Release-610343317cf8ec89655b.json",
+					"name" : "test_utils",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-Release-d1e464d51e6b21f50867.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/simhatel-user/kinova_vla_teleop/build/ros_gz_bridge",
+		"source" : "/home/simhatel-user/kinova_vla_teleop/src/ros_gz/ros_gz_bridge"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

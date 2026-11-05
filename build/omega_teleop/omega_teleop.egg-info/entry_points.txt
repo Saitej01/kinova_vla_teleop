@@ -1,0 +1,2 @@
+[console_scripts]
+omega_tcp_reader = omega_teleop.omega_tcp_reader:main

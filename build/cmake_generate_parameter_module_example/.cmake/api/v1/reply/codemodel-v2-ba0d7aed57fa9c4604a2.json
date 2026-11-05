@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-855cfe41e925afeb1a0e.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "cmake_generate_parameter_module_example",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "admittance_parameters::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-admittance_parameters-Release-ce6e824a74e4957fb00d.json",
+					"name" : "admittance_parameters",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_cmake_generate_parameter_module_example_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_cmake_generate_parameter_module_example_egg-Release-bfda2abd6099a0f28133.json",
+					"name" : "ament_cmake_python_build_cmake_generate_parameter_module_example_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_cmake_generate_parameter_module_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_cmake_generate_parameter_module_example-Release-e2a48f63833a704a9c2b.json",
+					"name" : "ament_cmake_python_copy_cmake_generate_parameter_module_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cmake_generate_parameter_module_example_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cmake_generate_parameter_module_example_uninstall-Release-cb8a6fc3a397582d426a.json",
+					"name" : "cmake_generate_parameter_module_example_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-Release-fd4d648d55064d8266d1.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/simhatel-user/kinova_vla_teleop/build/cmake_generate_parameter_module_example",
+		"source" : "/home/simhatel-user/kinova_vla_teleop/src/generate_parameter_library/example_cmake_python"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}
