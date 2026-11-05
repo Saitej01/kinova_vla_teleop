@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Connects to the Omega.7 TCP server (port 5005), prints and publishes its stream.
+"""Reads the Omega.7 TCP stream (port 5005), prints it and publishes ROS 2 topics.
 
-Line format from the server: x,y,z,rx,ry,rz,button
-  x,y,z    position in metres
-  rx,ry,rz orientation values in radians (raw dhdGetOrientationRad output)
-  button   0/1 (the gripper acts as a button)
+Line formats from the server:
+  old: x,y,z,rx,ry,rz,button                                (7 values)
+  new: x,y,z,rx,ry,rz,button,R00,R01,R02,R10,...,R22         (16 values, row-major rotation matrix)
+Publishes:
+  /omega/raw     Float64MultiArray [x,y,z,rx,ry,rz]
+  /omega/button  Bool
+  /omega/pose    PoseStamped (position [m] + quaternion from the rotation matrix; new server only)
 """
 import socket
 import threading
 
+import numpy as np
 import rclpy
+from geometry_msgs.msg import PoseStamped
 from rclpy.node import Node
+from scipy.spatial.transform import Rotation
 from std_msgs.msg import Bool, Float64MultiArray
 
 
@@ -19,10 +25,11 @@ class OmegaTcpReader(Node):
         super().__init__('omega_tcp_reader')
         self.declare_parameter('host', 'localhost')
         self.declare_parameter('port', 5005)
-        self.declare_parameter('print_period', 0.2)  # seconds between printed lines
+        self.declare_parameter('print_period', 0.2)
 
         self.raw_pub = self.create_publisher(Float64MultiArray, '/omega/raw', 10)
         self.btn_pub = self.create_publisher(Bool, '/omega/button', 10)
+        self.pose_pub = self.create_publisher(PoseStamped, '/omega/pose', 10)
 
         self._stop = threading.Event()
         self._count = 0
@@ -68,22 +75,37 @@ class OmegaTcpReader(Node):
         except ValueError:
             self._bad += 1
             return
-        if len(v) not in (6, 7):
+        if len(v) not in (7, 16):
             self._bad += 1
             return
 
         self._count += 1
-        button = int(v[6]) if len(v) == 7 else 0
-
+        button = int(v[6])
         self.raw_pub.publish(Float64MultiArray(data=v[:6]))
         self.btn_pub.publish(Bool(data=bool(button)))
 
-        period = float(self.get_parameter('print_period').value)
+        qtxt = ''
+        if len(v) == 16:
+            R = np.array(v[7:16]).reshape(3, 3)
+            q = Rotation.from_matrix(R).as_quat()      # x, y, z, w
+            msg = PoseStamped()
+            msg.header.stamp = self.get_clock().now().to_msg()
+            msg.header.frame_id = 'omega_base'
+            msg.pose.position.x = v[0]
+            msg.pose.position.y = v[1]
+            msg.pose.position.z = v[2]
+            msg.pose.orientation.x = float(q[0])
+            msg.pose.orientation.y = float(q[1])
+            msg.pose.orientation.z = float(q[2])
+            msg.pose.orientation.w = float(q[3])
+            self.pose_pub.publish(msg)
+            qtxt = f' | quat=({q[0]:+.3f},{q[1]:+.3f},{q[2]:+.3f},{q[3]:+.3f})'
+
         self.get_logger().info(
             f'pos[m] x={v[0]:+.4f} y={v[1]:+.4f} z={v[2]:+.4f} | '
-            f'rot[rad] rx={v[3]:+.3f} ry={v[4]:+.3f} rz={v[5]:+.3f} | '
-            f'button={button} | lines={self._count} bad={self._bad}',
-            throttle_duration_sec=period)
+            f'rot[rad] rx={v[3]:+.3f} ry={v[4]:+.3f} rz={v[5]:+.3f} | button={button}{qtxt} | '
+            f'lines={self._count} bad={self._bad}',
+            throttle_duration_sec=float(self.get_parameter('print_period').value))
 
     def stop(self):
         self._stop.set()

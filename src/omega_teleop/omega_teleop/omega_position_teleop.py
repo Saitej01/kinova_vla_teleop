@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
-"""Position-only Omega.7 teleop for the Gen3 Lite in simulation (orientation held fixed).
+"""Omega.7 -> Gen3 Lite 6-DoF teleop in simulation (position + orientation).
 
-Omega /omega/raw -> anchored, scaled, smoothed target position -> MoveIt /compute_ik
+/omega/pose -> anchored, scaled, smoothed target pose -> MoveIt /compute_ik
 -> JointTrajectory to the arm's joint_trajectory_controller.
-Double-click the Omega button to toggle the clutch.
+Double-click the Omega button to toggle the clutch. Position AND orientation are
+re-anchored every time you engage.
 """
 import time
 
 import numpy as np
 import rclpy
 from builtin_interfaces.msg import Duration as DurationMsg
+from geometry_msgs.msg import PoseStamped
 from moveit_msgs.srv import GetPositionIK
 from rclpy.node import Node
 from rclpy.time import Time
+from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Bool, Float64MultiArray
+from std_msgs.msg import Bool
 from tf2_ros import Buffer, TransformListener
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 
-class OmegaPositionTeleop(Node):
+class OmegaTeleop(Node):
     def __init__(self):
-        super().__init__('omega_position_teleop')
+        super().__init__('omega_teleop')
 
-        self.declare_parameter('group_name', 'manipulator')
+        self.declare_parameter('group_name', 'arm')
         self.declare_parameter('base_frame', 'base_link')
         self.declare_parameter('ee_frame', 'tool_frame')
         self.declare_parameter('joint_names',
@@ -32,15 +35,22 @@ class OmegaPositionTeleop(Node):
         self.declare_parameter('joint_states_topic', '/joint_states')
         self.declare_parameter('ik_service', '/compute_ik')
         self.declare_parameter('position_scale', 1.0)
-        # Row i says which Omega axis (with sign) drives robot axis i. Use decimals.
+        # Row i says which Omega axis (with sign) drives robot axis i. Must be a proper rotation.
         self.declare_parameter('axis_map', [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0])
         self.declare_parameter('rate_hz', 20.0)
         self.declare_parameter('ema_alpha', 0.3)
         self.declare_parameter('blend', 0.3)
-        self.declare_parameter('max_step', 0.01)     # max target change per cycle [m]
-        self.declare_parameter('max_offset', 0.25)   # max distance from the anchor [m]
+        self.declare_parameter('max_step', 0.01)        # max target position change per cycle [m]
+        self.declare_parameter('max_offset', 0.25)      # max distance from the anchor [m]
         self.declare_parameter('start_engaged', True)
         self.declare_parameter('double_click_s', 0.4)
+        # --- orientation ---
+        self.declare_parameter('use_orientation', True)
+        self.declare_parameter('rotation_scale', 1.0)
+        self.declare_parameter('rotation_frame', 'base')     # 'base' or 'tool'
+        self.declare_parameter('rotation_transpose', False)  # flip if rotations go the wrong way
+        self.declare_parameter('max_rot_step', 0.05)         # max target rotation change per cycle [rad]
+        self.declare_parameter('max_rot_offset', 1.5)        # max rotation from the anchor [rad]
 
         g = lambda n: self.get_parameter(n).value
         self.group = g('group_name')
@@ -55,13 +65,31 @@ class OmegaPositionTeleop(Node):
         self.max_offset = float(g('max_offset'))
         self.double_click = float(g('double_click_s'))
         self.want_engage = bool(g('start_engaged'))
+        self.use_orientation = bool(g('use_orientation'))
+        self.rot_scale = float(g('rotation_scale'))
+        self.rot_frame = str(g('rotation_frame'))
+        self.rot_transpose = bool(g('rotation_transpose'))
+        self.max_rot_step = float(g('max_rot_step'))
+        self.max_rot_offset = float(g('max_rot_offset'))
+
+        if abs(np.linalg.det(self.A) - 1.0) > 1e-3:
+            self.get_logger().warn('axis_map is not a proper rotation (determinant != +1); '
+                                   'orientation mapping will be wrong')
+        if self.rot_frame not in ('base', 'tool'):
+            self.get_logger().warn("rotation_frame must be 'base' or 'tool'; using 'base'")
+            self.rot_frame = 'base'
 
         self.omega_p = None
+        self.omega_R = None
         self.omega_anchor = None
+        self.omega_R0 = None
         self.robot_anchor_p = None
         self.robot_anchor_q = None
+        self.robot_R0 = None
         self.ema = np.zeros(3)
+        self.rv_ema = np.zeros(3)
         self.last_target = None
+        self.last_rv = np.zeros(3)
         self.engaged = False
         self.joint_state = None
         self.prev_btn = False
@@ -71,7 +99,7 @@ class OmegaPositionTeleop(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
-        self.create_subscription(Float64MultiArray, '/omega/raw', self.raw_cb, 10)
+        self.create_subscription(PoseStamped, '/omega/pose', self.pose_cb, 10)
         self.create_subscription(Bool, '/omega/button', self.button_cb, 10)
         self.create_subscription(JointState, g('joint_states_topic'), self.joint_cb, 10)
         self.traj_pub = self.create_publisher(JointTrajectory, g('trajectory_topic'), 10)
@@ -79,13 +107,16 @@ class OmegaPositionTeleop(Node):
         self.create_timer(1.0 / float(g('rate_hz')), self.loop)
 
         self.get_logger().info(
-            f'Position-only teleop ready (group={self.group}, base={self.base}, ee={self.ee}, '
-            f'scale={self.scale}). Double-click the Omega button to toggle the clutch.')
+            f'6-DoF teleop ready (group={self.group}, base={self.base}, ee={self.ee}, '
+            f'orientation={self.use_orientation}, rotation_frame={self.rot_frame}). '
+            f'Double-click the Omega button to toggle the clutch.')
 
     # ---------------- callbacks ----------------
-    def raw_cb(self, msg):
-        if len(msg.data) >= 3:
-            self.omega_p = np.array(msg.data[:3], dtype=float)
+    def pose_cb(self, msg):
+        p, q = msg.pose.position, msg.pose.orientation
+        self.omega_p = np.array([p.x, p.y, p.z])
+        R = Rotation.from_quat([q.x, q.y, q.z, q.w])
+        self.omega_R = R.inv() if self.rot_transpose else R
 
     def joint_cb(self, msg):
         self.joint_state = msg
@@ -107,15 +138,17 @@ class OmegaPositionTeleop(Node):
         if self.engaged:
             self.engaged = False
             self.want_engage = False
-            self.get_logger().info('CLUTCHED: robot holds position (double-click to re-engage)')
+            self.get_logger().info('CLUTCHED: robot holds pose (double-click to re-engage)')
         else:
             self.want_engage = True
             self.get_logger().info('Re-engaging...')
 
     # ---------------- control ----------------
     def try_engage(self):
-        if self.omega_p is None:
-            self.get_logger().warn('Waiting for /omega/raw ...', throttle_duration_sec=2.0)
+        if self.omega_p is None or self.omega_R is None:
+            self.get_logger().warn(
+                'Waiting for /omega/pose (needs the updated server and reader) ...',
+                throttle_duration_sec=2.0)
             return
         try:
             tf = self.tf_buffer.lookup_transform(self.base, self.ee, Time())
@@ -126,8 +159,12 @@ class OmegaPositionTeleop(Node):
         t, q = tf.transform.translation, tf.transform.rotation
         self.robot_anchor_p = np.array([t.x, t.y, t.z])
         self.robot_anchor_q = (q.x, q.y, q.z, q.w)
+        self.robot_R0 = Rotation.from_quat(self.robot_anchor_q)
         self.omega_anchor = self.omega_p.copy()
+        self.omega_R0 = self.omega_R
         self.ema[:] = 0.0
+        self.rv_ema[:] = 0.0
+        self.last_rv[:] = 0.0
         self.last_target = self.robot_anchor_p.copy()
         self.engaged = True
         self.get_logger().info(
@@ -141,25 +178,51 @@ class OmegaPositionTeleop(Node):
         if self.omega_p is None or self.joint_state is None or self.ik_pending:
             return
 
+        # ---- position ----
         delta = self.scale * (self.A @ (self.omega_p - self.omega_anchor))
         self.ema = self.alpha * delta + (1.0 - self.alpha) * self.ema
-
         n = np.linalg.norm(self.ema)
         offset = self.ema if n <= self.max_offset else self.ema * (self.max_offset / n)
         target = self.robot_anchor_p + offset
-
         step = target - self.last_target
         sn = np.linalg.norm(step)
         if sn > self.max_step:
             target = self.last_target + step * (self.max_step / sn)
         self.last_target = target
 
-        self.get_logger().info(
-            f'offset from anchor [m]: ({offset[0]:+.3f}, {offset[1]:+.3f}, {offset[2]:+.3f})',
-            throttle_duration_sec=1.0)
-        self.request_ik(target)
+        # ---- orientation ----
+        q_target = self.robot_anchor_q
+        rot_deg = 0.0
+        if self.use_orientation and self.omega_R is not None:
+            if self.rot_frame == 'tool':
+                Rd_m = (self.omega_R0.inv() * self.omega_R).as_matrix()
+            else:
+                Rd_m = (self.omega_R * self.omega_R0.inv()).as_matrix()
+            Rd = self.A @ Rd_m @ self.A.T
+            rv = Rotation.from_matrix(Rd).as_rotvec() * self.rot_scale
+            self.rv_ema = self.alpha * rv + (1.0 - self.alpha) * self.rv_ema
+            rv = self.rv_ema.copy()
+            rn = np.linalg.norm(rv)
+            if rn > self.max_rot_offset:
+                rv *= self.max_rot_offset / rn
+            rstep = rv - self.last_rv
+            rsn = np.linalg.norm(rstep)
+            if rsn > self.max_rot_step:
+                rv = self.last_rv + rstep * (self.max_rot_step / rsn)
+            self.last_rv = rv
+            Rt = Rotation.from_rotvec(rv)
+            R_target = self.robot_R0 * Rt if self.rot_frame == 'tool' else Rt * self.robot_R0
+            qa = R_target.as_quat()
+            q_target = (float(qa[0]), float(qa[1]), float(qa[2]), float(qa[3]))
+            rot_deg = float(np.degrees(np.linalg.norm(rv)))
 
-    def request_ik(self, target):
+        self.get_logger().info(
+            f'offset [m]: ({offset[0]:+.3f}, {offset[1]:+.3f}, {offset[2]:+.3f}) | '
+            f'rotation from anchor: {rot_deg:.1f} deg',
+            throttle_duration_sec=1.0)
+        self.request_ik(target, q_target)
+
+    def request_ik(self, target, q_target):
         if not self.ik_client.service_is_ready():
             self.get_logger().warn('IK service not available. Is move_group running?',
                                    throttle_duration_sec=2.0)
@@ -174,11 +237,10 @@ class OmegaPositionTeleop(Node):
         r.pose_stamped.pose.position.x = float(target[0])
         r.pose_stamped.pose.position.y = float(target[1])
         r.pose_stamped.pose.position.z = float(target[2])
-        qx, qy, qz, qw = self.robot_anchor_q
-        r.pose_stamped.pose.orientation.x = qx
-        r.pose_stamped.pose.orientation.y = qy
-        r.pose_stamped.pose.orientation.z = qz
-        r.pose_stamped.pose.orientation.w = qw
+        r.pose_stamped.pose.orientation.x = q_target[0]
+        r.pose_stamped.pose.orientation.y = q_target[1]
+        r.pose_stamped.pose.orientation.z = q_target[2]
+        r.pose_stamped.pose.orientation.w = q_target[3]
         r.timeout = DurationMsg(sec=0, nanosec=50_000_000)
         self.ik_pending = True
         self.ik_client.call_async(req).add_done_callback(self.ik_done)
@@ -215,7 +277,7 @@ class OmegaPositionTeleop(Node):
 
 def main():
     rclpy.init()
-    node = OmegaPositionTeleop()
+    node = OmegaTeleop()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

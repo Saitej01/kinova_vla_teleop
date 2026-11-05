@@ -200,11 +200,15 @@ int main() {
 
         // Sample pose and send CSV
         double x=0,y=0,z=0,rx=0,ry=0,rz=0;
+        double R[3][3] = {{1,0,0},{0,1,0},{0,0,1}};
         if (dhdGetPosition(&x, &y, &z) < 0) {
             std::cerr << "dhdGetPosition error (" << dhdErrorGetLastStr() << ")" << std::endl;
         }
         if (dhdGetOrientationRad(&rx, &ry, &rz) < 0) {
             // orientation unsupported: keep zeros
+        }
+        if (dhdGetOrientationFrame(R) < 0) {
+            std::cerr << "dhdGetOrientationFrame error (" << dhdErrorGetLastStr() << ")" << std::endl;
         }
 
         int button = 0;
@@ -212,12 +216,21 @@ int main() {
             button = 1;
         }
 
-        char line[160];
+        // char line[160];
+        // int llen = snprintf(line, sizeof(line),
+        //                     "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d\n",
+        //                     (float)x, (float)y, (float)z,
+        //                     (float)rx, (float)ry, (float)rz,
+        //                     button);
+
+        char line[512];
         int llen = snprintf(line, sizeof(line),
-                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d\n",
-                            (float)x, (float)y, (float)z,
-                            (float)rx, (float)ry, (float)rz,
-                            button);
+                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,"
+                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",
+                            x, y, z, rx, ry, rz, button,
+                            R[0][0], R[0][1], R[0][2],
+                            R[1][0], R[1][1], R[1][2],
+                            R[2][0], R[2][1], R[2][2]);
 
         if (llen > 0) {
             ssize_t s = send(client_sock, line, (size_t)llen, MSG_NOSIGNAL);
