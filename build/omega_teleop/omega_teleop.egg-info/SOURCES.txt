@@ -2,8 +2,11 @@ package.xml
 setup.cfg
 setup.py
 omega_teleop/__init__.py
+omega_teleop/keyboard_clutch.py
 omega_teleop/omega_position_teleop.py
+omega_teleop/omega_position_teleop_xyz_only.py
 omega_teleop/omega_tcp_reader.py
+omega_teleop/omega_tcp_reader_xyz_rot_euler.py
 omega_teleop.egg-info/PKG-INFO
 omega_teleop.egg-info/SOURCES.txt
 omega_teleop.egg-info/dependency_links.txt

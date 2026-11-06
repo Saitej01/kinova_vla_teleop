@@ -1,3 +1,4 @@
 [console_scripts]
+keyboard_clutch = omega_teleop.keyboard_clutch:main
 omega_position_teleop = omega_teleop.omega_position_teleop:main
 omega_tcp_reader = omega_teleop.omega_tcp_reader:main

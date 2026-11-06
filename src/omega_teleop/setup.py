@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'omega_tcp_reader = omega_teleop.omega_tcp_reader:main',
             'omega_position_teleop = omega_teleop.omega_position_teleop:main',
+            'keyboard_clutch = omega_teleop.keyboard_clutch:main',
         ],
     },
 )

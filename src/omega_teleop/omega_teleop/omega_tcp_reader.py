@@ -17,7 +17,8 @@ import rclpy
 from geometry_msgs.msg import PoseStamped
 from rclpy.node import Node
 from scipy.spatial.transform import Rotation
-from std_msgs.msg import Bool, Float64MultiArray
+from std_msgs.msg import Float64, Float64MultiArray
+# from std_msgs.msg import Bool, Float64, Float64MultiArray
 
 
 class OmegaTcpReader(Node):
@@ -28,8 +29,9 @@ class OmegaTcpReader(Node):
         self.declare_parameter('print_period', 0.2)
 
         self.raw_pub = self.create_publisher(Float64MultiArray, '/omega/raw', 10)
-        self.btn_pub = self.create_publisher(Bool, '/omega/button', 10)
+        # self.btn_pub = self.create_publisher(Bool, '/omega/button', 10)
         self.pose_pub = self.create_publisher(PoseStamped, '/omega/pose', 10)
+        self.grip_pub = self.create_publisher(Float64, '/omega/gripper', 10)
 
         self._stop = threading.Event()
         self._count = 0
@@ -69,42 +71,77 @@ class OmegaTcpReader(Node):
                 sock.close()
             self._stop.wait(1.0)
 
+    # def _handle(self, line):
+    #     try:
+    #         v = [float(s) for s in line.strip().split(',')]
+    #     except ValueError:
+    #         self._bad += 1
+    #         return
+    #     if len(v) not in (6, 16):
+    #         self._bad += 1
+    #         return
+
+    #     self._count += 1
+    #     button = int(v[6])
+    #     self.raw_pub.publish(Float64MultiArray(data=v[:6]))
+    #     # self.btn_pub.publish(Bool(data=bool(button)))
+
+    #     qtxt = ''
+    #     if len(v) >= 16:
+    #         R = np.array(v[7:16]).reshape(3, 3)
+    #         q = Rotation.from_matrix(R).as_quat()      # x, y, z, w
+    #         msg = PoseStamped()
+    #         msg.header.stamp = self.get_clock().now().to_msg()
+    #         msg.header.frame_id = 'omega_base'
+    #         msg.pose.position.x = v[0]
+    #         msg.pose.position.y = v[1]
+    #         msg.pose.position.z = v[2]
+    #         msg.pose.orientation.x = float(q[0])
+    #         msg.pose.orientation.y = float(q[1])
+    #         msg.pose.orientation.z = float(q[2])
+    #         msg.pose.orientation.w = float(q[3])
+    #         self.pose_pub.publish(msg)
+    #         if len(v) == 17:
+    #             self.grip_pub.publish(Float64(data=v[16]))
+    #         qtxt = f' | quat=({q[0]:+.3f},{q[1]:+.3f},{q[2]:+.3f},{q[3]:+.3f})'
+
+    #     self.get_logger().info(
+    #         f'pos[m] x={v[0]:+.4f} y={v[1]:+.4f} z={v[2]:+.4f} | '
+    #         f'rot[rad] rx={v[3]:+.3f} ry={v[4]:+.3f} rz={v[5]:+.3f} | button={button}{qtxt} | gripper={v[16] if len(v) == 17 else "N/A"} | '
+    #         f'lines={self._count} bad={self._bad}',
+    #         throttle_duration_sec=float(self.get_parameter('print_period').value))
     def _handle(self, line):
         try:
             v = [float(s) for s in line.strip().split(',')]
         except ValueError:
             self._bad += 1
             return
-        if len(v) not in (7, 16):
+        if len(v) != 16:          # x,y,z, rx,ry,rz, R(9), gripper
             self._bad += 1
             return
 
         self._count += 1
-        button = int(v[6])
         self.raw_pub.publish(Float64MultiArray(data=v[:6]))
-        self.btn_pub.publish(Bool(data=bool(button)))
 
-        qtxt = ''
-        if len(v) == 16:
-            R = np.array(v[7:16]).reshape(3, 3)
-            q = Rotation.from_matrix(R).as_quat()      # x, y, z, w
-            msg = PoseStamped()
-            msg.header.stamp = self.get_clock().now().to_msg()
-            msg.header.frame_id = 'omega_base'
-            msg.pose.position.x = v[0]
-            msg.pose.position.y = v[1]
-            msg.pose.position.z = v[2]
-            msg.pose.orientation.x = float(q[0])
-            msg.pose.orientation.y = float(q[1])
-            msg.pose.orientation.z = float(q[2])
-            msg.pose.orientation.w = float(q[3])
-            self.pose_pub.publish(msg)
-            qtxt = f' | quat=({q[0]:+.3f},{q[1]:+.3f},{q[2]:+.3f},{q[3]:+.3f})'
+        R = np.array(v[6:15]).reshape(3, 3)
+        q = Rotation.from_matrix(R).as_quat()      # x, y, z, w
+        msg = PoseStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'omega_base'
+        msg.pose.position.x = v[0]
+        msg.pose.position.y = v[1]
+        msg.pose.position.z = v[2]
+        msg.pose.orientation.x = float(q[0])
+        msg.pose.orientation.y = float(q[1])
+        msg.pose.orientation.z = float(q[2])
+        msg.pose.orientation.w = float(q[3])
+        self.pose_pub.publish(msg)
+        self.grip_pub.publish(Float64(data=v[15]))
 
         self.get_logger().info(
             f'pos[m] x={v[0]:+.4f} y={v[1]:+.4f} z={v[2]:+.4f} | '
-            f'rot[rad] rx={v[3]:+.3f} ry={v[4]:+.3f} rz={v[5]:+.3f} | button={button}{qtxt} | '
-            f'lines={self._count} bad={self._bad}',
+            f'rot[rad] rx={v[3]:+.3f} ry={v[4]:+.3f} rz={v[5]:+.3f} | '
+            f'grip={v[15]:+.3f} | lines={self._count} bad={self._bad}',
             throttle_duration_sec=float(self.get_parameter('print_period').value))
 
     def stop(self):

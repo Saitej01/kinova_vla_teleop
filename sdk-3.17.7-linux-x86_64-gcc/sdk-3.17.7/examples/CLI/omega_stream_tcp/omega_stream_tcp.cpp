@@ -105,9 +105,9 @@ int main() {
     }
     std::cout << "Opened device: " << dhdGetSystemName(0) << std::endl;
 
-    if (dhdEmulateButton(DHD_ON) < 0) {
-        std::cerr << "Warning: cannot enable button emulation (" << dhdErrorGetLastStr() << ")" << std::endl;
-    }
+    // if (dhdEmulateButton(DHD_OFF) < 0) {
+    //     std::cerr << "Warning: cannot disable button emulation (" << dhdErrorGetLastStr() << ")" << std::endl;
+    // }
     // Initialize server socket
     server_sock = socket(AF_INET, SOCK_STREAM, 0);
     if (server_sock < 0) {
@@ -210,11 +210,15 @@ int main() {
         if (dhdGetOrientationFrame(R) < 0) {
             std::cerr << "dhdGetOrientationFrame error (" << dhdErrorGetLastStr() << ")" << std::endl;
         }
-
-        int button = 0;
-        if (dhdGetButton(0) > 0) {
-            button = 1;
+        double grip = 0.0;
+        if (dhdGetGripperAngleRad(&grip) < 0) {
+            // keep 0.0 if the read fails
         }
+
+        // int button = 0;
+        // if (dhdGetButton(0) > 0) {
+        //     button = 1;
+        // }
 
         // char line[160];
         // int llen = snprintf(line, sizeof(line),
@@ -225,12 +229,12 @@ int main() {
 
         char line[512];
         int llen = snprintf(line, sizeof(line),
-                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,"
-                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",
-                            x, y, z, rx, ry, rz, button,
+                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,"
+                            "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",
+                            x, y, z, rx, ry, rz,
                             R[0][0], R[0][1], R[0][2],
                             R[1][0], R[1][1], R[1][2],
-                            R[2][0], R[2][1], R[2][2]);
+                            R[2][0], R[2][1], R[2][2], grip);
 
         if (llen > 0) {
             ssize_t s = send(client_sock, line, (size_t)llen, MSG_NOSIGNAL);

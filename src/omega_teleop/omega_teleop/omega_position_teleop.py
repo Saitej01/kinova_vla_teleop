@@ -17,7 +17,11 @@ from rclpy.node import Node
 from rclpy.time import Time
 from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Bool
+from control_msgs.action import GripperCommand
+from rclpy.action import ActionClient
+from std_msgs.msg import Float64
+# from std_msgs.msg import Bool, Float64
+from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformListener
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
@@ -29,8 +33,7 @@ class OmegaTeleop(Node):
         self.declare_parameter('group_name', 'arm')
         self.declare_parameter('base_frame', 'base_link')
         self.declare_parameter('ee_frame', 'tool_frame')
-        self.declare_parameter('joint_names',
-                               ['joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6'])
+        self.declare_parameter('joint_names', ['joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6'])
         self.declare_parameter('trajectory_topic', '/joint_trajectory_controller/joint_trajectory')
         self.declare_parameter('joint_states_topic', '/joint_states')
         self.declare_parameter('ik_service', '/compute_ik')
@@ -43,7 +46,7 @@ class OmegaTeleop(Node):
         self.declare_parameter('max_step', 0.01)        # max target position change per cycle [m]
         self.declare_parameter('max_offset', 0.25)      # max distance from the anchor [m]
         self.declare_parameter('start_engaged', True)
-        self.declare_parameter('double_click_s', 0.4)
+        # self.declare_parameter('double_click_s', 0.4)
         # --- orientation ---
         self.declare_parameter('use_orientation', True)
         self.declare_parameter('rotation_scale', 1.0)
@@ -51,6 +54,17 @@ class OmegaTeleop(Node):
         self.declare_parameter('rotation_transpose', False)  # flip if rotations go the wrong way
         self.declare_parameter('max_rot_step', 0.05)         # max target rotation change per cycle [rad]
         self.declare_parameter('max_rot_offset', 1.5)        # max rotation from the anchor [rad]
+        # --- gripper ---
+        self.declare_parameter('use_gripper', True)
+        self.declare_parameter('gripper_action', '/gen3_lite_2f_gripper_controller/gripper_cmd')
+        self.declare_parameter('omega_grip_open', 0.5)     # from B3
+        self.declare_parameter('omega_grip_closed', 0.0)   # from B3
+        self.declare_parameter('robot_grip_open', 0.0)     # from Part A
+        self.declare_parameter('robot_grip_closed', 0.8)   # from Part A
+        self.declare_parameter('grip_max_effort', 50.0)
+        self.declare_parameter('grip_min_change', 0.03)    # ignore changes under 3% of the range
+        self.declare_parameter('grip_rate_hz', 20.0)
+        # self.declare_parameter('use_button_clutch', False) # see the note below
 
         g = lambda n: self.get_parameter(n).value
         self.group = g('group_name')
@@ -63,7 +77,7 @@ class OmegaTeleop(Node):
         self.blend = float(g('blend'))
         self.max_step = float(g('max_step'))
         self.max_offset = float(g('max_offset'))
-        self.double_click = float(g('double_click_s'))
+        # self.double_click = float(g('double_click_s'))
         self.want_engage = bool(g('start_engaged'))
         self.use_orientation = bool(g('use_orientation'))
         self.rot_scale = float(g('rotation_scale'))
@@ -71,6 +85,15 @@ class OmegaTeleop(Node):
         self.rot_transpose = bool(g('rotation_transpose'))
         self.max_rot_step = float(g('max_rot_step'))
         self.max_rot_offset = float(g('max_rot_offset'))
+        self.use_gripper = bool(g('use_gripper'))
+        self.og_open = float(g('omega_grip_open'))
+        self.og_closed = float(g('omega_grip_closed'))
+        self.rg_open = float(g('robot_grip_open'))
+        self.rg_closed = float(g('robot_grip_closed'))
+        self.grip_effort = float(g('grip_max_effort'))
+        self.grip_min_change = float(g('grip_min_change'))
+        self.grip_rate = float(g('grip_rate_hz'))
+        # self.use_button_clutch = bool(g('use_button_clutch'))
 
         if abs(np.linalg.det(self.A) - 1.0) > 1e-3:
             self.get_logger().warn('axis_map is not a proper rotation (determinant != +1); '
@@ -92,24 +115,29 @@ class OmegaTeleop(Node):
         self.last_rv = np.zeros(3)
         self.engaged = False
         self.joint_state = None
-        self.prev_btn = False
-        self.last_rise = 0.0
+        # self.prev_btn = False
+        # self.last_rise = 0.0
         self.ik_pending = False
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
         self.create_subscription(PoseStamped, '/omega/pose', self.pose_cb, 10)
-        self.create_subscription(Bool, '/omega/button', self.button_cb, 10)
+        # self.create_subscription(Bool, '/omega/button', self.button_cb, 10)
         self.create_subscription(JointState, g('joint_states_topic'), self.joint_cb, 10)
         self.traj_pub = self.create_publisher(JointTrajectory, g('trajectory_topic'), 10)
         self.ik_client = self.create_client(GetPositionIK, g('ik_service'))
         self.create_timer(1.0 / float(g('rate_hz')), self.loop)
 
+        self.grip_last_sent = None
+        self.grip_last_time = 0.0
+        self.grip_ac = ActionClient(self, GripperCommand, g('gripper_action'))
+        self.create_subscription(Float64, '/omega/gripper', self.grip_cb, 10)
+        self.create_service(Trigger, '~/toggle_clutch', self.clutch_srv)
+
         self.get_logger().info(
             f'6-DoF teleop ready (group={self.group}, base={self.base}, ee={self.ee}, '
-            f'orientation={self.use_orientation}, rotation_frame={self.rot_frame}). '
-            f'Double-click the Omega button to toggle the clutch.')
+            f'orientation={self.use_orientation}, rotation_frame={self.rot_frame}). ')
 
     # ---------------- callbacks ----------------
     def pose_cb(self, msg):
@@ -121,18 +149,20 @@ class OmegaTeleop(Node):
     def joint_cb(self, msg):
         self.joint_state = msg
 
-    def button_cb(self, msg):
-        pressed = bool(msg.data)
-        rising = pressed and not self.prev_btn
-        self.prev_btn = pressed
-        if not rising:
-            return
-        now = time.monotonic()
-        if now - self.last_rise < self.double_click:
-            self.last_rise = 0.0
-            self.toggle_clutch()
-        else:
-            self.last_rise = now
+    # def button_cb(self, msg):
+    #     if not self.use_button_clutch:
+    #         return
+    #     pressed = bool(msg.data)
+    #     rising = pressed and not self.prev_btn
+    #     self.prev_btn = pressed
+    #     if not rising:
+    #         return
+    #     now = time.monotonic()
+    #     if now - self.last_rise < self.double_click:
+    #         self.last_rise = 0.0
+    #         self.toggle_clutch()
+    #     else:
+    #         self.last_rise = now
 
     def toggle_clutch(self):
         if self.engaged:
@@ -142,6 +172,35 @@ class OmegaTeleop(Node):
         else:
             self.want_engage = True
             self.get_logger().info('Re-engaging...')
+
+    def grip_cb(self, msg):
+        if not self.use_gripper:
+            return
+        now = time.monotonic()
+        if now - self.grip_last_time < 1.0 / self.grip_rate:
+            return
+        span = self.og_closed - self.og_open
+        if abs(span) < 1e-6:
+            return
+        s = float(np.clip((float(msg.data) - self.og_open) / span, 0.0, 1.0))   # 0 = open, 1 = closed
+        if self.grip_last_sent is not None and abs(s - self.grip_last_sent) < self.grip_min_change:
+            return
+        if not self.grip_ac.server_is_ready():
+            self.get_logger().warn('Gripper action server not available',
+                                   throttle_duration_sec=2.0)
+            return
+        goal = GripperCommand.Goal()
+        goal.command.position = self.rg_open + s * (self.rg_closed - self.rg_open)
+        goal.command.max_effort = self.grip_effort
+        self.grip_ac.send_goal_async(goal)
+        self.grip_last_sent = s
+        self.grip_last_time = now
+
+    def clutch_srv(self, request, response):
+        self.toggle_clutch()
+        response.success = True
+        response.message = 'engaged' if self.engaged or self.want_engage else 'clutched'
+        return response
 
     # ---------------- control ----------------
     def try_engage(self):
