@@ -65,6 +65,12 @@ class OmegaTeleop(Node):
         self.declare_parameter('grip_min_change', 0.03)    # ignore changes under 3% of the range
         self.declare_parameter('grip_rate_hz', 20.0)
         # self.declare_parameter('use_button_clutch', False) # see the note below
+        # --- Joint limits ---
+        self.declare_parameter('limit_joints', True)
+        self.declare_parameter('joint_lower', [-2.68, -2.61, -2.61, -2.6, -2.53, -2.6])
+        self.declare_parameter('joint_upper', [2.68, 2.61, 2.61, 2.6, 2.53, 2.6])
+        self.declare_parameter('limit_margin', 0.05)    # rad kept away from each limit
+        self.declare_parameter('max_joint_step', 0.2)
 
         g = lambda n: self.get_parameter(n).value
         self.group = g('group_name')
@@ -94,6 +100,16 @@ class OmegaTeleop(Node):
         self.grip_min_change = float(g('grip_min_change'))
         self.grip_rate = float(g('grip_rate_hz'))
         # self.use_button_clutch = bool(g('use_button_clutch'))
+
+        self.limit_joints = bool(g('limit_joints'))
+        self.j_lo = np.array(g('joint_lower'), dtype=float)
+        self.j_hi = np.array(g('joint_upper'), dtype=float)
+        self.limit_margin = float(g('limit_margin'))
+        self.max_joint_step = float(g('max_joint_step'))
+        if self.limit_joints and (len(self.j_lo) != len(self.joint_names)
+                                  or np.any(self.j_hi <= self.j_lo)):
+            print(f"joint names : {np.any(self.j_hi <= self.j_lo)}")
+            raise ValueError('limit_joints is on, but joint_lower/joint_upper are missing or invalid')
 
         if abs(np.linalg.det(self.A) - 1.0) > 1e-3:
             self.get_logger().warn('axis_map is not a proper rotation (determinant != +1); '
@@ -325,6 +341,18 @@ class OmegaTeleop(Node):
                 f'Joint {e} missing from IK solution or joint states; check the joint_names parameter',
                 throttle_duration_sec=2.0)
             return
+
+        if self.limit_joints:
+            cmd = [float(np.clip(c, lo + self.limit_margin, hi - self.limit_margin))
+                   for c, lo, hi in zip(cmd, self.j_lo, self.j_hi)]
+        if self.max_joint_step > 0.0:
+            jump = max(abs(c - cur[j]) for c, j in zip(cmd, self.joint_names))
+            if jump > self.max_joint_step:
+                self.get_logger().warn(
+                    f'IK step rejected: a joint would move {jump:.3f} rad in one cycle',
+                    throttle_duration_sec=1.0)
+                return
+        
         traj = JointTrajectory()
         traj.joint_names = list(self.joint_names)
         pt = JointTrajectoryPoint()
