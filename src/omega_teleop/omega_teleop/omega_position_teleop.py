@@ -19,8 +19,8 @@ from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import JointState
 from control_msgs.action import GripperCommand
 from rclpy.action import ActionClient
-from std_msgs.msg import Float64
-# from std_msgs.msg import Bool, Float64
+# from std_msgs.msg import Float64
+from std_msgs.msg import Bool, Float64
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformListener
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -145,6 +145,11 @@ class OmegaTeleop(Node):
         self.ik_client = self.create_client(GetPositionIK, g('ik_service'))
         self.create_timer(1.0 / float(g('rate_hz')), self.loop)
 
+        self.grip_s = None
+        self.cmd_pose_pub = self.create_publisher(PoseStamped, '/teleop/cmd_pose', 10)
+        self.cmd_grip_pub = self.create_publisher(Float64, '/teleop/cmd_gripper', 10)
+        self.engaged_pub = self.create_publisher(Bool, '/teleop/engaged', 10)
+
         self.grip_last_sent = None
         self.grip_last_time = 0.0
         self.grip_ac = ActionClient(self, GripperCommand, g('gripper_action'))
@@ -190,12 +195,16 @@ class OmegaTeleop(Node):
             self.get_logger().info('Re-engaging...')
 
     def grip_cb(self, msg):
+        span = self.og_closed - self.og_open
+        if abs(span) > 1e-6:
+            self.grip_s = float(np.clip((float(msg.data) - self.og_open) / span, 0.0, 1.0))
+
         if not self.use_gripper:
             return
         now = time.monotonic()
         if now - self.grip_last_time < 1.0 / self.grip_rate:
             return
-        span = self.og_closed - self.og_open
+        # span = self.og_closed - self.og_open
         if abs(span) < 1e-6:
             return
         s = float(np.clip((float(msg.data) - self.og_open) / span, 0.0, 1.0))   # 0 = open, 1 = closed
@@ -246,6 +255,10 @@ class OmegaTeleop(Node):
             f'ENGAGED at robot position ({t.x:.3f}, {t.y:.3f}, {t.z:.3f}) in {self.base}')
 
     def loop(self):
+        self.engaged_pub.publish(Bool(data=self.engaged))
+        if self.grip_s is not None:
+            self.cmd_grip_pub.publish(Float64(data=self.grip_s))
+
         if not self.engaged:
             if self.want_engage:
                 self.try_engage()
@@ -295,6 +308,19 @@ class OmegaTeleop(Node):
             f'offset [m]: ({offset[0]:+.3f}, {offset[1]:+.3f}, {offset[2]:+.3f}) | '
             f'rotation from anchor: {rot_deg:.1f} deg',
             throttle_duration_sec=1.0)
+
+        cmd = PoseStamped()
+        cmd.header.stamp = self.get_clock().now().to_msg()
+        cmd.header.frame_id = self.base
+        cmd.pose.position.x = float(target[0])
+        cmd.pose.position.y = float(target[1])
+        cmd.pose.position.z = float(target[2])
+        cmd.pose.orientation.x = q_target[0]
+        cmd.pose.orientation.y = q_target[1]
+        cmd.pose.orientation.z = q_target[2]
+        cmd.pose.orientation.w = q_target[3]
+        self.cmd_pose_pub.publish(cmd)
+        
         self.request_ik(target, q_target)
 
     def request_ik(self, target, q_target):
