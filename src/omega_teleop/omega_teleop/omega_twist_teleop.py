@@ -108,7 +108,7 @@ class OmegaTwistTeleop(Node):
             return
         s = np.clip((msg.data - P['omega_grip_open'])
                     / (P['omega_grip_closed'] - P['omega_grip_open']), 0.0, 1.0)
-        if self.grip_last is not None and abs(s - self.grip_last) < 0.03:
+        if self.grip_last is not None and abs(s - self.grip_last) < 0.02:
             return
         goal = GripperCommand.Goal()
         goal.command.position = P['robot_grip_open'] + s * (P['robot_grip_closed'] - P['robot_grip_open'])
