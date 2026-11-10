@@ -1,0 +1,59 @@
+running develop
+Removing /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega-teleop.egg-link (link to .)
+running egg_info
+writing ../../build/omega_teleop/omega_teleop.egg-info/PKG-INFO
+writing dependency_links to ../../build/omega_teleop/omega_teleop.egg-info/dependency_links.txt
+writing entry points to ../../build/omega_teleop/omega_teleop.egg-info/entry_points.txt
+writing requirements to ../../build/omega_teleop/omega_teleop.egg-info/requires.txt
+writing top-level names to ../../build/omega_teleop/omega_teleop.egg-info/top_level.txt
+reading manifest file '../../build/omega_teleop/omega_teleop.egg-info/SOURCES.txt'
+writing manifest file '../../build/omega_teleop/omega_teleop.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build
+creating /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib
+creating /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/omega_position_teleop.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/vel_sine_test.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/omega_tcp_reader_xyz_rot_euler.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/omega_position_teleop_xyz_only.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/omega_tcp_reader.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/__init__.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/episode_manager.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/sine_test.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/omega_velocity_teleop.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+copying omega_teleop/keyboard_clutch.py -> /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop
+running install
+running install_lib
+creating /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/omega_position_teleop.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/vel_sine_test.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/omega_tcp_reader_xyz_rot_euler.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/omega_position_teleop_xyz_only.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/omega_tcp_reader.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/__init__.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/episode_manager.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/sine_test.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/omega_velocity_teleop.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+copying /home/simhatel-user/kinova_vla_teleop/build/omega_teleop/build/lib/omega_teleop/keyboard_clutch.py -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_position_teleop.py to omega_position_teleop.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/vel_sine_test.py to vel_sine_test.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_tcp_reader_xyz_rot_euler.py to omega_tcp_reader_xyz_rot_euler.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_position_teleop_xyz_only.py to omega_position_teleop_xyz_only.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_tcp_reader.py to omega_tcp_reader.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/episode_manager.py to episode_manager.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/sine_test.py to sine_test.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_velocity_teleop.py to omega_velocity_teleop.cpython-312.pyc
+byte-compiling /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/keyboard_clutch.py to keyboard_clutch.cpython-312.pyc
+running install_data
+copying resource/omega_teleop -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/share/ament_index/resource_index/packages
+copying package.xml -> /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/share/omega_teleop
+running install_egg_info
+Copying ../../build/omega_teleop/omega_teleop.egg-info to /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info
+running install_scripts
+Installing keyboard_clutch script to /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop
+Installing omega_position_teleop script to /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop
+Installing omega_tcp_reader script to /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop
+Installing omega_velocity_teleop script to /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop
+writing list of installed files to '/home/simhatel-user/kinova_vla_teleop/build/omega_teleop/install.log'

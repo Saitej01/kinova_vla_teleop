@@ -4,6 +4,3 @@ source;share/omega_teleop/hook/pythonpath.sh
 source;share/omega_teleop/hook/ament_prefix_path.ps1
 source;share/omega_teleop/hook/ament_prefix_path.dsv
 source;share/omega_teleop/hook/ament_prefix_path.sh
-source;../../build/omega_teleop/share/omega_teleop/hook/pythonpath_develop.ps1
-source;../../build/omega_teleop/share/omega_teleop/hook/pythonpath_develop.dsv
-source;../../build/omega_teleop/share/omega_teleop/hook/pythonpath_develop.sh

@@ -27,6 +27,8 @@ setup(
             'omega_tcp_reader = omega_teleop.omega_tcp_reader:main',
             'omega_position_teleop = omega_teleop.omega_position_teleop:main',
             'keyboard_clutch = omega_teleop.keyboard_clutch:main',
+            'omega_velocity_teleop = omega_teleop.omega_velocity_teleop:main',
+            'omega_twist_teleop = omega_teleop.omega_twist_teleop:main',
         ],
     },
 )
