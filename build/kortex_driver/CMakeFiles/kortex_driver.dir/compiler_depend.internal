@@ -18,6 +18,8 @@ CMakeFiles/kortex_driver.dir/src/hardware_interface.cpp.o
  /home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/types/lifecycle_state_names.hpp
  /home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/types/trigger_type.hpp
  /home/simhatel-user/kinova_vla_teleop/install/joint_limits/include/joint_limits/joint_limits/joint_limits.hpp
+ /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfig.pb.h
+ /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfigClientRpc.h
  /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Base.pb.h
  /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseClientRpc.h
  /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseCyclic.pb.h

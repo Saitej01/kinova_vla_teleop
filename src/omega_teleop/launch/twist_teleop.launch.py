@@ -1,4 +1,4 @@
-"""Brings up the Omega side + robot side and switches to twist_controller.
+"""Brings up the Omega side + robot side + wrist camera and switches to twist_controller.
 
 Run separately afterwards (own terminals):
   ros2 run omega_teleop omega_twist_teleop
@@ -9,12 +9,15 @@ import os
 from launch import LaunchDescription
 from launch.actions import (DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription,
                             TimerAction)
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 SDK_BIN = os.path.expanduser('~/kinova_vla_teleop/sdk-3.17.7-linux-x86_64-gcc/sdk-3.17.7/bin')
+# stable path: does not change when other cameras (RealSense) are plugged in
+WRIST_CAM = '/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_DEAE2210-video-index0'
 
 
 def generate_launch_description():
@@ -42,7 +45,21 @@ def generate_launch_description():
         "strictness: 1, activate_asap: true}' "
         '&& echo "=== twist_controller switch requested ==="'])
 
+    # 4. Wrist camera (Logitech C270) -> /wrist_cam/image_raw (+ /compressed)
+    wrist_cam = Node(
+        package='usb_cam', executable='usb_cam_node_exe', namespace='wrist_cam',
+        output='screen',
+        parameters=[{
+            'video_device': os.path.realpath(WRIST_CAM),  # usb_cam can't follow the symlink
+            'image_width': 640, 'image_height': 480, 'framerate': 30.0,
+            'pixel_format': 'mjpeg2rgb', 'io_method': 'mmap',
+            'frame_id': 'wrist_cam', 'camera_name': 'wrist_cam',
+            'autofocus': False,
+        }],
+        condition=IfCondition(LaunchConfiguration('use_wrist_cam')))
+
     return LaunchDescription([
-        DeclareLaunchArgument('robot_ip', default_value='192.168.2.10'),
-        omega_stream, omega_reader, robot, switch,
+        DeclareLaunchArgument('robot_ip', default_value='192.168.2.10'), #192.168.2.10 right, #192.168.3.11 left
+        DeclareLaunchArgument('use_wrist_cam', default_value='true'),
+        omega_stream, omega_reader, robot, switch, wrist_cam,
     ])

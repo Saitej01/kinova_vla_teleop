@@ -17,6 +17,8 @@ CMakeFiles/kortex_driver.dir/src/hardware_interface.cpp.o: /home/simhatel-user/k
   /home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/types/lifecycle_state_names.hpp \
   /home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/types/trigger_type.hpp \
   /home/simhatel-user/kinova_vla_teleop/install/joint_limits/include/joint_limits/joint_limits/joint_limits.hpp \
+  /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfig.pb.h \
+  /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfigClientRpc.h \
   /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/Base.pb.h \
   /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseClientRpc.h \
   /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/BaseCyclic.pb.h \
@@ -1307,8 +1309,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /usr/include/console_bridge/console.h:
 
-/usr/include/c++/13/utility:
-
 /usr/include/c++/13/unordered_set:
 
 /usr/include/c++/13/unordered_map:
@@ -1657,6 +1657,10 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/tracetools/tracetools/visibility_control.hpp:
 
+/opt/ros/jazzy/include/tracetools/tracetools/tracetools.h:
+
+/opt/ros/jazzy/include/tracetools/tracetools/config.h:
+
 /usr/include/c++/13/csignal:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/set_parameters_atomically.hpp:
@@ -1748,8 +1752,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /opt/ros/jazzy/include/rclcpp/rclcpp/wait_result.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__builder.hpp:
-
-/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/types.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_event__struct.hpp:
 
@@ -1891,27 +1893,19 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/transition_event.h:
 
-/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/parser.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
-
 /usr/include/c++/13/ext/string_conversions.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/list_parameters.hpp:
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/state.hpp:
 
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_type.hpp:
+
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/rosidl_generator_c__visibility_control.h:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/metadata_lite.h:
+
 /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/map_field_lite.h:
-
-/opt/ros/jazzy/include/rcpputils/rcpputils/scope_exit.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__traits.hpp:
-
-/usr/include/c++/13/bits/stl_relops.h:
-
-/usr/include/asm-generic/sockios.h:
-
-/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/message_lite.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_descriptor.hpp:
 
@@ -1997,6 +1991,14 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/executor.hpp:
 
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__struct.hpp:
+
+/usr/include/c++/13/cmath:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/message_memory_strategy.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/integer_range__struct.hpp:
+
 /usr/include/x86_64-linux-gnu/bits/environments.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter.hpp:
@@ -2019,12 +2021,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /home/simhatel-user/kinova_vla_teleop/install/hardware_interface/include/hardware_interface/hardware_interface/types/hardware_interface_type_values.hpp:
 
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__struct.hpp:
-
-/usr/include/c++/13/cmath:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/message_memory_strategy.hpp:
-
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters__traits.hpp:
 
 /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/has_bits.h:
@@ -2042,6 +2038,10 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /opt/ros/jazzy/include/rcl/rcl/service_introspection.h:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/time.hpp:
+
+/usr/include/c++/13/utility:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfig.pb.h:
 
 /usr/include/c++/13/cstddef:
 
@@ -2064,12 +2064,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /usr/include/c++/13/tuple:
 
 /opt/ros/jazzy/include/rmw/rmw/message_sequence.h:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__builder.hpp:
-
-/opt/ros/jazzy/include/pal_statistics_msgs/pal_statistics_msgs/msg/detail/statistics__builder.hpp:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__type_support.hpp:
 
 /usr/include/stdint.h:
 
@@ -2151,9 +2145,7 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/field_type__struct.h:
 
-/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomic_sequence_num.h:
-
-/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KBasicException.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/graph.h:
 
@@ -2209,9 +2201,27 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/wire_format_lite.h:
 
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__builder.hpp:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/KBasicException.h:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/stubs/atomic_sequence_num.h:
+
 /opt/ros/jazzy/include/rcl/rcl/context.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/integer_range__struct.hpp:
+/opt/ros/jazzy/include/pal_statistics_msgs/pal_statistics_msgs/msg/detail/statistics__builder.hpp:
+
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__type_support.hpp:
+
+/opt/ros/jazzy/include/rcpputils/rcpputils/scope_exit.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__traits.hpp:
+
+/usr/include/c++/13/bits/stl_relops.h:
+
+/usr/include/asm-generic/sockios.h:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/message_lite.h:
 
 /usr/include/x86_64-linux-gnu/bits/confname.h:
 
@@ -2228,10 +2238,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /usr/include/c++/13/bits/refwrap.h:
 
 /home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ProductConfiguration.pb.h:
-
-/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/google/protobuf/metadata_lite.h:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/rosidl_generator_c__visibility_control.h:
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/received_message_age.hpp:
 
@@ -2453,7 +2459,11 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__type_support.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_type.hpp:
+/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/parser.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
+
+/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/types.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__struct.hpp:
 
@@ -2661,8 +2671,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/rmw/rmw/security_options.h:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base.hpp:
-
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface_traits.hpp:
@@ -2676,6 +2684,8 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface_traits.hpp:
 
 /usr/include/c++/13/bit:
+
+/home/simhatel-user/kinova_vla_teleop/install/kortex_api/include/kortex_api/ActuatorConfigClientRpc.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_graph_interface.hpp:
 
@@ -3031,8 +3041,6 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 
 /opt/ros/jazzy/include/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp/message_introspection.hpp:
 
-/opt/ros/jazzy/include/tracetools/tracetools/tracetools.h:
-
 /usr/include/x86_64-linux-gnu/bits/netdb.h:
 
 /opt/ros/jazzy/include/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp/visibility_control.h:
@@ -3066,5 +3074,3 @@ CMakeFiles/kortex_driver.dir/src/kortex_math_util.cpp.o: /home/simhatel-user/kin
 /opt/ros/jazzy/include/rclcpp/rclcpp/copy_all_parameter_values.hpp:
 
 /opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__traits.hpp:
-
-/opt/ros/jazzy/include/tracetools/tracetools/config.h:

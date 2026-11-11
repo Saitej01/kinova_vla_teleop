@@ -9,13 +9,20 @@ Loop (100 Hz):
   5. Publish geometry_msgs/Twist on /twist_controller/commands
 
 Clutch: /omega_teleop/toggle_clutch (keyboard_clutch.py, SPACE).
+
+Extra topics for dataset recording (all poses in base_frame):
+  /teleop/ee_pose        PoseStamped   current tool pose (stamp = TF stamp)
+  /teleop/target_pose    PoseStamped   pose the controller is driving to (only while engaged)
+  /teleop/cmd_twist      TwistStamped  commanded twist, base frame, m/s + rad/s
+  /teleop/cmd_gripper    Float64       gripper command 0 (open) .. 1 (closed)
+  /teleop/engaged        Bool          clutch state
 """
 import time
 
 import numpy as np
 import rclpy
 from control_msgs.action import GripperCommand
-from geometry_msgs.msg import PoseStamped, Twist
+from geometry_msgs.msg import PoseStamped, Twist, TwistStamped
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.time import Time
@@ -28,6 +35,16 @@ from tf2_ros import Buffer, TransformListener
 def clamp_norm(v, max_norm):
     n = np.linalg.norm(v)
     return v * (max_norm / n) if n > max_norm else v
+
+
+def make_pose(stamp, frame, p, R):
+    msg = PoseStamped()
+    msg.header.stamp, msg.header.frame_id = stamp, frame
+    msg.pose.position.x, msg.pose.position.y, msg.pose.position.z = map(float, p)
+    q = R.as_quat()
+    msg.pose.orientation.x, msg.pose.orientation.y = float(q[0]), float(q[1])
+    msg.pose.orientation.z, msg.pose.orientation.w = float(q[2]), float(q[3])
+    return msg
 
 
 class OmegaTwistTeleop(Node):
@@ -72,12 +89,17 @@ class OmegaTwistTeleop(Node):
         self.want_engage = False
         self.last_twist = np.zeros(6)
         self.grip_last = None
+        self.grip_s = None       # latest gripper command 0..1 (for recording)
 
         # ROS interfaces
         self.tf_buf = Buffer()
         TransformListener(self.tf_buf, self)
         self.twist_pub = self.create_publisher(Twist, self.P['twist_topic'], 10)
         self.engaged_pub = self.create_publisher(Bool, '/teleop/engaged', 10)
+        self.ee_pub = self.create_publisher(PoseStamped, '/teleop/ee_pose', 10)
+        self.target_pub = self.create_publisher(PoseStamped, '/teleop/target_pose', 10)
+        self.cmd_twist_pub = self.create_publisher(TwistStamped, '/teleop/cmd_twist', 10)
+        self.cmd_grip_pub = self.create_publisher(Float64, '/teleop/cmd_gripper', 10)
         self.create_subscription(PoseStamped, '/omega/pose', self.pose_cb, 10)
         self.create_subscription(Float64, '/omega/gripper', self.grip_cb, 10)
         self.create_service(Trigger, '~/toggle_clutch', self.clutch_cb)
@@ -104,10 +126,11 @@ class OmegaTwistTeleop(Node):
 
     def grip_cb(self, msg):
         P = self.P
+        s = float(np.clip((msg.data - P['omega_grip_open'])
+                          / (P['omega_grip_closed'] - P['omega_grip_open']), 0.0, 1.0))
+        self.grip_s = s
         if not P['use_gripper'] or not self.grip_ac.server_is_ready():
             return
-        s = np.clip((msg.data - P['omega_grip_open'])
-                    / (P['omega_grip_closed'] - P['omega_grip_open']), 0.0, 1.0)
         if self.grip_last is not None and abs(s - self.grip_last) < 0.02:
             return
         goal = GripperCommand.Goal()
@@ -118,14 +141,17 @@ class OmegaTwistTeleop(Node):
 
     # -------------------------------------------------------------- helpers
     def robot_pose(self):
-        """Current tool pose in base frame from TF, or None."""
+        """Current tool pose in base frame from TF, or None. Also publishes /teleop/ee_pose."""
         try:
             t = self.tf_buf.lookup_transform(self.P['base_frame'], self.P['tool_frame'], Time())
         except Exception as e:
             self.get_logger().warn(f'TF not available: {e}', throttle_duration_sec=2.0)
             return None, None
         tr, r = t.transform.translation, t.transform.rotation
-        return np.array([tr.x, tr.y, tr.z]), Rotation.from_quat([r.x, r.y, r.z, r.w])
+        p, R = np.array([tr.x, tr.y, tr.z]), Rotation.from_quat([r.x, r.y, r.z, r.w])
+        # TF stamp (not now): repeated stamps = no new robot state, the converter can tell
+        self.ee_pub.publish(make_pose(t.header.stamp, self.P['base_frame'], p, R))
+        return p, R
 
     def publish_twist(self, v_base, R_tool):
         """Limit acceleration, convert base->tool frame and rad->deg, publish."""
@@ -133,6 +159,13 @@ class OmegaTwistTeleop(Node):
         dv[:3] = clamp_norm(dv[:3], self.P['max_lin_acc'] * self.dt)
         dv[3:] = clamp_norm(dv[3:], self.P['max_ang_acc'] * self.dt)
         self.last_twist = self.last_twist + dv
+
+        # record the commanded twist in base frame, SI units
+        ts = TwistStamped()
+        ts.header.stamp, ts.header.frame_id = self.get_clock().now().to_msg(), self.P['base_frame']
+        ts.twist.linear.x, ts.twist.linear.y, ts.twist.linear.z = map(float, self.last_twist[:3])
+        ts.twist.angular.x, ts.twist.angular.y, ts.twist.angular.z = map(float, self.last_twist[3:])
+        self.cmd_twist_pub.publish(ts)
 
         Rt = R_tool.as_matrix().T                   # base -> tool
         lin = Rt @ self.last_twist[:3]              # [m/s]
@@ -146,6 +179,8 @@ class OmegaTwistTeleop(Node):
     # -------------------------------------------------------------- control
     def loop(self):
         self.engaged_pub.publish(Bool(data=self.engaged))
+        if self.grip_s is not None:
+            self.cmd_grip_pub.publish(Float64(data=self.grip_s))
         p, R = self.robot_pose()
         if p is None:
             return
@@ -177,12 +212,16 @@ class OmegaTwistTeleop(Node):
 
         # 3. angular velocity from orientation error (base frame)
         v_ang = np.zeros(3)
+        target_R = self.robot_R0
         if self.P['use_orientation']:
             dR = Rotation.from_matrix(
                 self.A @ (self.omega_R * self.omega_R0.inv()).as_matrix() @ self.A.T)
             target_R = dR * self.robot_R0
             err = (target_R * R.inv()).as_rotvec()
             v_ang = clamp_norm(self.P['kp_rot'] * err, self.P['max_ang_vel'])
+
+        self.target_pub.publish(make_pose(
+            self.get_clock().now().to_msg(), self.P['base_frame'], target_p, target_R))
 
         self.publish_twist(np.concatenate([v_lin, v_ang]), R)
 
