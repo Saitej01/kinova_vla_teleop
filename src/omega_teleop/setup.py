@@ -10,6 +10,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', ['launch/twist_teleop.launch.py']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -29,6 +30,7 @@ setup(
             'keyboard_clutch = omega_teleop.keyboard_clutch:main',
             'omega_velocity_teleop = omega_teleop.omega_velocity_teleop:main',
             'omega_twist_teleop = omega_teleop.omega_twist_teleop:main',
+            'episode_manager = omega_teleop.episode_manager:main',
         ],
     },
 )

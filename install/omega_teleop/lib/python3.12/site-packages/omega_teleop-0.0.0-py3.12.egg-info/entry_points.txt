@@ -1,4 +1,5 @@
 [console_scripts]
+episode_manager = omega_teleop.episode_manager:main
 keyboard_clutch = omega_teleop.keyboard_clutch:main
 omega_position_teleop = omega_teleop.omega_position_teleop:main
 omega_tcp_reader = omega_teleop.omega_tcp_reader:main

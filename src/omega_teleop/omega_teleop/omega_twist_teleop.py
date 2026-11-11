@@ -42,7 +42,7 @@ class OmegaTwistTeleop(Node):
             'position_scale': 1.0,
             'axis_map': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
             'use_orientation': True,
-            'ema_tau': 0.08,        # [s] smoothing of Omega motion
+            'ema_tau': 0.2,        # [s] smoothing of Omega motion
             'max_offset': 0.25,     # [m] max distance from clutch-in point
             'kp_lin': 3.0,
             'kp_rot': 2.0,

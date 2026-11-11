@@ -1,8 +1,6 @@
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_position_teleop.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/vel_sine_test.py
-/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_tcp_reader_xyz_rot_euler.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_twist_teleop.py
-/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_position_teleop_xyz_only.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/omega_tcp_reader.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__init__.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/episode_manager.py
@@ -11,9 +9,7 @@
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/keyboard_clutch.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/omega_position_teleop.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/vel_sine_test.cpython-312.pyc
-/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/omega_tcp_reader_xyz_rot_euler.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/omega_twist_teleop.cpython-312.pyc
-/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/omega_position_teleop_xyz_only.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/omega_tcp_reader.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/__init__.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/episode_manager.cpython-312.pyc
@@ -22,6 +18,7 @@
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop/__pycache__/keyboard_clutch.cpython-312.pyc
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/share/ament_index/resource_index/packages/omega_teleop
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/share/omega_teleop/package.xml
+/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/share/omega_teleop/launch/twist_teleop.launch.py
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/top_level.txt
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/dependency_links.txt
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/entry_points.txt
@@ -29,6 +26,7 @@
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/zip-safe
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/requires.txt
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/python3.12/site-packages/omega_teleop-0.0.0-py3.12.egg-info/PKG-INFO
+/home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop/episode_manager
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop/keyboard_clutch
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop/omega_position_teleop
 /home/simhatel-user/kinova_vla_teleop/install/omega_teleop/lib/omega_teleop/omega_tcp_reader

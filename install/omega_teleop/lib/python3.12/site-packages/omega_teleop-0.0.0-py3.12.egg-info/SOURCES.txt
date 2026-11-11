@@ -8,13 +8,12 @@ setup.py
 ../../build/omega_teleop/omega_teleop.egg-info/requires.txt
 ../../build/omega_teleop/omega_teleop.egg-info/top_level.txt
 ../../build/omega_teleop/omega_teleop.egg-info/zip-safe
+launch/twist_teleop.launch.py
 omega_teleop/__init__.py
 omega_teleop/episode_manager.py
 omega_teleop/keyboard_clutch.py
 omega_teleop/omega_position_teleop.py
-omega_teleop/omega_position_teleop_xyz_only.py
 omega_teleop/omega_tcp_reader.py
-omega_teleop/omega_tcp_reader_xyz_rot_euler.py
 omega_teleop/omega_twist_teleop.py
 omega_teleop/omega_velocity_teleop.py
 omega_teleop/sine_test.py
