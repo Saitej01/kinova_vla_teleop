@@ -13,13 +13,16 @@ What it does per bag:
   2. Builds a fixed-rate frame clock (--fps) over each episode.
   3. Drops frames where the clutch is off (/teleop/engaged == False): removes the idle
      start/end and the pauses while the Omega is repositioned.
-  4. For each frame: nearest wrist image, latest robot state, latest action.
+  4. For each frame: nearest image of each camera (--cams), latest robot state, latest action.
 
 Dataset columns:
-  observation.images.wrist   video  480x640x3 (RGB)
+  observation.images.wrist   video  480x640x3 (RGB)  wrist C270
+  observation.images.global  video  480x640x3 (RGB)  RealSense D415 color
+                             (--cams wrist  for old bags recorded without the global camera)
   observation.state          14     joint_1..6 [rad], gripper [rad], ee x y z [m], ee qx qy qz qw
   action                     8      see --action (default 'target': the pose the teleop
-                                    controller was driving to) + gripper command 0..1
+                                    controller was driving to) + gripper command [rad]
+                                    0.0 (open) .. 0.8 (closed), same units as the gripper joint
   extra.*                    stored but NOT used by policies (ACT ignores them):
                                     joint_vel, joint_effort, cmd_twist, ee_next, target_pose,
                                     omega_pose, omega_gripper
@@ -35,8 +38,12 @@ from rosbags.highlevel import AnyReader
 
 JOINTS = ['joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6']
 GRIPPER_JOINT = 'right_finger_bottom_joint'
-IMAGE_TOPIC = '/wrist_cam/image_raw/compressed'
+CAMERAS = {'wrist': '/wrist_cam/image_raw/compressed',          # name -> compressed image topic
+           'global': '/global/cam/color/image_raw/compressed'}
 POSE_NAMES = ['x', 'y', 'z', 'qx', 'qy', 'qz', 'qw']
+# /teleop/cmd_gripper is normalized 0..1; the hardware target for right_finger_bottom_joint is
+# robot_grip_open + s * (robot_grip_closed - robot_grip_open)  (omega_twist_teleop params)
+ROBOT_GRIP_OPEN, ROBOT_GRIP_CLOSED = 0.0, 0.8
 
 
 # ------------------------------------------------------------------ bag reading
@@ -77,11 +84,12 @@ def pose7(pose):
 def read_bag(path):
     """Read every topic the converter needs. Times = bag receive time [s]."""
     s = {k: Series() for k in ['js', 'ee', 'target', 'grip', 'engaged', 'twist',
-                               'omega', 'omega_grip', 'status', 'image']}
+                               'omega', 'omega_grip', 'status'] + ['img_' + c for c in CAMERAS]}
     topics = {'/joint_states': 'js', '/teleop/ee_pose': 'ee', '/teleop/target_pose': 'target',
               '/teleop/cmd_gripper': 'grip', '/teleop/engaged': 'engaged',
               '/teleop/cmd_twist': 'twist', '/omega/pose': 'omega',
-              '/omega/gripper': 'omega_grip', '/episode/status': 'status', IMAGE_TOPIC: 'image'}
+              '/omega/gripper': 'omega_grip', '/episode/status': 'status'}
+    topics.update({topic: 'img_' + c for c, topic in CAMERAS.items()})
     with AnyReader([Path(path)]) as reader:
         conns = [c for c in reader.connections if c.topic in topics]
         missing = set(topics) - {c.topic for c in conns}
@@ -90,7 +98,7 @@ def read_bag(path):
         last_ee_stamp = None
         for conn, t_ns, raw in reader.messages(connections=conns):
             key, t = topics[conn.topic], t_ns * 1e-9
-            if key == 'image':                     # keep JPEG bytes, decode only used frames
+            if key.startswith('img_'):             # keep JPEG bytes, decode only used frames
                 s[key].add(t, bytes(reader.deserialize(raw, conn.msgtype).data))
                 continue
             m = reader.deserialize(raw, conn.msgtype)
@@ -145,13 +153,16 @@ def fix_quat_sign(q, prev):
     return q
 
 
-def features(h, w):
+def features(shapes):
+    """shapes: {camera name: (h, w)}"""
     f32 = lambda n, names: {'dtype': 'float32', 'shape': (n,), 'names': names}
+    cams = {f'observation.images.{c}': {'dtype': 'video', 'shape': (h, w, 3),
+                                        'names': ['height', 'width', 'channels']}
+            for c, (h, w) in shapes.items()}
     return {
-        'observation.images.wrist': {'dtype': 'video', 'shape': (h, w, 3),
-                                     'names': ['height', 'width', 'channels']},
+        **cams,
         'observation.state': f32(14, JOINTS + ['gripper'] + ['ee_' + n for n in POSE_NAMES]),
-        'action': f32(8, ['ee_' + n for n in POSE_NAMES] + ['gripper_cmd']),
+        'action': f32(8, ['ee_' + n for n in POSE_NAMES] + ['gripper_cmd_rad']),
         'extra.joint_vel': f32(6, JOINTS),
         'extra.joint_effort': f32(6, JOINTS),
         'extra.cmd_twist': f32(6, ['vx', 'vy', 'vz', 'wx', 'wy', 'wz']),
@@ -163,20 +174,27 @@ def features(h, w):
 
 
 # ------------------------------------------------------------------ conversion
-def episode_frames(d, start, end, fps, keep_clutch):
+def episode_frames(d, start, end, fps, keep_clutch, cams):
     """Frame clock for one episode -> list of per-frame raw values (before action shift)."""
-    dt, img = 1.0 / fps, d['image']
+    dt = 1.0 / fps
     frames = []
     for t in np.arange(start, end, dt):
         engaged = d['engaged'].latest(t)
         if not keep_clutch and not engaged:
             continue                                   # clutch off: robot idle -> drop
-        i, gap = img.nearest(t)
         js, ee = d['js'].latest(t), d['ee'].latest(t)
-        if gap > dt / 2 or js is None or ee is None:
-            continue                                   # no image close enough / no state yet
+        if js is None or ee is None:
+            continue                                   # no robot state yet
+        img_idx = {}
+        for c in cams:                                 # every camera needs an image close to t
+            i, gap = d['img_' + c].nearest(t)
+            if gap > dt / 2:
+                break
+            img_idx[c] = i
+        if len(img_idx) < len(cams):
+            continue
         frames.append({
-            't': t, 'img_idx': i, 'js': js, 'ee': ee,
+            't': t, 'img_idx': img_idx, 'js': js, 'ee': ee,
             'target': d['target'].latest(t), 'grip': d['grip'].latest(t),
             'twist': d['twist'].latest(t), 'omega': d['omega'].latest(t),
             'omega_grip': d['omega_grip'].latest(t),
@@ -194,7 +212,8 @@ def build_rows(frames, action_mode):
         tg = f['target'] if f['target'] is not None else ee
         tg = fix_quat_sign(tg, prev_tg if prev_tg is not None else ee)
         prev_ee, prev_tg = ee, tg
-        grip = f['grip'] if f['grip'] is not None else 0.0
+        s = f['grip'] if f['grip'] is not None else 0.0          # 0..1 normalized command
+        grip = ROBOT_GRIP_OPEN + s * (ROBOT_GRIP_CLOSED - ROBOT_GRIP_OPEN)  # -> joint target [rad]
 
         if action_mode == 'target':        # pose the teleop controller was driving to
             act_pose = tg
@@ -227,6 +246,8 @@ def main():
     ap.add_argument('--out', required=True, help='dataset folder to create')
     ap.add_argument('--repo-id', default='local/peg_in_hole')
     ap.add_argument('--fps', type=int, default=20)
+    ap.add_argument('--cams', default='wrist,global',
+                    help=f'comma list of cameras to include, from {list(CAMERAS)}')
     ap.add_argument('--action', choices=['target', 'ee_next'], default='target')
     ap.add_argument('--task', default=None, help='override the instruction text')
     ap.add_argument('--include-fail', action='store_true', help='also keep failed episodes')
@@ -242,20 +263,27 @@ def main():
             raise SystemExit(f'{out} exists. Use a new --out or add --overwrite.')
         shutil.rmtree(out)
 
+    cams = [c.strip() for c in args.cams.split(',') if c.strip()]
+    unknown = set(cams) - set(CAMERAS)
+    if unknown or not cams:
+        raise SystemExit(f'--cams: unknown {sorted(unknown)}; choose from {list(CAMERAS)}')
+
     ds, total = None, 0
     for bag in args.bags:
         print(f'\n== {bag}')
         d = read_bag(bag)
-        if len(d['image'].t) < 2:
-            print('  no wrist images -> skipped')
+        no_imgs = [c for c in cams if len(d['img_' + c].t) < 2]
+        if no_imgs:
+            print(f'  no {no_imgs} images -> skipped (use --cams to choose cameras)')
             continue
+        t0 = d['img_' + cams[0]].t[0]
         for start, end, result, instr in find_episodes(d['status']):
             task = args.task or instr or 'peg in hole'
-            tag = f'  episode {start - d["image"].t[0]:7.1f}-{end - d["image"].t[0]:7.1f} s [{result}]'
+            tag = f'  episode {start - t0:7.1f}-{end - t0:7.1f} s [{result}]'
             if result != 'success' and not args.include_fail:
                 print(f'{tag} skipped (not success)')
                 continue
-            frames = episode_frames(d, start, end, args.fps, args.keep_clutch)
+            frames = episode_frames(d, start, end, args.fps, args.keep_clutch, cams)
             n_all = int((end - start) * args.fps)
             if len(frames) < args.min_frames:
                 print(f'{tag} skipped: only {len(frames)} frames')
@@ -267,13 +295,14 @@ def main():
                 continue
             if ds is None:
                 from lerobot.datasets.lerobot_dataset import LeRobotDataset
-                h, w = decode(d['image'].v[0]).shape[:2]
+                shapes = {c: decode(d['img_' + c].v[0]).shape[:2] for c in cams}
                 ds = LeRobotDataset.create(repo_id=args.repo_id, fps=args.fps, root=out,
-                                           features=features(h, w), robot_type='kinova_gen3_lite',
+                                           features=features(shapes), robot_type='kinova_gen3_lite',
                                            use_videos=True)
             for r in rows:
                 frame = {k: v for k, v in r.items() if k != 'img_idx'}
-                frame['observation.images.wrist'] = decode(d['image'].v[r['img_idx']])
+                for c, i in r['img_idx'].items():
+                    frame[f'observation.images.{c}'] = decode(d['img_' + c].v[i])
                 frame['task'] = task
                 ds.add_frame(frame)
             ds.save_episode()

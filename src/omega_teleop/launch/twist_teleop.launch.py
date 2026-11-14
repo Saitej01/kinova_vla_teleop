@@ -1,4 +1,4 @@
-"""Brings up the Omega side + robot side + wrist camera and switches to twist_controller.
+"""Brings up the Omega side + robot side + wrist/global cameras and switches to twist_controller.
 
 Run separately afterwards (own terminals):
   ros2 run omega_teleop omega_twist_teleop
@@ -58,8 +58,20 @@ def generate_launch_description():
         }],
         condition=IfCondition(LaunchConfiguration('use_wrist_cam')))
 
+    # 5. Global camera (RealSense D415) -> /global/cam/color/image_raw (+ /compressed)
+    #    color only: on USB 2 color + depth together gives no frames
+    global_cam = Node(
+        package='realsense2_camera', executable='realsense2_camera_node',
+        namespace='global', name='cam', output='screen',
+        parameters=[{
+            'enable_color': True, 'rgb_camera.color_profile': '640,480,30',
+            'enable_depth': False, 'enable_infra1': False, 'enable_infra2': False,
+        }],
+        condition=IfCondition(LaunchConfiguration('use_global_cam')))
+
     return LaunchDescription([
         DeclareLaunchArgument('robot_ip', default_value='192.168.2.10'), #192.168.2.10 right, #192.168.3.11 left
         DeclareLaunchArgument('use_wrist_cam', default_value='true'),
-        omega_stream, omega_reader, robot, switch, wrist_cam,
+        DeclareLaunchArgument('use_global_cam', default_value='true'),
+        omega_stream, omega_reader, robot, switch, wrist_cam, global_cam,
     ])

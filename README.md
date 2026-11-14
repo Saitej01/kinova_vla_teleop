@@ -1,2 +1,429 @@
-Jazzy and Ros2 kortex.
-Kinova gen3 lite hardware teloperation.
+# Kinova Gen3 Lite: Omega.7 Teleoperation & VLA Dataset Collection
+
+ROS 2 **Jazzy** + **ros2_kortex**. A **Force Dimension Omega.7** haptic device teleoperates a
+**Kinova Gen3 Lite** (6-DoF + 2-finger gripper) with Cartesian **twist** commands. A wrist
+camera records demonstrations, and the recordings are converted to the **LeRobot** format
+for training **ACT** (or other) policies.
+
+---
+
+## Contents
+1. [System overview](#1-system-overview)
+2. [Hardware](#2-hardware)
+3. [Software & environments](#3-software--environments)
+4. [Repository layout](#4-repository-layout)
+5. [Build](#5-build)
+6. [Running teleoperation](#6-running-teleoperation)
+7. [How the twist teleop works](#7-how-the-twist-teleop-works)
+8. [Dataset collection](#8-dataset-collection)
+9. [Inspecting a recording](#9-inspecting-a-recording)
+10. [Converting to LeRobot](#10-converting-to-lerobot)
+11. [ROS topics reference](#11-ros-topics-reference)
+12. [Tuning parameters](#12-tuning-parameters)
+13. [Known limitations](#13-known-limitations)
+14. [Troubleshooting](#14-troubleshooting)
+
+---
+
+## 1. System overview
+
+```
+Omega.7 ──USB──> omega_stream_tcp (Force Dimension SDK, TCP :5005)
+                       │
+                       ▼
+               omega_tcp_reader ──> /omega/pose, /omega/gripper, /omega/raw
+                       │
+                       ▼
+               omega_twist_teleop ──> /twist_controller/commands (Twist, tool frame, deg/s)
+                  ▲        │      ──> gripper action (GripperCommand)
+     SPACE clutch │        │      ──> /teleop/* (ee_pose, target_pose, cmd_twist, cmd_gripper, engaged)
+ (keyboard_clutch)│        ▼
+                  │   ros2_control + kortex_driver ──Ethernet──> Gen3 Lite
+                  │        │
+                  │        └──> /joint_states, /tf
+                  │
+ episode_manager ──> /episode/status (start / success / fail + instruction)
+ usb_cam (wrist) ──> /wrist_cam/image_raw/compressed
+ realsense2_camera (global) ──> /global/cam/color/image_raw/compressed
+                       │
+                       ▼
+              ros2 bag record (mcap)  ──>  tools/bag_to_lerobot.py  ──>  LeRobot dataset
+```
+
+---
+
+## 2. Hardware
+
+| Device | Connection | Notes |
+|---|---|---|
+| Kinova Gen3 Lite | Ethernet (USB-Ethernet adapter) | Right arm `192.168.2.10`, left arm `192.168.3.11` |
+| Force Dimension Omega.7 | USB | 7 DoF: position, orientation, gripper |
+| Wrist camera: Logitech C270 | USB | `/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_DEAE2210-video-index0` |
+| Global camera: Intel RealSense D415 (serial 105422062148) | USB, via **powered** extension | Links at USB 2.1 here → **color only** (640×480 @ 30). Color + depth gives no frames |
+
+Both cameras run together on the powered extension at 30 Hz each (tested). A passive extension
+or a direct connection gave dropped/incomplete RealSense frames.
+
+---
+
+## 3. Software & environments
+
+| Component | Where |
+|---|---|
+| ROS 2 Jazzy | `/opt/ros/jazzy` |
+| Workspace | `~/kinova_vla_teleop` (colcon) |
+| ros2_kortex (driver, bringup, description) | `src/ros2_kortex` |
+| PickNik twist / fault controllers | `src/picknik_controllers` |
+| Force Dimension SDK 3.17.7 | `sdk-3.17.7-linux-x86_64-gcc/sdk-3.17.7/bin` |
+| usb_cam, compressed_image_transport | apt (`ros-jazzy-usb-cam`) |
+| realsense2_camera 4.58 + librealsense 2.58 | apt (`ros-jazzy-realsense2-camera`) |
+| rqt_image_view (camera check) | apt (`ros-jazzy-rqt-image-view`) |
+| LeRobot 0.6.2 | conda env `lerobot` (source in `~/lerobot`) |
+| rosbags (bag reader for the converter) | `pip install rosbags` inside the `lerobot` env |
+
+**Shell environment** (in `~/.bashrc`):
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/kinova_vla_teleop/install/setup.bash
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+```
+
+> ⚠️ Don't run `ros2` commands while the `lerobot` conda env is active (`conda deactivate` first).
+> Use conda only for the converter and for training.
+
+---
+
+## 4. Repository layout
+
+```
+kinova_vla_teleop/
+├── src/omega_teleop/
+│   ├── launch/twist_teleop.launch.py      # Omega + robot + wrist & global cams + switch to twist_controller
+│   └── omega_teleop/
+│       ├── omega_tcp_reader.py            # Omega TCP stream -> ROS topics
+│       ├── omega_twist_teleop.py          # MAIN teleop: Omega -> Cartesian twist (hardware)
+│       ├── keyboard_clutch.py             # SPACE = engage / disengage
+│       ├── episode_manager.py             # s / e / f / i keys -> /episode/status
+│       ├── omega_velocity_teleop.py       # joint-velocity (DLS) teleop: SIMULATION ONLY
+│       └── omega_position_teleop.py       # older joint-position teleop
+├── tools/
+│   ├── inspect_bag.py                     # plots + frame grid + video from a recording
+│   └── bag_to_lerobot.py                  # recording(s) -> LeRobot v3 dataset
+├── start_teleop.sh                        # old multi-tab script (superseded by the launch file)
+└── sdk-3.17.7-linux-x86_64-gcc/           # Force Dimension SDK (omega_stream_tcp)
+```
+
+---
+
+## 5. Build
+
+```bash
+cd ~/kinova_vla_teleop
+colcon build --packages-select omega_teleop     # after changing teleop code / launch file
+source install/setup.bash
+```
+A full workspace build (`colcon build`) is only needed after changing `ros2_kortex` or the controllers.
+
+---
+
+## 6. Running teleoperation
+
+Each block below runs in its own terminal.
+
+**T1: Omega + robot + cameras + controller switch**
+```bash
+ros2 launch omega_teleop twist_teleop.launch.py
+# options: robot_ip:=192.168.3.11 (left arm)   use_wrist_cam:=false   use_global_cam:=false   launch_rviz:=false
+```
+This launch file:
+1. starts `omega_stream_tcp` (Force Dimension SDK) and, 2 s later, `omega_tcp_reader`;
+2. includes `kortex_bringup/gen3_lite.launch.py` (driver, controllers, RViz);
+3. starts the wrist camera (`/wrist_cam/...`, 640×480 @ 30 fps);
+4. starts the global RealSense, color only (`/global/cam/color/...`, 640×480 @ 30 fps);
+5. waits until `joint_trajectory_controller` is active, then calls:
+   ```bash
+   ros2 service call /controller_manager/switch_controller controller_manager_msgs/srv/SwitchController \
+     "{activate_controllers: [twist_controller], deactivate_controllers: [joint_trajectory_controller], strictness: 1, activate_asap: true}"
+   ```
+   Wait for `=== twist_controller switch requested ===` and check that the response above it says `ok=True`.
+
+**Check the camera feeds** (optional):
+```bash
+ros2 run rqt_image_view rqt_image_view
+# pick /wrist_cam/image_raw or /global/cam/color/image_raw (raw or compressed)
+ros2 topic hz /global/cam/color/image_raw          # expect ~30 Hz
+```
+Don't pick the `compressedDepth` transport for a color image: it floods
+`Compression requires single-channel 32bit-floating point or 16bit raw depth images` errors.
+
+**T2: teleop node**
+```bash
+ros2 run omega_teleop omega_twist_teleop
+# first test without rotation:  --ros-args -p use_orientation:=false
+```
+
+**T3: clutch** (this terminal must have keyboard focus)
+```bash
+ros2 run omega_teleop keyboard_clutch
+```
+| Key | Action |
+|---|---|
+| `SPACE` | engage: the robot follows the Omega's motion from now on. Press again to disengage (robot stops) |
+| `q` | quit |
+
+**Stopping:** press Ctrl+C in **T2 first** (the teleop sends a zero twist when it exits), then the other terminals.
+
+> ⚠️ The twist controller has **no timeout**: the robot keeps the last velocity it received.
+> Always stop the teleop node cleanly, and keep the e-stop within reach.
+
+---
+
+## 7. How the twist teleop works
+
+`omega_twist_teleop.py` runs at 100 Hz:
+
+1. **Clutch-in** stores the Omega pose and the robot tool pose as "anchors".
+2. **Target position** = robot anchor + `position_scale × axis_map × (Omega position − Omega anchor)`,
+   smoothed (`ema_tau`) and limited to `max_offset` from the anchor.
+3. **Target orientation** = `dR × robot_R0`, where `dR = A · (omega_R · omega_R0⁻¹) · Aᵀ`.
+   The tool turns by the same amount and about the same base axis as the Omega handle.
+4. **P-control:** `v = kp × (target − current)`, limited by `max_lin_vel`/`max_ang_vel`,
+   with acceleration limits `max_lin_acc`/`max_ang_acc`.
+5. The twist is converted to the **tool frame** and angular velocity to **deg/s**,
+   because the Kortex driver interprets twists in the tool frame with angular in deg/s.
+6. The gripper follows the Omega gripper: normalized command 0..1 → joint target
+   `0.0 + s × 0.8` rad, sent with the `GripperCommand` action.
+
+Current tool pose comes from TF (`base_link` → `tool_frame`).
+
+---
+
+## 8. Dataset collection
+
+### 8.1 Before a session
+- Lighting: the wrist view under the arm is dark. Add a lamp over the workspace.
+- Keep the camera mount and the scene layout identical across sessions.
+- Plan for **≥ 50 successful demos** per task. Vary the hole position slightly between episodes.
+
+### 8.2 Terminals
+Run T1–T3 from [section 6](#6-running-teleoperation), plus:
+
+**T4: episode manager** (needs keyboard focus while recording)
+```bash
+ros2 run omega_teleop episode_manager --ros-args -p instruction:="insert the peg into the hole"
+```
+| Key | Action |
+|---|---|
+| `s` | start episode |
+| `e` | end episode: **success** |
+| `f` | end episode: **fail** |
+| `i` | type a new instruction |
+| `q` | quit |
+
+**T5: recorder** (Ctrl+C to stop)
+```bash
+mkdir -p ~/vla_data
+ros2 bag record -o ~/vla_data/session_$(date +%Y%m%d_%H%M%S) \
+  /joint_states /dynamic_joint_states /tf /tf_static /robot_description \
+  /teleop/ee_pose /teleop/target_pose /teleop/cmd_twist /teleop/cmd_gripper /teleop/engaged \
+  /twist_controller/commands \
+  /omega/pose /omega/gripper /omega/raw \
+  /episode/status \
+  /wrist_cam/image_raw/compressed /wrist_cam/camera_info \
+  /global/cam/color/image_raw/compressed /global/cam/color/camera_info
+```
+Record the `compressed` (JPEG) image topics, not `image_raw`: raw 640×480 RGB at 30 Hz is ~28 MB/s per camera.
+
+### 8.3 Per episode
+```
+reset scene → robot to home pose → press s (T4) → SPACE (T3) to engage
+→ perform the task (clutch on/off as needed) → SPACE to disengage → press e (success) or f (fail)
+```
+- **Keep recording continuously.** Don't stop the recorder between episodes; episodes are cut later using `/episode/status`.
+- **Clutch freely.** Frames with the clutch off are removed automatically during conversion.
+- An episode that never gets `e`/`f` is skipped by the converter.
+
+### 8.4 Where the data goes
+```
+~/vla_data/session_YYYYMMDD_HHMMSS/
+├── metadata.yaml                  # topics, counts, duration
+└── session_..._0.mcap             # all messages (images + robot data), timestamped
+```
+Roughly 1.5 MB/s per camera (about 2 GB per 10 min with both). Check a recording with:
+```bash
+ros2 bag info ~/vla_data/session_...
+```
+Expected rates: wrist and global cameras ~30 Hz each, `/joint_states` ~20 Hz (twist mode), teleop topics 100 Hz.
+
+---
+
+## 9. Inspecting a recording
+
+System python (not conda):
+```bash
+source /opt/ros/jazzy/setup.bash
+python3 tools/inspect_bag.py ~/vla_data/session_... ~/vla_data/session_..._view
+```
+Outputs in the `_view` folder:
+| File | Content |
+|---|---|
+| `signals.png` | joints, gripper (command vs joint), EE position, commanded speed, clutch, camera frame gaps; episodes shaded green (success) / red (fail) |
+| `frames.jpg` | grid of wrist frames with timestamps |
+| `wrist_full.mp4` | full wrist video |
+
+Mcap files can also be opened directly in **Foxglove Studio**.
+
+---
+
+## 10. Converting to LeRobot
+
+**One-time setup:**
+```bash
+conda activate lerobot
+pip install rosbags
+```
+
+**Convert** (dry run first):
+```bash
+conda activate lerobot
+cd ~/kinova_vla_teleop
+python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg_in_hole --fps 20 --dry-run
+python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg_in_hole --fps 20
+```
+| Option | Default | Meaning |
+|---|---|---|
+| `--fps` | 20 | dataset frame rate (keep ≤ 20, see [§13](#13-known-limitations)) |
+| `--cams` | `wrist,global` | cameras to include. Bags missing one are skipped; use `--cams wrist` for recordings made before the RealSense was added |
+| `--action` | `target` | `target` = pose the controller was driving to; `ee_next` = actual next-frame pose |
+| `--include-fail` | off | also keep failed episodes |
+| `--keep-clutch` | off | keep frames with the clutch off |
+| `--task` | from recording | override the instruction text |
+| `--min-frames` | 20 | skip shorter episodes |
+| `--overwrite` | off | delete `--out` first (needed to rebuild after adding sessions) |
+| `--repo-id` | `local/peg_in_hole` | dataset id |
+
+**What the converter does:**
+1. Splits episodes using `/episode/status`. Keeps **success** only by default.
+2. Builds a fixed `--fps` frame clock over each episode.
+3. Drops frames where `/teleop/engaged == false` (idle start/end and clutch pauses).
+4. For each frame: nearest image from **each** camera (within half a frame period, otherwise the frame is dropped), latest robot state, latest command.
+
+**Dataset features:**
+| Key | Shape | Contents |
+|---|---|---|
+| `observation.images.wrist` | 480×640×3 video | wrist RGB (C270) |
+| `observation.images.global` | 480×640×3 video | global RGB (RealSense D415 color) |
+| `observation.state` | 14 | joint_1..6 [rad], gripper joint [rad], EE x y z [m], EE qx qy qz qw |
+| `action` | 8 | EE x y z, qx qy qz qw (target pose), gripper command [rad, 0.0 open … 0.8 closed] |
+| `extra.joint_vel` / `extra.joint_effort` | 6 / 6 | joint velocities / efforts |
+| `extra.cmd_twist` | 6 | commanded twist (base frame, m/s, rad/s) |
+| `extra.ee_next` / `extra.target_pose` | 7 / 7 | next-frame EE pose / controller target |
+| `extra.omega_pose` / `extra.omega_gripper` | 7 / 1 | raw operator input |
+| `task` | text | instruction |
+
+Policies only use `observation.*` and `action`. The `extra.*` columns are stored for later experiments and are ignored by ACT.
+Poses are in `base_link`. Quaternion signs are kept continuous within each episode.
+
+**View the dataset:**
+```bash
+lerobot-dataset-viz --repo-id local/peg_in_hole --root ~/lerobot_datasets/peg_in_hole --episode-index 0
+```
+
+**Output layout (LeRobot v3.0):**
+```
+~/lerobot_datasets/peg_in_hole/
+├── data/chunk-000/file-000.parquet
+├── videos/observation.images.wrist/chunk-000/file-000.mp4
+├── videos/observation.images.global/chunk-000/file-000.mp4
+└── meta/ (info.json, stats.json, tasks.parquet, episodes/)
+```
+
+---
+
+## 11. ROS topics reference
+
+| Topic | Type | Rate | Published by |
+|---|---|---|---|
+| `/omega/pose` | PoseStamped | ~500 Hz | omega_tcp_reader |
+| `/omega/gripper` | Float64 | ~500 Hz | omega_tcp_reader |
+| `/omega/raw` | Float64MultiArray | ~500 Hz | omega_tcp_reader |
+| `/twist_controller/commands` | Twist (tool frame, m/s + **deg/s**) | 100 Hz | omega_twist_teleop |
+| `/teleop/ee_pose` | PoseStamped (base, stamp = TF stamp) | 100 Hz | omega_twist_teleop |
+| `/teleop/target_pose` | PoseStamped (base) | 100 Hz while engaged | omega_twist_teleop |
+| `/teleop/cmd_twist` | TwistStamped (base, m/s + rad/s) | 100 Hz | omega_twist_teleop |
+| `/teleop/cmd_gripper` | Float64 (0..1) | 100 Hz | omega_twist_teleop |
+| `/teleop/engaged` | Bool | 100 Hz | omega_twist_teleop |
+| `/omega_teleop/toggle_clutch` | Trigger (service) | – | omega_twist_teleop |
+| `/episode/status` | String (JSON) | 2 Hz + on change | episode_manager |
+| `/joint_states` | JointState | ~20 Hz (twist mode) | joint_state_broadcaster |
+| `/wrist_cam/image_raw/compressed` | CompressedImage | 30 Hz | usb_cam |
+| `/global/cam/color/image_raw/compressed` | CompressedImage | 30 Hz | realsense2_camera |
+
+---
+
+## 12. Tuning parameters
+
+Pass with `--ros-args -p name:=value` to `omega_twist_teleop`:
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `position_scale` | 1.0 | Omega → robot motion scale |
+| `axis_map` | identity | 3×3 Omega → robot axis mapping (row-major) |
+| `use_orientation` | true | follow Omega rotation |
+| `ema_tau` | 0.2 s | smoothing of Omega motion |
+| `max_offset` | 0.25 m | max distance from the clutch-in point |
+| `kp_lin` / `kp_rot` | 3.0 / 2.0 | P gains |
+| `max_lin_vel` / `max_ang_vel` | 0.15 m/s / 0.5 rad/s | speed limits |
+| `max_lin_acc` / `max_ang_acc` | 0.5 m/s² / 2.0 rad/s² | acceleration limits |
+| `pose_timeout` | 0.3 s | stop if Omega data is older than this |
+| `omega_grip_open` / `omega_grip_closed` | 0.5 / 0.0 | Omega gripper range |
+| `robot_grip_open` / `robot_grip_closed` | 0.0 / 0.8 rad | robot gripper range (keep in sync with `bag_to_lerobot.py`) |
+
+---
+
+## 13. Known limitations
+
+**Twist mode limits the control loop to ~20 Hz.**
+The driver sends each twist and gripper command with a blocking network call (~25 ms each)
+inside the 1 kHz loop. Measured values:
+| Mode | `/joint_states` | write() time |
+|---|---|---|
+| joint trajectory | ~1000 Hz | ~0.5 ms |
+| twist + gripper controller | ~20 Hz | ~50 ms |
+| twist, gripper controller off | ~40 Hz | ~25 ms |
+
+The gripper is needed, so twist mode runs at 20 Hz. A recorded test showed:
+| Dataset fps | Repeated states while moving |
+|---|---|
+| 15 | 0 % |
+| **20** | ~1 % |
+| 30 | ~33 % ❌ |
+
+**→ Use `--fps 20` (or 15). Never 30.** Robot state is 0–50 ms older than the image. Deploy the
+trained policy with the same driver setup so the timing matches.
+
+**Other notes:**
+- **Joint velocity control on hardware:** the modified driver switches the actuators to VELOCITY mode, and the arm loses holding torque and drops. **Use `omega_velocity_teleop` in simulation only.**
+- **Angular twist units:** the Kortex driver passes angular twist through as **deg/s**. The teleop converts rad/s → deg/s; any other node publishing to `/twist_controller/commands` must do the same.
+- **Twist frame:** twists are interpreted in the **tool frame** (hard-coded in the driver).
+- **RealSense on USB 2:** the D415 links at USB 2.1 through the extension, so only the color stream is used. Depth needs a real USB 3 link (5000M in `lsusb -t`).
+
+---
+
+## 14. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `TF not available ... two or more unconnected trees` once at startup | Harmless; TF hasn't arrived yet. If it repeats, check that the robot launch is running |
+| Robot doesn't move after SPACE | Check `ros2 control list_controllers`: `twist_controller` must be active and the switch response `ok=True`. Check the driver log for faults |
+| Rotation doesn't work / is far too slow | Make sure the teleop converts angular to deg/s (it does by default) |
+| `usb_cam`: `not a valid V4L2 device: /dev/../../video0` | Pass the real device path (the launch file already resolves the by-id link) |
+| `camera calibration file not found` | Harmless for recording |
+| RealSense looks black & white in Cheese | Cheese shows the infrared camera. Use the ROS driver + `rqt_image_view` (`/global/cam/color/image_raw`) |
+| RealSense: `Frames didn't arrive within 5 seconds` / `Incomplete video frame` / `Hardware Error` | Bad USB link: use the powered extension, keep depth off on USB 2. Check with `lsusb -t` |
+| `compressed_depth_image_transport ... input format is: rgb8` | Wrong transport picked in rqt_image_view; choose raw or `compressed` |
+| `ros2 run omega_teleop episode_manager`: `No executable found` | Rebuild: `colcon build --packages-select omega_teleop && source install/setup.bash` |
+| Converter: `paths are missing: .../session_*` | No folder matches the pattern; check `ls ~/vla_data` |
+| Converter: `... exists` | Use a new `--out` or add `--overwrite` |
+| `ros2` errors inside the conda env | `conda deactivate` before running ROS commands |
+| Check the real hardware loop rate | `ros2 topic hz /joint_states` or `ros2 topic echo /controller_manager/statistics/full \| grep -A1 current_value` |
