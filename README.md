@@ -58,11 +58,54 @@ Omega.7 ──USB──> omega_stream_tcp (Force Dimension SDK, TCP :5005)
 |---|---|---|
 | Kinova Gen3 Lite | Ethernet (USB-Ethernet adapter) | Right arm `192.168.2.10`, left arm `192.168.3.11` |
 | Force Dimension Omega.7 | USB | 7 DoF: position, orientation, gripper |
-| Wrist camera: Logitech C270 | USB | `/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_DEAE2210-video-index0` |
+| Wrist camera: Logitech C270 | USB | `/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_02DFE210-video-index0` (unit replaced 2026-11-14; old unit was `DEAE2210`) |
 | Global camera: Intel RealSense D415 (serial 105422062148) | USB, via **powered** extension | Links at USB 2.1 here → **color only** (640×480 @ 30). Color + depth gives no frames |
 
 Both cameras run together on the powered extension at 30 Hz each (tested). A passive extension
 or a direct connection gave dropped/incomplete RealSense frames.
+
+**Wrist camera image settings.** The C270 defaults (auto exposure, auto white balance, 60 Hz mains,
+dynamic frame rate) caused brightness swings, color drift, flicker and drops to 15 fps. The launch
+file applies these fixed settings with `v4l2-ctl` 3 s after the camera starts:
+
+| Control | Value | Why |
+|---|---|---|
+| `power_line_frequency` | `1` (50 Hz) | matches the mains: no flicker / banding |
+| `exposure_dynamic_framerate` | `0` | camera may not drop to 15 fps in dim light |
+| `auto_exposure` / `exposure_time_absolute` | `1` (manual) / `100` (= 10 ms) | stable brightness, low motion blur |
+| `gain` | `0` | least noise and clipping |
+| `brightness` | `128` | default (was 50) |
+| `white_balance_automatic` / `white_balance_temperature` | `0` / `4000` | stable colors |
+| `backlight_compensation` | `0` | |
+
+Settings are lost when the camera is unplugged, **and every time `usb_cam` starts** (it USB-resets
+the camera and sets its own brightness / auto modes). The launch file therefore waits until
+`/wrist_cam/image_raw` is publishing, then applies the settings (look for
+`=== wrist camera settings applied ===`). If you start the wrist camera by hand with `ros2 run`,
+run the two commands below **after** it has started.
+If the camera was replugged and you don't want to restart the launch file, restore them by hand.
+Use **two commands**: values like `gain` are ignored while auto exposure is still on.
+```bash
+D=$(realpath /dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_02DFE210-video-index0)
+v4l2-ctl -d $D -c auto_exposure=1 -c white_balance_automatic=0 -c exposure_dynamic_framerate=0
+v4l2-ctl -d $D -c power_line_frequency=1 -c brightness=128 -c backlight_compensation=0 \
+               -c exposure_time_absolute=100 -c gain=0 -c white_balance_temperature=4000
+```
+If it is unplugged **while the launch file runs**, `usb_cam` stops publishing and does not reconnect:
+restart the launch file (and mark a running episode as fail with `f`). Secure the cable along the arm.
+
+To re-tune live
+(watch `/wrist_cam/image_raw` in rqt_image_view, then copy the values into the launch file):
+```bash
+D=$(realpath /dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_02DFE210-video-index0)
+v4l2-ctl -d $D -c exposure_time_absolute=150     # keep ≤ 330 for 30 fps; higher = brighter + more blur
+v4l2-ctl -d $D --list-ctrls                      # show current values
+```
+Tuned with the camera facing the bench; after mounting it on the gripper, re-check exposure.
+
+**Wrist camera timing:** its message header stamps are wrong by 0.4–1 s (varies per run, a `usb_cam`
+clock issue). Never sync on them; the converter uses receive time. Measured by covering both cameras:
+wrist images arrive ~100 ms later than global images (before the exposure fix; re-measure).
 
 ---
 
@@ -419,6 +462,8 @@ trained policy with the same driver setup so the timing matches.
 | Rotation doesn't work / is far too slow | Make sure the teleop converts angular to deg/s (it does by default) |
 | `usb_cam`: `not a valid V4L2 device: /dev/../../video0` | Pass the real device path (the launch file already resolves the by-id link) |
 | `camera calibration file not found` | Harmless for recording |
+| Wrist image flickers, changes brightness/color, or drops to ~15 fps | Camera settings were reset (e.g. replugged without the launch file). Re-run the `v4l2-ctl` settings from [§2](#2-hardware) |
+| `usb_cam`: `not a valid V4L2 device: /dev/v4l/by-id/...` after swapping the camera | The by-id name contains the serial. Check `ls /dev/v4l/by-id/` and update `WRIST_CAM` in the launch file |
 | RealSense looks black & white in Cheese | Cheese shows the infrared camera. Use the ROS driver + `rqt_image_view` (`/global/cam/color/image_raw`) |
 | RealSense: `Frames didn't arrive within 5 seconds` / `Incomplete video frame` / `Hardware Error` | Bad USB link: use the powered extension, keep depth off on USB 2. Check with `lsusb -t` |
 | `compressed_depth_image_transport ... input format is: rgb8` | Wrong transport picked in rqt_image_view; choose raw or `compressed` |
