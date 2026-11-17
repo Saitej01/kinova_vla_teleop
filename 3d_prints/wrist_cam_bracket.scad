@@ -19,21 +19,21 @@ part = "both";    // "both", "front", "back"
 cam_len  = 71;    // long side
 cam_h    = 31;    // short side of the front face
 cam_d    = 18.5;  // depth, front face to back (without the clip pin)
-fit      = 0.4;   // clearance added to each camera size
+fit      = 0.2;   // clearance added to each camera size
 
 // Positions along the long side, measured from the END NEAREST THE LENS (look at the front)
 lens_u   = 18.5;  // lens centre
-pin_u    = 27;    // clip pin centre (back)   - same side of centre as the lens  (71 - 44)
-cable_u  = 55.5;  // cable exit centre (back) - opposite side from the lens     (71 - 15.5)
+pin_u    = 29.5;    // clip pin centre (back)   - same side of centre as the lens  (71 - 44.0+3.5)
+cable_u  = 55;  // cable exit centre (back) - opposite side from the lens     (71 - 17.5+1.5)
 // Clip pin on the back (hollow cylinder, axis along the long side, vertically centred)
-pin_len  = 7;     // cylinder length (along the long side)
+pin_len  = 8;     // cylinder length (along the long side)
 pin_d    = 6.5;   // cylinder outer diameter
 pin_out  = 6.5;   // how far it sticks out of the back (= pin_d when it sits on the surface)
 cable_d  = 4;     // cable diameter where it leaves the camera
 
 // Gripper clamp
-grip_d   = 66.0;  // gripper cylinder diameter (CAD file: 65.5 to 66). Check the real part.
-rubber   = 0.5;   // gap per side for a rubber or foam strip (0 = no strip)
+grip_d   = 66.5;  // gripper cylinder diameter (CAD file: 65.5 to 66). Check the real part.
+rubber   = 0.2;   // gap per side for a rubber or foam strip (0 = no strip)
 wall     = 4;     // ring wall thickness
 ring_z0  = 5;     // ring starts this far from the gripper's back face (keep clear of the joint gap!)
 ring_h   = 22;    // ring length along the gripper (gripper cylinder is ~30 long)
