@@ -43,7 +43,11 @@ def generate_launch_description():
         "'{activate_controllers: [twist_controller], "
         "deactivate_controllers: [joint_trajectory_controller], "
         "strictness: 1, activate_asap: true}' "
-        '&& echo "=== twist_controller switch requested ==="'])
+        '&& echo "=== twist_controller switch requested ===" '
+        # robot_state_publisher's default publish_frequency (20) skips joint states that arrive
+        # <50 ms apart -> TF only ~12 Hz in twist mode. 100 = TF on every joint state (~20 Hz).
+        '&& ros2 param set /robot_state_publisher publish_frequency 100.0 '
+        '&& echo "=== robot_state_publisher: publish_frequency 100 ==="'])
 
     # 4. Wrist camera (Logitech C270) -> /wrist_cam/image_raw (+ /compressed)
     wrist_cam = Node(

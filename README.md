@@ -189,6 +189,10 @@ This launch file:
      "{activate_controllers: [twist_controller], deactivate_controllers: [joint_trajectory_controller], strictness: 1, activate_asap: true}"
    ```
    Wait for `=== twist_controller switch requested ===` and check that the response above it says `ok=True`.
+6. then sets `robot_state_publisher` `publish_frequency` to 100. Wait for
+   `=== robot_state_publisher: publish_frequency 100 ===`. With the default (20) it skips joint
+   states that arrive < 50 ms apart, so TF is only ~12 Hz in twist mode; with 100, TF follows every
+   joint state (~20 Hz).
 
 **Check the camera feeds** (optional):
 ```bash
@@ -203,6 +207,7 @@ Don't pick the `compressedDepth` transport for a color image: it floods
 ```bash
 ros2 run omega_teleop omega_twist_teleop
 # first test without rotation:  --ros-args -p use_orientation:=false
+# tool-frame teleop:            --ros-args -p motion_frame:=tool   (see §12)
 ```
 
 **T3: clutch** (this terminal must have keyboard focus)
@@ -237,7 +242,8 @@ ros2 run omega_teleop keyboard_clutch
 6. The gripper follows the Omega gripper: normalized command 0..1 → joint target
    `0.0 + s × 0.8` rad, sent with the `GripperCommand` action.
 
-Current tool pose comes from TF (`base_link` → `tool_frame`).
+Current tool pose comes from TF (`base_link` → `tool_frame`), updated at the joint-state rate:
+~20 Hz in twist mode (needs `publish_frequency 100`, set by the launch file; ~12 Hz without it).
 
 ---
 
@@ -296,7 +302,8 @@ Roughly 1.5 MB/s per camera (about 2 GB per 10 min with both). Check a recording
 ```bash
 ros2 bag info ~/vla_data/session_...
 ```
-Expected rates: wrist and global cameras ~30 Hz each, `/joint_states` ~20 Hz (twist mode), teleop topics 100 Hz.
+Expected rates: wrist and global cameras ~30 Hz each, `/joint_states` and `/tf` ~20 Hz (twist mode),
+teleop topics 100 Hz. Bags recorded before 2026-11-18 have `/tf` at only ~12 Hz.
 
 ---
 
@@ -340,6 +347,7 @@ python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg
 | `--action` | `target` | `target` = pose the controller was driving to; `ee_next` = actual next-frame pose |
 | `--include-fail` | off | also keep failed episodes |
 | `--keep-clutch` | off | keep frames with the clutch off |
+| `--state-mode` | `interp` | `interp` = joints interpolated to the frame time, EE pose computed from the joints (forward kinematics); `latest` = old method (latest sample, EE pose from TF) |
 | `--task` | from recording | override the instruction text |
 | `--min-frames` | 20 | skip shorter episodes |
 | `--overwrite` | off | delete `--out` first (needed to rebuild after adding sessions) |
@@ -349,7 +357,9 @@ python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg
 1. Splits episodes using `/episode/status`. Keeps **success** only by default.
 2. Builds a fixed `--fps` frame clock over each episode.
 3. Drops frames where `/teleop/engaged == false` (idle start/end and clutch pauses).
-4. For each frame: nearest image from **each** camera (within half a frame period, otherwise the frame is dropped), latest robot state, latest command.
+4. For each frame: nearest image from **each** camera (within half a frame period, otherwise the frame is dropped), latest command, and the robot state **interpolated to the frame time**:
+   - joints and gripper: linear interpolation between the two `/joint_states` messages around the frame time, so a 20 fps clock never repeats or skips a robot sample;
+   - EE pose: forward kinematics (pinocchio) from the interpolated joints, using the `/robot_description` stored in the bag (identical to TF: 0.0 mm / 0.0° difference), so it is 20 Hz even in old bags with 12 Hz TF.
 
 **Dataset features:**
 | Key | Shape | Contents |
@@ -360,6 +370,7 @@ python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg
 | `action` | 8 | EE x y z, qx qy qz qw (target pose), gripper command [rad, 0.0 open … 0.8 closed] |
 | `extra.joint_vel` / `extra.joint_effort` | 6 / 6 | joint velocities / efforts |
 | `extra.cmd_twist` | 6 | commanded twist (base frame, m/s, rad/s) |
+| `extra.ee_vel` | 6 | actual EE twist = J(q)·joint_vel (base frame, m/s, rad/s; zeros with `--state-mode latest`) |
 | `extra.ee_next` / `extra.target_pose` | 7 / 7 | next-frame EE pose / controller target |
 | `extra.omega_pose` / `extra.omega_gripper` | 7 / 1 | raw operator input |
 | `task` | text | instruction |
@@ -391,7 +402,7 @@ lerobot-dataset-viz --repo-id local/peg_in_hole --root ~/lerobot_datasets/peg_in
 | `/omega/gripper` | Float64 | ~500 Hz | omega_tcp_reader |
 | `/omega/raw` | Float64MultiArray | ~500 Hz | omega_tcp_reader |
 | `/twist_controller/commands` | Twist (tool frame, m/s + **deg/s**) | 100 Hz | omega_twist_teleop |
-| `/teleop/ee_pose` | PoseStamped (base, stamp = TF stamp) | 100 Hz | omega_twist_teleop |
+| `/teleop/ee_pose` | PoseStamped (base, stamp = TF stamp) | 100 Hz (republished; new data only at the /tf rate) | omega_twist_teleop |
 | `/teleop/target_pose` | PoseStamped (base) | 100 Hz while engaged | omega_twist_teleop |
 | `/teleop/cmd_twist` | TwistStamped (base, m/s + rad/s) | 100 Hz | omega_twist_teleop |
 | `/teleop/cmd_gripper` | Float64 (0..1) | 100 Hz | omega_twist_teleop |
@@ -399,6 +410,7 @@ lerobot-dataset-viz --repo-id local/peg_in_hole --root ~/lerobot_datasets/peg_in
 | `/omega_teleop/toggle_clutch` | Trigger (service) | – | omega_twist_teleop |
 | `/episode/status` | String (JSON) | 2 Hz + on change | episode_manager |
 | `/joint_states` | JointState | ~20 Hz (twist mode) | joint_state_broadcaster |
+| `/tf` | TFMessage | ~20 Hz in twist mode (~12 Hz before the `publish_frequency` fix) | robot_state_publisher |
 | `/wrist_cam/image_raw/compressed` | CompressedImage | 30 Hz | usb_cam |
 | `/global/cam/color/image_raw/compressed` | CompressedImage | 30 Hz | realsense2_camera |
 
@@ -413,6 +425,7 @@ Pass with `--ros-args -p name:=value` to `omega_twist_teleop`:
 | `position_scale` | 1.0 | Omega → robot motion scale |
 | `axis_map` | identity | 3×3 Omega → robot axis mapping (row-major) |
 | `use_orientation` | true | follow Omega rotation |
+| `motion_frame` | `base` | `base`: Omega axes move the gripper along `base_link` axes. `tool`: along the **tool** axes as they were at clutch-in (re-clutch to follow a new gripper orientation). Recorded poses stay in `base_link` either way |
 | `ema_tau` | 0.2 s | smoothing of Omega motion |
 | `max_offset` | 0.25 m | max distance from the clutch-in point |
 | `kp_lin` / `kp_rot` | 3.0 / 2.0 | P gains |
@@ -442,8 +455,11 @@ The gripper is needed, so twist mode runs at 20 Hz. A recorded test showed:
 | **20** | ~1 % |
 | 30 | ~33 % ❌ |
 
-**→ Use `--fps 20` (or 15). Never 30.** Robot state is 0–50 ms older than the image. Deploy the
-trained policy with the same driver setup so the timing matches.
+**→ Use `--fps 20` (or 15). Never 30.** The table above was measured with the old `latest` method.
+The converter now interpolates the robot state to each frame time (§10): 0 repeated states at
+20 fps (session_20261117_113300: 193 → 0 joint repeats, 729 → 0 EE repeats). Above 20 fps the
+values in between real samples would only be interpolated, so keep ≤ 20. Deploy the trained policy
+with the same driver setup so the timing matches.
 
 **Other notes:**
 - **Joint velocity control on hardware:** the modified driver switches the actuators to VELOCITY mode, and the arm loses holding torque and drops. **Use `omega_velocity_teleop` in simulation only.**

@@ -59,6 +59,8 @@ class OmegaTwistTeleop(Node):
             'position_scale': 1.0,
             'axis_map': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
             'use_orientation': True,
+            'motion_frame': 'base', # 'base': Omega axes = base_link axes (old behaviour)
+                                    # 'tool': Omega axes = tool axes at clutch-in (true tool-frame teleop)
             'ema_tau': 0.2,        # [s] smoothing of Omega motion
             'max_offset': 0.25,     # [m] max distance from clutch-in point
             'kp_lin': 3.0,
@@ -81,6 +83,10 @@ class OmegaTwistTeleop(Node):
         self.dt = 1.0 / self.P['rate_hz']
         self.A = np.array(self.P['axis_map'], dtype=float).reshape(3, 3)
         self.alpha = self.dt / (self.P['ema_tau'] + self.dt)
+        self.tool_mode = self.P['motion_frame'] == 'tool'
+        if self.P['motion_frame'] not in ('base', 'tool'):
+            self.get_logger().warn("motion_frame must be 'base' or 'tool'; using 'base'")
+        self.get_logger().info(f"motion_frame: {'tool' if self.tool_mode else 'base'}")
 
         # state
         self.omega_p = self.omega_R = None
@@ -205,7 +211,10 @@ class OmegaTwistTeleop(Node):
         # 1. target position: smoothed, scaled Omega offset added to robot anchor
         delta = self.P['position_scale'] * (self.A @ (self.omega_p - self.omega_p0))
         self.offset = self.alpha * delta + (1.0 - self.alpha) * self.offset
-        target_p = self.robot_p0 + clamp_norm(self.offset, self.P['max_offset'])
+        off = clamp_norm(self.offset, self.P['max_offset'])
+        if self.tool_mode:                                   # offset is in tool axes (at clutch-in)
+            off = self.robot_R0.apply(off)                   # -> base frame
+        target_p = self.robot_p0 + off
 
         # 2. linear velocity from position error
         v_lin = clamp_norm(self.P['kp_lin'] * (target_p - p), self.P['max_lin_vel'])
@@ -214,9 +223,15 @@ class OmegaTwistTeleop(Node):
         v_ang = np.zeros(3)
         target_R = self.robot_R0
         if self.P['use_orientation']:
-            dR = Rotation.from_matrix(
-                self.A @ (self.omega_R * self.omega_R0.inv()).as_matrix() @ self.A.T)
-            target_R = dR * self.robot_R0
+            if self.tool_mode:
+                # handle rotation in the handle's own axes (as at clutch-in): twisting the grip
+                # (handle z) spins the gripper about tool z, however the handle is held
+                dR = self.omega_R0.inv() * self.omega_R
+                target_R = self.robot_R0 * dR
+            else:
+                dR = Rotation.from_matrix(
+                    self.A @ (self.omega_R * self.omega_R0.inv()).as_matrix() @ self.A.T)
+                target_R = dR * self.robot_R0
             err = (target_R * R.inv()).as_rotvec()
             v_ang = clamp_norm(self.P['kp_rot'] * err, self.P['max_ang_vel'])
 

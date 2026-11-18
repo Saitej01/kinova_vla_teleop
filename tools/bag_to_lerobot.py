@@ -13,7 +13,13 @@ What it does per bag:
   2. Builds a fixed-rate frame clock (--fps) over each episode.
   3. Drops frames where the clutch is off (/teleop/engaged == False): removes the idle
      start/end and the pauses while the Omega is repositioned.
-  4. For each frame: nearest image of each camera (--cams), latest robot state, latest action.
+  4. For each frame: nearest image of each camera (--cams), robot state interpolated to the
+     frame time, latest action.
+     Joints (/joint_states, ~20 Hz in twist mode) are linearly interpolated between the two
+     messages around the frame time, so a 20 fps frame clock never repeats or skips a sample.
+     The ee pose is computed from these joints by forward kinematics (pinocchio, using the
+     /robot_description stored in the bag), not taken from TF (/tf is only ~12 Hz).
+     --state-mode latest restores the old behaviour (latest sample, ee pose from TF).
 
 Dataset columns:
   observation.images.wrist   video  480x640x3 (RGB)  wrist C270
@@ -24,7 +30,7 @@ Dataset columns:
                                     controller was driving to) + gripper command [rad]
                                     0.0 (open) .. 0.8 (closed), same units as the gripper joint
   extra.*                    stored but NOT used by policies (ACT ignores them):
-                                    joint_vel, joint_effort, cmd_twist, ee_next, target_pose,
+                                    joint_vel, joint_effort, cmd_twist, ee_vel, ee_next, target_pose,
                                     omega_pose, omega_gripper
 """
 import argparse
@@ -35,6 +41,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from rosbags.highlevel import AnyReader
+from scipy.spatial.transform import Rotation
 
 JOINTS = ['joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6']
 GRIPPER_JOINT = 'right_finger_bottom_joint'
@@ -68,6 +75,20 @@ class Series:
         i = np.searchsorted(self.t, t, side='right') - 1
         return self.v[i] if i >= 0 else None
 
+    def interp(self, t):
+        """Linear interpolation at time t between the samples around it (values: arrays or
+        dicts of arrays). Before the first / after the last sample: that sample."""
+        i = int(np.searchsorted(self.t, t, side='right'))
+        if i == 0:
+            return self.v[0] if len(self.v) else None
+        if i >= len(self.t):
+            return self.v[-1]
+        t0, t1, v0, v1 = self.t[i - 1], self.t[i], self.v[i - 1], self.v[i]
+        a = (t - t0) / (t1 - t0) if t1 > t0 else 0.0
+        if isinstance(v0, dict):
+            return {k: v0[k] + a * (v1[k] - v0[k]) for k in v0}
+        return v0 + a * (v1 - v0)
+
     def nearest(self, t):
         """(index, |dt|) of the sample closest to t."""
         i = int(np.clip(np.searchsorted(self.t, t), 1, len(self.t) - 1))
@@ -81,6 +102,42 @@ def pose7(pose):
     return np.array([p.x, p.y, p.z, q.x, q.y, q.z, q.w], dtype=np.float64)
 
 
+class EeFK:
+    """Forward kinematics base_frame -> tool_frame from the bag's URDF (same frames as
+    /teleop/ee_pose; checked against it: 0.0 mm / 0.0 deg difference)."""
+
+    def __init__(self, urdf, base='base_link', tool='tool_frame'):
+        import pinocchio as pin
+        self.pin = pin
+        self.model = pin.buildModelFromXML(urdf)
+        self.data = self.model.createData()
+        self.base, self.tool = self.model.getFrameId(base), self.model.getFrameId(tool)
+        if self.base >= self.model.nframes or self.tool >= self.model.nframes:
+            raise ValueError(f'frames {base}/{tool} not in robot_description')
+        self.idx_q = [self.model.joints[self.model.getJointId(j)].idx_q for j in JOINTS]
+
+    def __call__(self, joints6):
+        q = self.pin.neutral(self.model)
+        q[self.idx_q] = joints6
+        self.pin.framesForwardKinematics(self.model, self.data, q)
+        T = self.data.oMf[self.base].inverse() * self.data.oMf[self.tool]
+        x, y, z, w = Rotation.from_matrix(T.rotation).as_quat()
+        return np.array([*T.translation, x, y, z, w], dtype=np.float64)
+
+    def velocity(self, joints6, vel6):
+        """Actual EE twist [vx vy vz wx wy wz] in base frame (m/s, rad/s) = J(q) * qdot."""
+        pin = self.pin
+        q, v = pin.neutral(self.model), np.zeros(self.model.nv)
+        q[self.idx_q] = joints6
+        v[[self.model.joints[self.model.getJointId(j)].idx_v for j in JOINTS]] = vel6
+        pin.computeJointJacobians(self.model, self.data, q)
+        pin.framesForwardKinematics(self.model, self.data, q)
+        J = pin.getFrameJacobian(self.model, self.data, self.tool, pin.LOCAL_WORLD_ALIGNED)
+        Rb = self.data.oMf[self.base].rotation.T          # world -> base_link (identity here)
+        tw = J @ v
+        return np.concatenate([Rb @ tw[:3], Rb @ tw[3:]])
+
+
 def read_bag(path):
     """Read every topic the converter needs. Times = bag receive time [s]."""
     s = {k: Series() for k in ['js', 'ee', 'target', 'grip', 'engaged', 'twist',
@@ -88,7 +145,9 @@ def read_bag(path):
     topics = {'/joint_states': 'js', '/teleop/ee_pose': 'ee', '/teleop/target_pose': 'target',
               '/teleop/cmd_gripper': 'grip', '/teleop/engaged': 'engaged',
               '/teleop/cmd_twist': 'twist', '/omega/pose': 'omega',
-              '/omega/gripper': 'omega_grip', '/episode/status': 'status'}
+              '/omega/gripper': 'omega_grip', '/episode/status': 'status',
+              '/robot_description': 'urdf'}
+    s['urdf'] = Series()
     topics.update({topic: 'img_' + c for c, topic in CAMERAS.items()})
     with AnyReader([Path(path)]) as reader:
         conns = [c for c in reader.connections if c.topic in topics]
@@ -127,6 +186,8 @@ def read_bag(path):
                 s[key].add(t, bool(m.data))
             elif key == 'status':
                 s[key].add(t, json.loads(m.data))
+            elif key == 'urdf':
+                s[key].add(t, m.data)
     return {k: v.finish() for k, v in s.items()}
 
 
@@ -166,6 +227,7 @@ def features(shapes):
         'extra.joint_vel': f32(6, JOINTS),
         'extra.joint_effort': f32(6, JOINTS),
         'extra.cmd_twist': f32(6, ['vx', 'vy', 'vz', 'wx', 'wy', 'wz']),
+        'extra.ee_vel': f32(6, ['vx', 'vy', 'vz', 'wx', 'wy', 'wz']),
         'extra.ee_next': f32(7, POSE_NAMES),
         'extra.target_pose': f32(7, POSE_NAMES),
         'extra.omega_pose': f32(7, POSE_NAMES),
@@ -174,17 +236,26 @@ def features(shapes):
 
 
 # ------------------------------------------------------------------ conversion
-def episode_frames(d, start, end, fps, keep_clutch, cams):
-    """Frame clock for one episode -> list of per-frame raw values (before action shift)."""
+def episode_frames(d, start, end, fps, keep_clutch, cams, fk=None):
+    """Frame clock for one episode -> list of per-frame raw values (before action shift).
+    fk given: joints interpolated to t, ee pose = fk(joints). fk None: latest samples (old)."""
     dt = 1.0 / fps
     frames = []
     for t in np.arange(start, end, dt):
         engaged = d['engaged'].latest(t)
         if not keep_clutch and not engaged:
             continue                                   # clutch off: robot idle -> drop
-        js, ee = d['js'].latest(t), d['ee'].latest(t)
-        if js is None or ee is None:
+        if d['js'].latest(t) is None:
             continue                                   # no robot state yet
+        if fk is not None:
+            js = d['js'].interp(t)
+            ee = fk(js['pos'][:len(JOINTS)])
+            ee_vel = fk.velocity(js['pos'][:len(JOINTS)], js['vel'][:len(JOINTS)])
+        else:
+            js, ee = d['js'].latest(t), d['ee'].latest(t)
+            ee_vel = np.zeros(6)
+            if ee is None:
+                continue
         img_idx = {}
         for c in cams:                                 # every camera needs an image close to t
             i, gap = d['img_' + c].nearest(t)
@@ -194,7 +265,7 @@ def episode_frames(d, start, end, fps, keep_clutch, cams):
         if len(img_idx) < len(cams):
             continue
         frames.append({
-            't': t, 'img_idx': img_idx, 'js': js, 'ee': ee,
+            't': t, 'img_idx': img_idx, 'js': js, 'ee': ee, 'ee_vel': ee_vel,
             'target': d['target'].latest(t), 'grip': d['grip'].latest(t),
             'twist': d['twist'].latest(t), 'omega': d['omega'].latest(t),
             'omega_grip': d['omega_grip'].latest(t),
@@ -228,6 +299,7 @@ def build_rows(frames, action_mode):
             'extra.joint_vel': f['js']['vel'].astype(np.float32),
             'extra.joint_effort': f['js']['eff'].astype(np.float32),
             'extra.cmd_twist': (f['twist'] if f['twist'] is not None else np.zeros(6)).astype(np.float32),
+            'extra.ee_vel': f['ee_vel'].astype(np.float32),
             'extra.ee_next': ee_next.astype(np.float32),
             'extra.target_pose': tg.astype(np.float32),
             'extra.omega_pose': omega.astype(np.float32),
@@ -252,6 +324,9 @@ def main():
     ap.add_argument('--task', default=None, help='override the instruction text')
     ap.add_argument('--include-fail', action='store_true', help='also keep failed episodes')
     ap.add_argument('--keep-clutch', action='store_true', help='keep frames with clutch off')
+    ap.add_argument('--state-mode', choices=['interp', 'latest'], default='interp',
+                    help="interp: joints interpolated to the frame time + ee pose by FK (default); "
+                         "latest: old behaviour (latest joint sample, ee pose from TF)")
     ap.add_argument('--min-frames', type=int, default=20, help='skip shorter episodes')
     ap.add_argument('--overwrite', action='store_true', help='delete --out if it exists')
     ap.add_argument('--dry-run', action='store_true', help='only report, write nothing')
@@ -276,6 +351,11 @@ def main():
         if no_imgs:
             print(f'  no {no_imgs} images -> skipped (use --cams to choose cameras)')
             continue
+        fk = None
+        if args.state_mode == 'interp':
+            if not len(d['urdf'].v):
+                raise SystemExit('  no /robot_description in this bag: use --state-mode latest')
+            fk = EeFK(d['urdf'].v[0])
         t0 = d['img_' + cams[0]].t[0]
         for start, end, result, instr in find_episodes(d['status']):
             task = args.task or instr or 'peg in hole'
@@ -283,7 +363,7 @@ def main():
             if result != 'success' and not args.include_fail:
                 print(f'{tag} skipped (not success)')
                 continue
-            frames = episode_frames(d, start, end, args.fps, args.keep_clutch, cams)
+            frames = episode_frames(d, start, end, args.fps, args.keep_clutch, cams, fk)
             n_all = int((end - start) * args.fps)
             if len(frames) < args.min_frames:
                 print(f'{tag} skipped: only {len(frames)} frames')
