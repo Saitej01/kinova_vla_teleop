@@ -22,6 +22,7 @@ for training **ACT** (or other) policies.
 12. [Tuning parameters](#12-tuning-parameters)
 13. [Known limitations](#13-known-limitations)
 14. [Troubleshooting](#14-troubleshooting)
+15. [Training SmolVLA](#15-training-smolvla)
 
 ---
 
@@ -488,3 +489,54 @@ with the same driver setup so the timing matches.
 | Converter: `... exists` | Use a new `--out` or add `--overwrite` |
 | `ros2` errors inside the conda env | `conda deactivate` before running ROS commands |
 | Check the real hardware loop rate | `ros2 topic hz /joint_states` or `ros2 topic echo /controller_manager/statistics/full \| grep -A1 current_value` |
+
+---
+
+## 15. Training SmolVLA
+
+Fine-tunes the pretrained **`lerobot/smolvla_base`** (450M parameters, 100M trained) on a
+converted dataset. Everything runs in the `lerobot` conda env; the scripts call it directly.
+
+| File | Purpose |
+|---|---|
+| `training/check_dataset.py` | checks a dataset before training (episodes, NaN, timing, quaternions, gripper, video decoding) |
+| `training/train_smolvla.sh` | one command around `lerobot-train` (new run or resume) |
+| `training/eval_offline.py` | evaluates a checkpoint on recorded episodes, no robot needed |
+
+**What the model learns:**
+- **inputs:** wrist camera (as `camera1`) + global camera (as `camera2`) + `observation.state` (14) + task text;
+- **output:** a chunk of 50 future actions (2.5 s at 20 fps), each = target EE pose (x y z qx qy qz qw) + gripper [rad].
+  On the robot the target pose goes to the same P-controller as teleop (twist control).
+
+**1. Check the dataset**
+```bash
+~/miniconda3/envs/lerobot/bin/python training/check_dataset.py ~/vla_data/lerobot_datasets/peg_in_hole --sheet sheet.png
+```
+Fix every `FAIL`. `--sheet` saves the first / middle / last camera frame of every episode to spot bad episodes.
+
+**2. Train**
+```bash
+training/train_smolvla.sh ~/vla_data/lerobot_datasets/peg_in_hole peg_v1
+```
+- Output: `~/vla_data/runs/peg_v1/` (checkpoints every 2000 steps in `checkpoints/`, `last` = newest).
+- Defaults: batch 16, 20000 steps, 10% of episodes held out (`EVAL_SPLIT`). Change with environment variables:
+  `BATCH=32 STEPS=30000 training/train_smolvla.sh ...` (see the top of the script).
+- Datasets with fewer than 10 episodes: `EVAL_SPLIT=0`.
+- Extra `lerobot-train` options can be added at the end, e.g. `--policy.optimizer_lr=5e-5`.
+- Stopped (Ctrl+C, crash)? Continue from the last checkpoint: `training/train_smolvla.sh --resume peg_v1`.
+
+Measured on the RTX 5060 Ti (16 GB), batch 16: **4.6 GB GPU memory, ~2.6 steps/s → 20000 steps ≈ 2.2 h.**
+Loss in the log should fall steadily (smoke test: 1.7 → 0.18 in 200 steps).
+
+**3. Evaluate offline**
+```bash
+~/miniconda3/envs/lerobot/bin/python training/eval_offline.py ~/vla_data/runs/peg_v1
+```
+- Uses the held-out episodes (or `--episodes 47 48 49`), checkpoint `last` (or `--checkpoint 010000`).
+- Writes `~/vla_data/runs/peg_v1/eval_offline/<checkpoint>/`: `summary.txt`, `samples.csv`, one plot per episode.
+- `summary.txt` compares the model with a **stand-still baseline** (predicting the robot stays where it is).
+  The model is only useful if its error is clearly lower, especially at horizons 1–10.
+- Evaluating on training episodes only shows that training worked, not that the model generalises.
+
+**Data:** the SmolVLA authors found 25 episodes not enough and used 50 (5 start positions × 10).
+Vary peg / block positions, keep cameras, lighting and start pose fixed (§8).
