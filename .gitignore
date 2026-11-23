@@ -1,0 +1,13 @@
+# third-party ROS packages (separate git repos, see dependencies.repos)
+src/control_msgs/
+src/control_toolbox/
+src/generate_parameter_library/
+src/gz_ros2_control/
+src/picknik_controllers/
+src/ros2_control/
+src/ros2_control_cmake/
+src/ros2_controllers/
+src/ros2_kortex/
+src/ros2_robotiq_gripper/
+src/ros_gz/
+src/serial/

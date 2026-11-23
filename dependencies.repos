@@ -1,0 +1,53 @@
+# Third-party ROS 2 packages in src/ (not stored in this repo, see .gitignore).
+# Recreate them, at exactly these commits, with:
+#   sudo apt install python3-vcstool
+#   vcs import src < dependencies.repos
+repositories:
+  control_msgs:
+    type: git
+    url: https://github.com/ros-controls/control_msgs.git
+    version: ab911bf0746fb064b1a88a2c0d364d6b7abd477b   # branch jazzy
+  control_toolbox:
+    type: git
+    url: https://github.com/ros-controls/control_toolbox.git
+    version: 0fd47946a8937b5355ce08dc12c6f3ff31979179   # branch jazzy
+  generate_parameter_library:
+    type: git
+    url: https://github.com/PickNikRobotics/generate_parameter_library.git
+    version: 3c5a24db04598e1b13365559810a76020bfdacd1   # branch main
+  gz_ros2_control:
+    type: git
+    url: https://github.com/ros-controls/gz_ros2_control.git
+    version: b49f1ff7de1b1114356241ade5c17aeb1b509761   # branch jazzy
+  picknik_controllers:
+    type: git
+    url: https://github.com/picknikrobotics/picknik_controllers.git
+    version: 8b5f4ab308ee82198c55e1722de23ed60142a37d   # branch main
+  ros2_control:
+    type: git
+    url: https://github.com/ros-controls/ros2_control.git
+    version: 1089078218e6fa392020dc711c46129639cef7fc   # branch jazzy
+  ros2_control_cmake:
+    type: git
+    url: https://github.com/ros-controls/ros2_control_cmake.git
+    version: e520d74aeecaf2ae385147720208dc3dc2fc3ed1   # branch jazzy
+  ros2_controllers:
+    type: git
+    url: https://github.com/ros-controls/ros2_controllers.git
+    version: a31b51707e200620e9d5d70b001f9e2ac3b7b054   # branch jazzy
+  ros2_kortex:
+    type: git
+    url: https://github.com/Kinovarobotics/ros2_kortex.git
+    version: 462dab9aa4732d733be55e1846530dd920c7c7d3   # branch jazzy
+  ros2_robotiq_gripper:
+    type: git
+    url: https://github.com/picknikrobotics/ros2_robotiq_gripper.git
+    version: a74d007d8f2f06dc6a503ad21038ba869d4999a6   # branch main
+  ros_gz:
+    type: git
+    url: https://github.com/gazebosim/ros_gz.git
+    version: 3c15c8edeb747824066e86990f6a4ebfda913c50   # branch jazzy
+  serial:
+    type: git
+    url: https://github.com/tylerjw/serial.git
+    version: d8d160678aa0b31cdf467c052b954fa287cc6cdf   # branch ros2
