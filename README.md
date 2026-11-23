@@ -135,6 +135,77 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 > ⚠️ Don't run `ros2` commands while the `lerobot` conda env is active (`conda deactivate` first).
 > Use conda only for the converter and for training.
 
+### 3.1 Installation on a new PC
+
+Tested on **Ubuntu 24.04**, ROS 2 **Jazzy**, NVIDIA driver 580 (GPU only needed for training).
+
+**1. ROS 2 Jazzy + tools**: install `ros-jazzy-desktop` following
+<https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html>, then:
+```bash
+sudo apt install python3-colcon-common-extensions python3-rosdep python3-vcstool \
+  ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-xacro ros-jazzy-rosbag2-storage-mcap \
+  ros-jazzy-usb-cam ros-jazzy-compressed-image-transport ros-jazzy-rqt-image-view \
+  ros-jazzy-realsense2-camera v4l-utils ffmpeg
+```
+
+**2. Workspace**: this repo + the third-party packages at the recorded commits (`dependencies.repos`):
+```bash
+cd ~
+git clone https://github.com/Saitej01/kinova_vla_teleop.git
+cd kinova_vla_teleop
+vcs import src < dependencies.repos
+sudo rosdep init        # only once per PC (skip if it says already initialized)
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+```
+
+**3. Shell environment**: add to `~/.bashrc`, then open a new terminal:
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/kinova_vla_teleop/install/setup.bash
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+```
+
+**4. Omega.7 (USB permission)**: the SDK and `omega_stream_tcp` are already in this repo:
+```bash
+echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1451", MODE="0666", GROUP="plugdev"' | \
+  sudo tee /etc/udev/rules.d/10-omega_3_USB.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo usermod -aG plugdev $USER     # log out / in afterwards
+```
+Rebuild the stream tool only if it does not start (`cd sdk-3.17.7-linux-x86_64-gcc/sdk-3.17.7/examples/CLI/omega_stream_tcp && make`).
+
+**5. Robot network**: connect the Gen3 Lite by Ethernet and give the PC's Ethernet port a
+static IP in the robot's subnet (robot: `192.168.2.10` right arm, `192.168.3.11` left arm).
+Check with `ping 192.168.2.10`.
+
+**6. Cameras**: plug in the C270 and the D415, then check:
+```bash
+v4l2-ctl --list-devices      # C270 must appear; WRIST_CAM path in the launch file uses /dev/v4l/by-id/
+rs-enumerate-devices -s      # D415 must appear
+```
+A different C270 has a different serial: update `WRIST_CAM` in `src/omega_teleop/launch/twist_teleop.launch.py`.
+
+**7. LeRobot env (converter + training)**: install Miniconda (<https://docs.anaconda.com/miniconda/>), then:
+```bash
+conda create -y -n lerobot python=3.12
+conda activate lerobot
+conda install -y -c conda-forge ffmpeg
+git clone https://github.com/huggingface/lerobot.git ~/lerobot
+cd ~/lerobot && git checkout d3793b7e        # version used here (0.6.2)
+pip install -e ".[smolvla]"
+pip install rosbags pin                       # bag reader + pinocchio (forward kinematics)
+conda deactivate
+```
+
+**8. Check the installation**
+```bash
+ros2 launch omega_teleop twist_teleop.launch.py      # robot, Omega, cameras come up (§6)
+~/miniconda3/envs/lerobot/bin/python -c "import lerobot, torch, pinocchio, rosbags; print(torch.cuda.is_available())"
+```
+
 ---
 
 ## 4. Repository layout
@@ -153,6 +224,8 @@ kinova_vla_teleop/
 ├── tools/
 │   ├── inspect_bag.py                     # plots + frame grid + video from a recording
 │   └── bag_to_lerobot.py                  # recording(s) -> LeRobot v3 dataset
+├── training/                              # SmolVLA: check dataset, train, evaluate offline (§15)
+├── dependencies.repos                     # third-party packages in src/ (vcs import, §3.1)
 ├── start_teleop.sh                        # old multi-tab script (superseded by the launch file)
 └── sdk-3.17.7-linux-x86_64-gcc/           # Force Dimension SDK (omega_stream_tcp)
 ```
