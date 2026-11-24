@@ -1,9 +1,0 @@
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/uninstall.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/kortex_description_uninstall.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/test.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/edit_cache.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/rebuild_cache.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/list_install_components.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/install.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/install/local.dir
-/home/simhatel-user/kinova_vla_teleop/build/kortex_description/CMakeFiles/install/strip.dir

@@ -1,3 +1,13 @@
+# colcon build output (generated on each PC)
+build/
+install/
+log/
+src/build/
+src/install/
+src/log/
+__pycache__/
+*.pyc
+
 # third-party ROS packages (separate git repos, see dependencies.repos)
 src/control_msgs/
 src/control_toolbox/

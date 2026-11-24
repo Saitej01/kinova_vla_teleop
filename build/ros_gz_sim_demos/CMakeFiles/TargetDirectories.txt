@@ -1,9 +1,0 @@
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/uninstall.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/ros_gz_sim_demos_uninstall.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/test.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/edit_cache.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/rebuild_cache.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/list_install_components.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/install.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/install/local.dir
-/home/simhatel-user/kinova_vla_teleop/build/ros_gz_sim_demos/CMakeFiles/install/strip.dir
