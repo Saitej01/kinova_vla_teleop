@@ -223,7 +223,9 @@ kinova_vla_teleop/
 │       └── omega_position_teleop.py       # older joint-position teleop
 ├── tools/
 │   ├── inspect_bag.py                     # plots + frame grid + video from a recording
-│   └── bag_to_lerobot.py                  # recording(s) -> LeRobot v3 dataset
+│   ├── bag_to_lerobot.py                  # recording(s) -> LeRobot v3 dataset
+│   └── check_joint_rate.py                # real /joint_states rate (§13)
+├── tests/kortex_speed_rate/               # standalone high-level command rate test (§13)
 ├── training/                              # SmolVLA: check dataset, train, evaluate offline (§15)
 ├── dependencies.repos                     # third-party packages in src/ (vcs import, §3.1)
 ├── start_teleop.sh                        # old multi-tab script (superseded by the launch file)
@@ -512,6 +514,26 @@ Pass with `--ros-args -p name:=value` to `omega_twist_teleop`:
 ---
 
 ## 13. Known limitations
+
+**Robot rate by control type** (Gen3 Lite, stock Kinova API, measured 2026-11-25):
+
+| Control | Rate | Measured with |
+|---|---|---|
+| Low level (joint position, 1 kHz servoing) | **1000 Hz** loop (848 Hz `/joint_states`, 0.7 % repeated values) | `tools/check_joint_rate.py`, joint_trajectory_controller active |
+| High level: joint velocity (`SendJointSpeedsCommand`) or twist | **40 Hz** (25.0 ms per call) | `tests/kortex_speed_rate` `--mode zero` / `--mode jog` |
+| High level + gripper command every cycle | **20 Hz** (25 ms + 25 ms per cycle) | `tests/kortex_speed_rate` `--mode zero_gripper` |
+
+Every high-level call (twist, joint speed, gripper) takes exactly ~25 ms, whether the arm moves or
+not. This is a robot-side limit of the high-level command channel, not of the PC or the network,
+so the stock driver is kept as is: twist teleop with the gripper runs at **20 Hz**, and that is the
+rate of the recorded robot state and control (cameras stay at 30 fps).
+
+Re-run the measurements (stop the ROS driver first for the `tests/` program):
+```bash
+python3 tools/check_joint_rate.py --secs 10                      # with the robot launch running
+cd tests/kortex_speed_rate && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+./build/test_joint_speed_rate --ip 192.168.2.10 --mode zero         # also: zero_gripper, jog --speed 5
+```
 
 **Twist mode limits the control loop to ~20 Hz.**
 The driver sends each twist and gripper command with a blocking network call (~25 ms each)
