@@ -105,8 +105,11 @@ v4l2-ctl -d $D --list-ctrls                      # show current values
 Tuned with the camera facing the bench; after mounting it on the gripper, re-check exposure.
 
 **Wrist camera timing:** its message header stamps are wrong by 0.4–1 s (varies per run, a `usb_cam`
-clock issue). Never sync on them; the converter uses receive time. Measured by covering both cameras:
-wrist images arrive ~100 ms later than global images (before the exposure fix; re-measure).
+clock issue; −0.88 s in session_20261125_154904). Never sync on them; the converter uses receive time.
+Re-measured after the exposure fix (session_20261125_154904, cross-correlation of image motion with
+joint speed): wrist images arrive **~20 ms**, global images **~40 ms** after the matching
+`/joint_states`, both under one 20 fps frame (50 ms). (Before the exposure fix, covering both cameras
+showed wrist ~100 ms later than global.) RealSense header stamps are usable (~35 ms before receive).
 
 ---
 
@@ -123,7 +126,7 @@ wrist images arrive ~100 ms later than global images (before the exposure fix; r
 | realsense2_camera 4.58 + librealsense 2.58 | apt (`ros-jazzy-realsense2-camera`) |
 | rqt_image_view (camera check) | apt (`ros-jazzy-rqt-image-view`) |
 | LeRobot 0.6.2 | conda env `lerobot` (source in `~/lerobot`) |
-| rosbags (bag reader for the converter) | `pip install rosbags` inside the `lerobot` env |
+| rosbags, pinocchio, scipy, pandas (converter) | pip, inside the `lerobot` env (§3.1 step 7) |
 
 **Shell environment** (in `~/.bashrc`):
 ```bash
@@ -188,17 +191,32 @@ rs-enumerate-devices -s      # D415 must appear
 ```
 A different C270 has a different serial: update `WRIST_CAM` in `src/omega_teleop/launch/twist_teleop.launch.py`.
 
-**7. LeRobot env (converter + training)**: install Miniconda (<https://docs.anaconda.com/miniconda/>), then:
+**7. LeRobot env (converter + training)**: Miniconda at `~/miniconda3` (the training scripts expect this path), then the env:
 ```bash
+sudo apt install -y git-lfs                   # without it the lerobot checkout fails half-way
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh
+bash /tmp/miniconda.sh -b -p ~/miniconda3
+~/miniconda3/bin/conda init bash
+~/miniconda3/bin/conda config --set auto_activate_base false   # keep conda out of ROS terminals
+# open a new terminal, then:
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 conda create -y -n lerobot python=3.12
 conda activate lerobot
+unset PYTHONPATH                              # ROS (from ~/.bashrc) must not leak into the env
 conda install -y -c conda-forge ffmpeg
 git clone https://github.com/huggingface/lerobot.git ~/lerobot
 cd ~/lerobot && git checkout d3793b7e        # version used here (0.6.2)
-pip install -e ".[smolvla]"
-pip install rosbags pin                       # bag reader + pinocchio (forward kinematics)
+pip install -e ".[smolvla,training,dataset_viz]"   # smolvla alone has no dataset tools in 0.6.2
+pip install rosbags pin scipy pandas          # bag reader, pinocchio (FK), converter deps
 conda deactivate
 ```
+Check: `env -u PYTHONPATH ~/miniconda3/envs/lerobot/bin/python -c "import lerobot, torch, pinocchio, rosbags, scipy; print(torch.cuda.is_available())"`
+
+> ROS and conda in the same terminal: `~/.bashrc` sources ROS, which sets `PYTHONPATH`. Run the
+> converter / training either with `conda activate lerobot` + `unset PYTHONPATH`, or by calling the
+> env's python directly: `env -u PYTHONPATH ~/miniconda3/envs/lerobot/bin/python ...`.
+> Use a separate terminal for `ros2` commands.
 
 **8. Check the installation**
 ```bash
@@ -403,18 +421,15 @@ Mcap files can also be opened directly in **Foxglove Studio**.
 
 ## 10. Converting to LeRobot
 
-**One-time setup:**
-```bash
-conda activate lerobot
-pip install rosbags
-```
+**One-time setup:** the `lerobot` env from [§3.1 step 7](#31-installation-on-a-new-pc).
 
 **Convert** (dry run first):
 ```bash
 conda activate lerobot
+unset PYTHONPATH                 # drop the ROS python path (this terminal only)
 cd ~/kinova_vla_teleop
-python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg_in_hole --fps 20 --dry-run
-python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg_in_hole --fps 20
+python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_datasets/peg_in_hole --fps 20 --dry-run
+python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_datasets/peg_in_hole --fps 20 --overwrite
 ```
 | Option | Default | Meaning |
 |---|---|---|
@@ -456,12 +471,12 @@ Poses are in `base_link`. Quaternion signs are kept continuous within each episo
 
 **View the dataset:**
 ```bash
-lerobot-dataset-viz --repo-id local/peg_in_hole --root ~/lerobot_datasets/peg_in_hole --episode-index 0
+lerobot-dataset-viz --repo-id local/peg_in_hole --root ~/vla_data/lerobot_datasets/peg_in_hole --episode-index 0
 ```
 
 **Output layout (LeRobot v3.0):**
 ```
-~/lerobot_datasets/peg_in_hole/
+~/vla_data/lerobot_datasets/peg_in_hole/
 ├── data/chunk-000/file-000.parquet
 ├── videos/observation.images.wrist/chunk-000/file-000.mp4
 ├── videos/observation.images.global/chunk-000/file-000.mp4
