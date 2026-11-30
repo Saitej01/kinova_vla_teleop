@@ -31,6 +31,7 @@ setup(
             'omega_velocity_teleop = omega_teleop.omega_velocity_teleop:main',
             'omega_twist_teleop = omega_teleop.omega_twist_teleop:main',
             'episode_manager = omega_teleop.episode_manager:main',
+            'go_home = omega_teleop.go_home:main',
         ],
     },
 )

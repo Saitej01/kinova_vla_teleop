@@ -242,6 +242,8 @@ kinova_vla_teleop/
 ├── tools/
 │   ├── inspect_bag.py                     # plots + frame grid + video from a recording
 │   ├── bag_to_lerobot.py                  # recording(s) -> LeRobot v3 dataset
+│   ├── check_session.py                   # is a recorded session usable? (episodes, clutch, motion)
+│   ├── check_singularity.py               # pose stuck? singularity / joint-limit check (pose or bag)
 │   └── check_joint_rate.py                # real /joint_states rate (§13)
 ├── tests/kortex_speed_rate/               # standalone high-level command rate test (§13)
 ├── training/                              # SmolVLA: check dataset, train, evaluate offline (§15)
@@ -269,7 +271,7 @@ Each block below runs in its own terminal.
 
 **T1: Omega + robot + cameras + controller switch**
 ```bash
-ros2 launch omega_teleop twist_teleop.launch.py
+ros2 launch omega_teleop twist_teleop.launch.py robot_ip:=192.168.3.11 launch_rviz:=false
 # options: robot_ip:=192.168.3.11 (left arm)   use_wrist_cam:=false   use_global_cam:=false   launch_rviz:=false
 ```
 This launch file:
@@ -299,7 +301,7 @@ Don't pick the `compressedDepth` transport for a color image: it floods
 
 **T2: teleop node**
 ```bash
-ros2 run omega_teleop omega_twist_teleop
+ros2 run omega_teleop omega_twist_teleop --ros-args -p position_scale:=2.0
 # first test without rotation:  --ros-args -p use_orientation:=false
 # tool-frame teleop:            --ros-args -p motion_frame:=tool   (see §12)
 ```
@@ -359,9 +361,21 @@ ros2 run omega_teleop episode_manager --ros-args -p instruction:="insert the peg
 |---|---|
 | `s` | start episode |
 | `e` | end episode: **success** |
-| `f` | end episode: **fail** |
+| `f` | end episode: **fail** (a real failed attempt; kept in the bag, converted only with `--include-fail`) |
+| `d` | end episode: **discard** (bad take: wrong move, slip, fault, started by mistake; never converted) |
+| `h` | robot to **home** (only moves the robot; does not change the episode). Clutch must be off |
+| `x` | stop the home motion (robot holds where it is) |
 | `i` | type a new instruction |
 | `q` | quit |
+
+**Home pose** (`h`, or `ros2 run omega_teleop go_home`): switches to `joint_trajectory_controller`, moves
+smoothly to the home joints (max 20°/s, at least 3 s), then switches back to `twist_controller` so the
+teleop works again (same switch request as the launch file, §6 step 5, then a check that
+`twist_controller` is really active). Wait for `home: done - twist_controller active` before engaging. Home angles are in
+degrees as shown in the Kinova web app (0–360), default `[358.799, 0.169, 120.361, 320.507, 307.892, 37.219]`.
+Change them or the speed with parameters, e.g.
+`--ros-args -p home_deg:="[...]" -p home_speed_deg:=15.0`; `-p home_open_gripper:=true` also opens the gripper.
+Code: `src/omega_teleop/omega_teleop/go_home.py`.
 
 **T5: recorder** (Ctrl+C to stop)
 ```bash
@@ -379,12 +393,15 @@ Record the `compressed` (JPEG) image topics, not `image_raw`: raw 640×480 RGB a
 
 ### 8.3 Per episode
 ```
-reset scene → robot to home pose → press s (T4) → SPACE (T3) to engage
-→ perform the task (clutch on/off as needed) → SPACE to disengage → press e (success) or f (fail)
+reset scene → press s (T4) → SPACE (T3) to engage
+→ perform the task (clutch on/off as needed) → SPACE to disengage → press e (success), f (fail) or d (discard)
+→ press h (T4): robot goes home → wait for "home: done" → next episode
 ```
 - **Keep recording continuously.** Don't stop the recorder between episodes; episodes are cut later using `/episode/status`.
 - **Clutch freely.** Frames with the clutch off are removed automatically during conversion.
-- An episode that never gets `e`/`f` is skipped by the converter.
+- An episode that never gets `e`/`f`/`d` is skipped by the converter.
+- **`f` vs `d`:** `f` = an honest attempt that failed (useful failure data, kept separately); `d` = a take you
+  want to throw away (operator mistake, robot fault, wrong start). `d` episodes are never converted.
 
 ### 8.4 Where the data goes
 ```
@@ -431,6 +448,16 @@ cd ~/kinova_vla_teleop
 python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_datasets/peg_in_hole --fps 20 --dry-run
 python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_datasets/peg_in_hole --fps 20 --overwrite
 ```
+**Add new sessions to an existing dataset** (`--append`):
+```bash
+python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_datasets/peg_in_hole --fps 20 --append
+```
+- The converted session names are kept in `<out>/converted_sessions.txt`. With `--append`, sessions already
+  listed there are skipped, so `session_*` can be passed every time and only new sessions are added.
+- The dataset's fps and cameras must match the run (`--fps`, `--cams`), otherwise it stops with an error.
+- Datasets made before `--append` existed have no `converted_sessions.txt`: pass only the NEW sessions the
+  first time (or rebuild once with `--overwrite`).
+- Without `--append` or `--overwrite`, an existing `--out` is never touched (the converter stops).
 | Option | Default | Meaning |
 |---|---|---|
 | `--fps` | 20 | dataset frame rate (keep ≤ 20, see [§13](#13-known-limitations)) |
@@ -441,7 +468,8 @@ python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/vla_data/lerobot_dat
 | `--state-mode` | `interp` | `interp` = joints interpolated to the frame time, EE pose computed from the joints (forward kinematics); `latest` = old method (latest sample, EE pose from TF) |
 | `--task` | from recording | override the instruction text |
 | `--min-frames` | 20 | skip shorter episodes |
-| `--overwrite` | off | delete `--out` first (needed to rebuild after adding sessions) |
+| `--overwrite` | off | delete `--out` first, then build it from the given sessions |
+| `--append` | off | add episodes to the existing `--out` (sessions already in it are skipped) |
 | `--repo-id` | `local/peg_in_hole` | dataset id |
 
 **What the converter does:**
@@ -514,11 +542,13 @@ Pass with `--ros-args -p name:=value` to `omega_twist_teleop`:
 | Parameter | Default | Meaning |
 |---|---|---|
 | `position_scale` | 1.0 | Omega → robot motion scale |
+| `orientation_scale` | 1.0 | Omega → gripper rotation scale: handle rotation since clutch-in × this (same axis). `0.5` = finer rotation (handle 30° → gripper 15°), `2.0` = larger. Keep one value per dataset |
 | `axis_map` | identity | 3×3 Omega → robot axis mapping (row-major) |
 | `use_orientation` | true | follow Omega rotation |
 | `motion_frame` | `base` | `base`: Omega axes move the gripper along `base_link` axes. `tool`: along the **tool** axes as they were at clutch-in (re-clutch to follow a new gripper orientation). Recorded poses stay in `base_link` either way |
 | `ema_tau` | 0.2 s | smoothing of Omega motion |
-| `max_offset` | 0.25 m | max distance from the clutch-in point |
+| *(robot stops at one spot, also in the web app)* | | singularity or joint limit: `python tools/check_singularity.py <6 web-app joint angles>` or `--bag <session>`. Gen3 Lite singular when joint 5 ≈ 0° (wrist), joint 3 ≈ −8° (arm straight), or wrist above the base axis (shoulder). Avoid these poses; plan the task so they are not crossed |
+| `max_offset` | 0.25 m | max distance from the clutch-in point (= `max_offset / position_scale` of handle motion). When hit, the teleop prints `REACH LIMIT ...`: re-clutch |
 | `kp_lin` / `kp_rot` | 3.0 / 2.0 | P gains |
 | `max_lin_vel` / `max_ang_vel` | 0.15 m/s / 0.5 rad/s | speed limits |
 | `max_lin_acc` / `max_ang_acc` | 0.5 m/s² / 2.0 rad/s² | acceleration limits |
@@ -596,7 +626,7 @@ with the same driver setup so the timing matches.
 | `compressed_depth_image_transport ... input format is: rgb8` | Wrong transport picked in rqt_image_view; choose raw or `compressed` |
 | `ros2 run omega_teleop episode_manager`: `No executable found` | Rebuild: `colcon build --packages-select omega_teleop && source install/setup.bash` |
 | Converter: `paths are missing: .../session_*` | No folder matches the pattern; check `ls ~/vla_data` |
-| Converter: `... exists` | Use a new `--out` or add `--overwrite` |
+| Converter: `... exists` | Use a new `--out`, `--append` to add to it, or `--overwrite` to rebuild |
 | `ros2` errors inside the conda env | `conda deactivate` before running ROS commands |
 | Check the real hardware loop rate | `ros2 topic hz /joint_states` or `ros2 topic echo /controller_manager/statistics/full \| grep -A1 current_value` |
 
@@ -611,6 +641,8 @@ converted dataset. Everything runs in the `lerobot` conda env; the scripts call 
 |---|---|
 | `training/check_dataset.py` | checks a dataset before training (episodes, NaN, timing, quaternions, gripper, video decoding) |
 | `training/train_smolvla.sh` | one command around `lerobot-train` (new run or resume) |
+| `training/run_policy.sh` / `run_policy.py` | runs a trained policy on the robot (dry run or real, safety limits) |
+| `training/plot_metrics.py` | plots loss / grad norm / lr from the training log (also while training) |
 | `training/eval_offline.py` | evaluates a checkpoint on recorded episodes, no robot needed |
 
 **What the model learns:**
@@ -635,7 +667,17 @@ training/train_smolvla.sh ~/vla_data/lerobot_datasets/peg_in_hole peg_v1
 - Extra `lerobot-train` options can be added at the end, e.g. `--policy.optimizer_lr=5e-5`.
 - Stopped (Ctrl+C, crash)? Continue from the last checkpoint: `training/train_smolvla.sh --resume peg_v1`.
 
+**Watching the training metrics** (loss, gradient norm, learning rate, speed):
+- **Weights & Biases** (live charts in the browser). One-time: create a free account at wandb.ai, then
+  `~/miniconda3/envs/lerobot/bin/wandb login` (paste the API key from wandb.ai/authorize). Then train with
+  `WANDB=true training/train_smolvla.sh ~/vla_data/lerobot_datasets/peg_in_hole peg_v1`; the terminal prints the
+  run link. Project `kinova_peg_in_hole` (`WANDB_PROJECT=...` to change). Only metrics + config are uploaded,
+  no checkpoints and no dataset.
+- **Without W&B:** the console output is also saved to `~/vla_data/runs/<run_name>.log`. Plot it any time:
+  `~/miniconda3/envs/lerobot/bin/python training/plot_metrics.py peg_v1` → `~/vla_data/runs/peg_v1.png`.
+
 Measured on the RTX 5060 Ti (16 GB), batch 16: **4.6 GB GPU memory, ~2.6 steps/s → 20000 steps ≈ 2.2 h.**
+Measured on the RTX 3060 (12 GB), batch 16: **~5.6 GB GPU memory, ~1.44 steps/s → 20000 steps ≈ 3.9 h.**
 Loss in the log should fall steadily (smoke test: 1.7 → 0.18 in 200 steps).
 
 **3. Evaluate offline**
@@ -647,6 +689,40 @@ Loss in the log should fall steadily (smoke test: 1.7 → 0.18 in 200 steps).
 - `summary.txt` compares the model with a **stand-still baseline** (predicting the robot stays where it is).
   The model is only useful if its error is clearly lower, especially at horizons 1–10.
 - Evaluating on training episodes only shows that training worked, not that the model generalises.
+
+**4. Test on the robot** (`training/run_policy.sh`)
+
+Runs the policy closed loop: latest wrist + global image + state → SmolVLA → chunk of 50 target poses
+(+ gripper) → the **same P-controller as the teleop** (twist control), with lower speed limits. A new chunk is
+predicted every 10 actions (0.5 s); inference takes ~0.3–0.4 s on the RTX 3060 and is skipped automatically
+(the chunk is followed at its own clock, starting from the time the images were taken).
+
+Setup: T1 robot launch as for recording (§6). **Do not run `omega_twist_teleop`** (it also publishes twist
+commands; the script refuses to start while another publisher exists). Optional: recorder + `/policy/*` topics.
+```bash
+# a) dry run: the model runs on the live cameras, robot does NOT move. Watch /policy/target_pose and
+#    /policy/chunk (nav_msgs/Path) in RViz, move the peg / hole by hand and see if the targets follow
+training/run_policy.sh ~/vla_data/runs/peg_v1 --dry-run
+# b) real run (defaults: 0.05 m/s, 0.3 rad/s)
+training/run_policy.sh ~/vla_data/runs/peg_v1
+```
+| Key | Action |
+|---|---|
+| `SPACE` | start / pause (pause = zero twist, arm holds its pose) |
+| `h` | pause + robot to home (same home as the episode manager) |
+| `x` | stop homing |
+| `r` | re-plan now |
+| `q` | quit (zero twist sent) |
+
+Safety built in: starts paused; pauses itself on stale camera / joint data (> 0.3 s), a target more than
+`--abort-dist` (0.15 m) away, `--max-time` (90 s), or when `twist_controller` is not active at start. Targets
+are clipped to the training workspace box (`meta/stats.json` action min/max + 3 cm, never below the lowest
+training z) and to 5 cm from the current pose (`--max-target-dist`). **Keep the e-stop in reach.**
+
+Options: `--checkpoint 010000`, `--task "..."`, `--max-lin-vel 0.08` (teleop: 0.15), `--max-ang-vel`,
+`--exec-steps` (actions per chunk before re-planning), `--max-time`, `--box-margin`, `--abort-dist`.
+Start slow; raise the speed only after a few good runs. Tested with a replayed session (dry run): the policy
+targets were a median 7 mm from where the operator's robot was 0.25 s later.
 
 **Data:** the SmolVLA authors found 25 episodes not enough and used 50 (5 start positions × 10).
 Vary peg / block positions, keep cameras, lighting and start pose fixed (§8).

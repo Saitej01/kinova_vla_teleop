@@ -7,9 +7,13 @@ Run in the `lerobot` conda env (needs: pip install rosbags):
     python tools/bag_to_lerobot.py ~/vla_data/session_* \
         --out ~/lerobot_datasets/peg_in_hole --fps 20
 
+    # later: add new sessions to the same dataset (sessions already in it are skipped)
+    python tools/bag_to_lerobot.py ~/vla_data/session_* --out ~/lerobot_datasets/peg_in_hole --fps 20 --append
+
 What it does per bag:
-  1. Splits episodes using /episode/status (s ... e/f in episode_manager).
+  1. Splits episodes using /episode/status (s ... e/f/d in episode_manager).
      Only 'success' episodes are kept (add --include-fail to keep failures).
+     'discard' (key d) episodes are always skipped.
   2. Builds a fixed-rate frame clock (--fps) over each episode.
   3. Drops frames where the clutch is off (/teleop/engaged == False): removes the idle
      start/end and the pauses while the Omega is repositioned.
@@ -47,6 +51,7 @@ JOINTS = ['joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6']
 GRIPPER_JOINT = 'right_finger_bottom_joint'
 CAMERAS = {'wrist': '/wrist_cam/image_raw/compressed',          # name -> compressed image topic
            'global': '/global/cam/color/image_raw/compressed'}
+SESSIONS_LOG = 'converted_sessions.txt'   # in --out: session folders already converted (for --append)
 POSE_NAMES = ['x', 'y', 'z', 'qx', 'qy', 'qz', 'qw']
 # /teleop/cmd_gripper is normalized 0..1; the hardware target for right_finger_bottom_joint is
 # robot_grip_open + s * (robot_grip_closed - robot_grip_open)  (omega_twist_teleop params)
@@ -197,7 +202,7 @@ def find_episodes(status):
     for t, st in zip(status.t, status.v):
         if st['state'] == 'recording' and (cur is None or cur['ep'] != st['episode']):
             cur = {'ep': st['episode'], 'start': t, 'instr': st['instruction']}
-        elif st['state'] in ('success', 'fail') and cur and cur['ep'] == st['episode']:
+        elif st['state'] in ('success', 'fail', 'discard') and cur and cur['ep'] == st['episode']:
             eps.append((cur['start'], t, st['state'], cur['instr'] or st['instruction']))
             cur = None
     if cur:
@@ -329,24 +334,52 @@ def main():
                          "latest: old behaviour (latest joint sample, ee pose from TF)")
     ap.add_argument('--min-frames', type=int, default=20, help='skip shorter episodes')
     ap.add_argument('--overwrite', action='store_true', help='delete --out if it exists')
+    ap.add_argument('--append', action='store_true',
+                    help='add the episodes to an existing --out dataset (sessions already in it are skipped)')
     ap.add_argument('--dry-run', action='store_true', help='only report, write nothing')
     args = ap.parse_args()
+    if args.append and args.overwrite:
+        raise SystemExit('use either --append or --overwrite, not both')
 
     out = Path(args.out).expanduser()
-    if out.exists() and not args.dry_run:
+    log_file = out / SESSIONS_LOG
+    appending = args.append and out.exists()
+    if out.exists() and not args.dry_run and not args.append:
         if not args.overwrite:
-            raise SystemExit(f'{out} exists. Use a new --out or add --overwrite.')
+            raise SystemExit(f'{out} exists. Use a new --out, --append to add to it, or --overwrite.')
         shutil.rmtree(out)
+
+    done_sessions = set()
+    if appending:
+        info = json.loads((out / 'meta' / 'info.json').read_text())
+        old_cams = sorted(k.split('.')[-1] for k, f in info['features'].items() if f['dtype'] == 'video')
+        if info['fps'] != args.fps:
+            raise SystemExit(f'--append: dataset is {info["fps"]} fps, this run --fps {args.fps}')
+        new_cams = sorted(c.strip() for c in args.cams.split(',') if c.strip())
+        if old_cams != new_cams:
+            raise SystemExit(f'--append: dataset cameras {old_cams}, this run --cams {new_cams}')
+        if log_file.exists():
+            done_sessions = set(log_file.read_text().split())
+        else:
+            print(f'warning: {log_file} not found (dataset made before --append existed): cannot tell '
+                  f'which sessions are already in it - make sure you only pass NEW sessions')
+        print(f'appending to {out}: {info["total_episodes"]} episodes, {info["total_frames"]} frames '
+              f'already in it')
 
     cams = [c.strip() for c in args.cams.split(',') if c.strip()]
     unknown = set(cams) - set(CAMERAS)
     if unknown or not cams:
         raise SystemExit(f'--cams: unknown {sorted(unknown)}; choose from {list(CAMERAS)}')
 
-    ds, total = None, 0
+    ds, total, new_sessions = None, 0, []
     for bag in args.bags:
         print(f'\n== {bag}')
+        session = Path(bag).expanduser().resolve().name
+        if session in done_sessions:
+            print(f'  already in {out.name} ({SESSIONS_LOG}) -> skipped')
+            continue
         d = read_bag(bag)
+        new_sessions.append(session)
         no_imgs = [c for c in cams if len(d['img_' + c].t) < 2]
         if no_imgs:
             print(f'  no {no_imgs} images -> skipped (use --cams to choose cameras)')
@@ -360,6 +393,9 @@ def main():
         for start, end, result, instr in find_episodes(d['status']):
             task = args.task or instr or 'peg in hole'
             tag = f'  episode {start - t0:7.1f}-{end - t0:7.1f} s [{result}]'
+            if result == 'discard':
+                print(f'{tag} skipped (discarded with d)')
+                continue
             if result != 'success' and not args.include_fail:
                 print(f'{tag} skipped (not success)')
                 continue
@@ -375,10 +411,13 @@ def main():
                 continue
             if ds is None:
                 from lerobot.datasets.lerobot_dataset import LeRobotDataset
-                shapes = {c: decode(d['img_' + c].v[0]).shape[:2] for c in cams}
-                ds = LeRobotDataset.create(repo_id=args.repo_id, fps=args.fps, root=out,
-                                           features=features(shapes), robot_type='kinova_gen3_lite',
-                                           use_videos=True)
+                if appending:
+                    ds = LeRobotDataset.resume(repo_id=args.repo_id, root=out)
+                else:
+                    shapes = {c: decode(d['img_' + c].v[0]).shape[:2] for c in cams}
+                    ds = LeRobotDataset.create(repo_id=args.repo_id, fps=args.fps, root=out,
+                                               features=features(shapes), robot_type='kinova_gen3_lite',
+                                               use_videos=True)
             for r in rows:
                 frame = {k: v for k, v in r.items() if k != 'img_idx'}
                 for c, i in r['img_idx'].items():
@@ -390,7 +429,11 @@ def main():
 
     if ds is not None:
         ds.finalize()
-        print(f'\nDone: {total} episodes, {ds.num_frames} frames -> {out}')
+        # remember which sessions are in the dataset, so a later --append does not add them twice
+        with open(log_file, 'a') as f:
+            f.writelines(s + '\n' for s in new_sessions)
+        print(f'\nDone: {total} new episodes; dataset now {ds.meta.total_episodes} episodes, '
+              f'{ds.meta.total_frames} frames -> {out}')
     elif not args.dry_run:
         print('\nNo episodes written.')
 

@@ -57,6 +57,7 @@ class OmegaTwistTeleop(Node):
             'twist_topic': '/twist_controller/commands',
             'rate_hz': 100.0,
             'position_scale': 1.0,
+            'orientation_scale': 1.0,  # handle rotation since clutch-in x this = gripper rotation
             'axis_map': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
             'use_orientation': True,
             'motion_frame': 'base', # 'base': Omega axes = base_link axes (old behaviour)
@@ -212,6 +213,13 @@ class OmegaTwistTeleop(Node):
         delta = self.P['position_scale'] * (self.A @ (self.omega_p - self.omega_p0))
         self.offset = self.alpha * delta + (1.0 - self.alpha) * self.offset
         off = clamp_norm(self.offset, self.P['max_offset'])
+        if np.linalg.norm(self.offset) > self.P['max_offset']:
+            self.get_logger().warn(
+                f"REACH LIMIT: robot is {self.P['max_offset']:.2f} m from the clutch-in point and stops "
+                f"following - SPACE off, move the Omega back to centre, SPACE on "
+                f"(limit = {self.P['max_offset'] / self.P['position_scale'] * 100:.1f} cm of handle "
+                f"motion at position_scale {self.P['position_scale']})",
+                throttle_duration_sec=2.0)
         if self.tool_mode:                                   # offset is in tool axes (at clutch-in)
             off = self.robot_R0.apply(off)                   # -> base frame
         target_p = self.robot_p0 + off
@@ -226,11 +234,11 @@ class OmegaTwistTeleop(Node):
             if self.tool_mode:
                 # handle rotation in the handle's own axes (as at clutch-in): twisting the grip
                 # (handle z) spins the gripper about tool z, however the handle is held
-                dR = self.omega_R0.inv() * self.omega_R
+                dR = self.scale_rot(self.omega_R0.inv() * self.omega_R)
                 target_R = self.robot_R0 * dR
             else:
-                dR = Rotation.from_matrix(
-                    self.A @ (self.omega_R * self.omega_R0.inv()).as_matrix() @ self.A.T)
+                dR = self.scale_rot(Rotation.from_matrix(
+                    self.A @ (self.omega_R * self.omega_R0.inv()).as_matrix() @ self.A.T))
                 target_R = dR * self.robot_R0
             err = (target_R * R.inv()).as_rotvec()
             v_ang = clamp_norm(self.P['kp_rot'] * err, self.P['max_ang_vel'])
@@ -239,6 +247,11 @@ class OmegaTwistTeleop(Node):
             self.get_clock().now().to_msg(), self.P['base_frame'], target_p, target_R))
 
         self.publish_twist(np.concatenate([v_lin, v_ang]), R)
+
+    def scale_rot(self, dR):
+        """Same axis, angle x orientation_scale (handle rotation since clutch-in -> gripper rotation)."""
+        s = self.P['orientation_scale']
+        return dR if s == 1.0 else Rotation.from_rotvec(s * dR.as_rotvec())
 
         self.get_logger().info(
             f'pos err {np.linalg.norm(target_p - p) * 1000:.1f} mm | '
