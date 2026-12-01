@@ -14,6 +14,16 @@ for training **ACT** (or other) policies.
 hole, (c) global camera and (d) wrist camera: the two camera views that are recorded for the dataset,
 with the task instruction "insert the peg into the hole".*
 
+### Demo: trained policy running on the robot
+
+[![Autonomous peg-in-hole insertion by the trained SmolVLA policy](docs/media/policy_deployment.webp)](docs/media/policy_deployment.mp4)
+
+*33 s, real time, single uncut take (full-resolution video:
+[`docs/media/policy_deployment.mp4`](docs/media/policy_deployment.mp4)). The SmolVLA policy, trained on the
+teleoperated demonstrations above, picks up the peg and inserts it into the hole on its own, with no human input
+(`training/run_policy.sh`, §16.2). (a) third-person view, (b) close-up of the insertion. The policy's own wrist
+and global camera views were not recorded in this take.*
+
 ---
 
 ## Contents
@@ -774,10 +784,25 @@ Result for these 12 episodes: peg_v1 32.2 mm / peg_v2 26.0 mm at 0.5 s; overall 
 
 ### 16.2 Robot test (`training/run_policy.sh`)
 
+A successful run is shown in the [policy demo video](#demo-trained-policy-running-on-the-robot) at the top.
+Tip: record the policy's camera views too, so a failed run can be checked afterwards: start
+`ros2 bag record` with the camera topics (§8) before `run_policy.sh`.
+
 **How it works:** closed loop, like a human teleoperator: latest wrist + global image + state → SmolVLA →
 chunk of 50 target poses (+ gripper) → the **same P-controller as the teleop** (twist control), with lower speed
 limits. A new chunk is predicted every 10 actions (0.5 s); inference takes ~0.3–0.4 s on the RTX 3060 and is
 skipped automatically (the chunk is followed from the time the images were taken).
+
+**Smooth re-planning (against oscillation):** SmolVLA builds every chunk from random noise (flow matching), so
+two chunks for the same scene differ by ~13 mm. Switching to such a chunk every 0.5 s made the robot wobble.
+Two fixes, on by default:
+- `--noise-seed 0`: every chunk starts from the **same** noise, so consecutive chunks only differ where the scene
+  differs (target jump at a re-plan: ~14 → ~5 mm). `--noise-seed -1` = old behaviour (new noise each chunk).
+- `--blend 0.25`: after a re-plan the target **fades** from the old chunk to the new one over 0.25 s instead of
+  jumping. `--blend 0` = old behaviour.
+
+Replaying 3 held-out episodes through the control loop: the largest target jump in one 10 ms control step went
+from 59 mm to 5.5 mm, and the 99th-percentile target acceleration from 197 to 15 m/s².
 
 **Setup**
 1. T1: robot launch as for recording (§6), cameras running.
@@ -846,7 +871,8 @@ Compare with the teleop time for the same task (episode length from the dataset)
 |---|---|
 | right path but very slow | `--max-lin-vel 0.10 --max-ang-vel 0.4` (up to teleop 0.15 / 0.5) |
 | reaches `--max-time` while still making progress | `--max-time 150` |
-| hesitates / oscillates above the hole | `--exec-steps 5` (re-plan more often) or `r` to re-plan |
+| oscillates / wobbles | check the start line says `noise fixed` and `blend 0.25 s`; try `--blend 0.4` |
+| hesitates above the hole | `r` to re-plan; more demonstrations of the insertion at that position |
 | pauses with "target ... away" | model unsure about the scene: check camera positions / lighting vs training |
 | fails only at some positions | record more episodes at those positions, retrain |
 | an older checkpoint behaves better | `--checkpoint 020000` |

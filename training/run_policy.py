@@ -16,6 +16,8 @@ How it works
   inference thread : latest wrist + global image + state (6 joints, gripper, ee pose from FK) + task
                      -> SmolVLA -> chunk of 50 actions (target ee pose + gripper [rad]) at the dataset fps.
                      A new chunk is predicted after --exec-steps actions (default 10 = 0.5 s at 20 fps).
+                     Every chunk starts from the same flow-matching noise (--noise-seed), so consecutive
+                     chunks agree; after a re-plan the target fades from the old to the new chunk (--blend).
   control (100 Hz) : target = chunk interpolated at (now - time of the observation) -> the inference
                      latency is skipped automatically. Same P-controller + acceleration limits as the
                      teleop (kp_lin 3, kp_rot 2), but lower speed limits (--max-lin-vel, --max-ang-vel).
@@ -85,7 +87,7 @@ def make_pose(stamp, p, q, frame='base_link'):
 class Policy:
     """Loads a checkpoint exactly like training/eval_offline.py and predicts action chunks."""
 
-    def __init__(self, run, checkpoint, task):
+    def __init__(self, run, checkpoint, task, noise_seed=0):
         from lerobot.configs.policies import PreTrainedConfig
         from lerobot.policies.factory import get_policy_class, make_pre_post_processors
         from lerobot.processor.rename_processor import rename_batch_keys
@@ -110,6 +112,14 @@ class Policy:
         self.policy.to(self.device).eval()
         self.pre, self.post = make_pre_post_processors(self.policy.config, pretrained_path=self.ckpt)
         self.policy.reset()
+        # Fixed start noise for flow matching: every prediction starts from the same noise, so consecutive
+        # chunks only differ where the images / state differ (random noise: ~14 mm target jump per
+        # re-plan, fixed: ~5 mm, measured on peg_v2 held-out episodes). noise_seed < 0 = new noise each time.
+        self.noise = None
+        if noise_seed >= 0:
+            c = self.policy.config
+            g = torch.Generator().manual_seed(noise_seed)
+            self.noise = torch.randn((1, c.chunk_size, c.max_action_dim), generator=g).to(self.device)
 
     def predict(self, images, state):
         """images: {'wrist': HxWx3 uint8 RGB, 'global': ...}, state: (14,) -> chunk (N, 8) float64."""
@@ -119,7 +129,7 @@ class Policy:
         batch['task'] = [self.task]
         batch = self.pre(self.rename_batch_keys(batch, self.rename_map))
         with torch.no_grad():
-            chunk = self.policy.predict_action_chunk(batch)
+            chunk = self.policy.predict_action_chunk(batch, noise=self.noise)
         chunk = self.post(chunk)
         chunk = chunk[0] if chunk.ndim == 3 else chunk
         return chunk.float().cpu().numpy().astype(np.float64)
@@ -144,6 +154,23 @@ class FK:
         self.pin.framesForwardKinematics(self.model, self.data, q)
         T = self.data.oMf[self.base].inverse() * self.data.oMf[self.tool]
         return np.array(T.translation), Rotation.from_matrix(T.rotation)
+
+
+def chunk_target(ch, now, fps):
+    """Target (position, Rotation, gripper) of a chunk at time `now` (chunk clock starts at ch['t_obs'])."""
+    t = float(np.clip(now - ch['t_obs'], 0.0, ch['times'][-1]))
+    i = min(int(t * fps), len(ch['times']) - 2)
+    a = (t - ch['times'][i]) * fps
+    p = (1 - a) * ch['pos'][i] + a * ch['pos'][i + 1]
+    g = (1 - a) * ch['grip'][i] + a * ch['grip'][i + 1]
+    return p, ch['slerp']([t])[0], g
+
+
+def blend_targets(old, new, w):
+    """w = 0 -> old target, w = 1 -> new target (position / gripper linear, rotation slerp)."""
+    (p0, R0, g0), (p1, R1, g1) = old, new
+    R = Slerp([0.0, 1.0], Rotation.concatenate([R0, R1]))([w])[0]
+    return (1 - w) * p0 + w * p1, R, (1 - w) * g0 + w * g1
 
 
 # ------------------------------------------------------------------------------------------ node
@@ -296,9 +323,16 @@ class PolicyRunner(Node):
             return
         quats = chunk[:, 3:7] / np.linalg.norm(chunk[:, 3:7], axis=1, keepdims=True)
         times = np.arange(len(chunk)) / self.pol.fps
+        new = {'t_obs': t_obs, 'times': times, 'pos': chunk[:, :3],
+               'slerp': Slerp(times, Rotation.from_quat(quats)), 'grip': chunk[:, 7],
+               't_switch': time.monotonic(), 'prev': None}
         with self.lock:
-            self.chunk = {'t_obs': t_obs, 'times': times, 'pos': chunk[:, :3],
-                          'slerp': Slerp(times, Rotation.from_quat(quats)), 'grip': chunk[:, 7]}
+            old = self.chunk
+            if old is not None and self.a.blend > 0:
+                # fade from the old chunk to the new one over --blend seconds (no target step at re-plan);
+                # if the old chunk is itself still fading in, target_of() follows that fade as the start
+                new['prev'] = old
+            self.chunk = new
         path = PathMsg()
         path.header.stamp, path.header.frame_id = self.get_clock().now().to_msg(), 'base_link'
         path.poses = [make_pose(path.header.stamp, c[:3], q) for c, q in zip(chunk, quats)]
@@ -338,12 +372,19 @@ class PolicyRunner(Node):
             ch = self.chunk
         if ch is None:
             return None
-        t = float(np.clip(time.monotonic() - ch['t_obs'], 0.0, ch['times'][-1]))
-        i = min(int(t * self.pol.fps), len(ch['times']) - 2)
-        a = (t - ch['times'][i]) * self.pol.fps
-        p = (1 - a) * ch['pos'][i] + a * ch['pos'][i + 1]
-        g = (1 - a) * ch['grip'][i] + a * ch['grip'][i + 1]
-        return p, ch['slerp']([t])[0], g
+        return self.target_of(ch, time.monotonic())
+
+    def target_of(self, ch, now):
+        """Target of a chunk, faded in from the previous chunk during the first --blend seconds."""
+        tg = chunk_target(ch, now, self.pol.fps)
+        if ch['prev'] is None or self.a.blend <= 0:
+            return tg
+        w = (now - ch['t_switch']) / self.a.blend
+        if w >= 1.0:
+            ch['prev'] = None                             # blend finished, drop the old chunk
+            return tg
+        w = 0.5 - 0.5 * math.cos(math.pi * max(w, 0.0))   # smooth start and end of the fade
+        return blend_targets(self.target_of(ch['prev'], now), tg, w)
 
     def control(self):
         if self.home.busy:
@@ -439,11 +480,17 @@ def main():
     ap.add_argument('--box-margin', type=float, default=0.03,
                     help='[m] workspace = training action box + this margin (z never below training min)')
     ap.add_argument('--max-time', type=float, default=90.0, help='[s] pause after this long')
+    ap.add_argument('--noise-seed', type=int, default=0,
+                    help='fixed flow-matching start noise (same for every chunk); -1 = new random noise each time')
+    ap.add_argument('--blend', type=float, default=0.25,
+                    help='[s] fade from the old to the new chunk after a re-plan; 0 = switch at once')
     a = ap.parse_args()
 
     print('loading policy ...', flush=True)
-    pol = Policy(a.run, a.checkpoint, a.task)
+    pol = Policy(a.run, a.checkpoint, a.task, a.noise_seed)
     print(f'checkpoint {pol.ckpt}\ntask       "{pol.task}"   fps {pol.fps}   device {pol.device}')
+    print(f'noise      {"fixed (seed " + str(a.noise_seed) + ")" if a.noise_seed >= 0 else "random each chunk"}'
+          f'   blend {a.blend:.2f} s   re-plan every {a.exec_steps} actions')
 
     rclpy.init()
     node = PolicyRunner(a, pol)
