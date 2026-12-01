@@ -5,6 +5,15 @@ ROS 2 **Jazzy** + **ros2_kortex**. A **Force Dimension Omega.7** haptic device t
 camera records demonstrations, and the recordings are converted to the **LeRobot** format
 for training **ACT** (or other) policies.
 
+### Demo: teleoperated peg-in-hole demonstration
+
+[![Teleoperated peg-in-hole demonstration](docs/media/teleop_demo.webp)](docs/media/teleop_demo.mp4)
+
+*33 s, real time (plays automatically; full-resolution video: [`docs/media/teleop_demo.mp4`](docs/media/teleop_demo.mp4)).
+(a) the operator moves the Omega.7 haptic device, (b) the Kinova Gen3 Lite follows and inserts the peg into the
+hole, (c) global camera and (d) wrist camera: the two camera views that are recorded for the dataset,
+with the task instruction "insert the peg into the hole".*
+
 ---
 
 ## Contents
