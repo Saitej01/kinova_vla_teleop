@@ -23,6 +23,7 @@ for training **ACT** (or other) policies.
 13. [Known limitations](#13-known-limitations)
 14. [Troubleshooting](#14-troubleshooting)
 15. [Training SmolVLA](#15-training-smolvla)
+16. [Verifying a trained policy (offline + robot)](#16-verifying-a-trained-policy-offline--robot)
 
 ---
 
@@ -397,11 +398,18 @@ reset scene → press s (T4) → SPACE (T3) to engage
 → perform the task (clutch on/off as needed) → SPACE to disengage → press e (success), f (fail) or d (discard)
 → press h (T4): robot goes home → wait for "home: done" → next episode
 ```
+- **Start the bag first.** `episode_manager` only publishes the episode state; only `ros2 bag record` saves data.
+  If no recorder is running, `episode_manager` prints `WARNING: ros2 bag record is NOT running` (at start, on `s`,
+  and every 3 s during an episode). Those episodes are lost; press `d`, start the bag, and redo them.
 - **Keep recording continuously.** Don't stop the recorder between episodes; episodes are cut later using `/episode/status`.
 - **Clutch freely.** Frames with the clutch off are removed automatically during conversion.
 - An episode that never gets `e`/`f`/`d` is skipped by the converter.
 - **`f` vs `d`:** `f` = an honest attempt that failed (useful failure data, kept separately); `d` = a take you
   want to throw away (operator mistake, robot fault, wrong start). `d` episodes are never converted.
+- **Wrong key pressed?** The bag cannot be edited; add a correction file to the session folder instead,
+  e.g. `~/vla_data/session_XXXX/episode_labels.json` with `{"11": "fail"}` (episode number from
+  `tools/check_session.py`; labels `success` / `fail` / `discard`). The converter and `check_session.py` use it.
+  Do this **before** converting the session; already converted episodes must be removed from the dataset.
 
 ### 8.4 Where the data goes
 ```
@@ -680,32 +688,115 @@ Measured on the RTX 5060 Ti (16 GB), batch 16: **4.6 GB GPU memory, ~2.6 steps/s
 Measured on the RTX 3060 (12 GB), batch 16: **~5.6 GB GPU memory, ~1.44 steps/s → 20000 steps ≈ 3.9 h.**
 Loss in the log should fall steadily (smoke test: 1.7 → 0.18 in 200 steps).
 
-**3. Evaluate offline**
+**3. Verify the model:** offline first, then on the robot. See [§16](#16-verifying-a-trained-policy-offline--robot).
+
+**Data:** the SmolVLA authors found 25 episodes not enough and used 50 (5 start positions × 10).
+Vary peg / block positions, keep cameras, lighting and start pose fixed (§8).
+
+---
+
+## 16. Verifying a trained policy (offline + robot)
+
+Two stages, always in this order:
+
+| Stage | Needs the robot? | Answers | Time |
+|---|---|---|---|
+| **A. Offline evaluation** | no | Does the model predict the operator's motion on episodes it never saw? | ~5 min |
+| **B. Robot test** (dry run, then real runs) | yes | Does it actually insert the peg, how often, how fast? | ~1 h for 10 runs |
+
+Passing A is necessary but not enough: only B tells you if the policy works. Skip B only if A already fails.
+
+### 16.1 Offline evaluation (no robot)
+
+**Run it** (`lerobot` conda env python; the run folder from §15):
 ```bash
-~/miniconda3/envs/lerobot/bin/python training/eval_offline.py ~/vla_data/runs/peg_v1
+cd ~/kinova_vla_teleop
+~/miniconda3/envs/lerobot/bin/python training/eval_offline.py ~/vla_data/runs/peg_v2
 ```
-- Uses the held-out episodes (or `--episodes 47 48 49`), checkpoint `last` (or `--checkpoint 010000`).
-- Writes `~/vla_data/runs/peg_v1/eval_offline/<checkpoint>/`: `summary.txt`, `samples.csv`, one plot per episode.
-- `summary.txt` compares the model with a **stand-still baseline** (predicting the robot stays where it is).
-  The model is only useful if its error is clearly lower, especially at horizons 1–10.
-- Evaluating on training episodes only shows that training worked, not that the model generalises.
+- **Episodes:** by default the **held-out** episodes (the last 10 % of the dataset that training never saw,
+  `EVAL_SPLIT`). The terminal prints which, e.g. `held-out (eval_split 0.1): [108, ..., 119]`.
+- **Checkpoint:** `last` by default. Another one: `--checkpoint 020000`.
+- **Results:** `~/vla_data/runs/peg_v2/eval_offline/<checkpoint>/`
+  - `summary.txt`: the error table (also printed in the terminal);
+  - `episode_XXX.png`: real vs predicted x / y / z / gripper for each episode;
+  - `samples.csv`: every prediction, for your own analysis.
 
-**4. Test on the robot** (`training/run_policy.sh`)
+**What it does:** for every 5th frame of each episode the model gets the recorded cameras + state + task,
+predicts its 50-action chunk, and the chunk is compared with what the operator really did in the next 50 frames.
 
-Runs the policy closed loop: latest wrist + global image + state → SmolVLA → chunk of 50 target poses
-(+ gripper) → the **same P-controller as the teleop** (twist control), with lower speed limits. A new chunk is
-predicted every 10 actions (0.5 s); inference takes ~0.3–0.4 s on the RTX 3060 and is skipped automatically
-(the chunk is followed at its own clock, starting from the time the images were taken).
+**Reading the table** (example: peg_v2 on its 12 held-out episodes):
+```
+ horizon     | pos err mm rot err deg grip err | stand-still: pos mm rot deg
+   1 (0.05s) |       17.2        3.72    0.036 |                20.5    4.27
+  10 (0.50s) |       26.0        4.93    0.040 |                36.9    6.47
+  50 (2.50s) |       43.5        7.77    0.088 |                76.1   10.16
+     all     |       32.1        6.03    0.060 |                53.1    8.10
+```
+- **horizon:** how far into the future the prediction is. On the robot a new chunk is predicted every 0.5 s,
+  so **horizons 1–10 matter most**.
+- **stand-still baseline:** the error of a "model" that always says *the robot stays where it is*.
+  **The model must be clearly below it**, otherwise it has not learned the task.
+- **pos / rot / grip err:** mean distance between predicted and real gripper position [mm], rotation [deg] and
+  gripper opening [rad].
 
-Setup: T1 robot launch as for recording (§6). **Do not run `omega_twist_teleop`** (it also publishes twist
-commands; the script refuses to start while another publisher exists). Optional: recorder + `/policy/*` topics.
+| Result | Meaning | Next |
+|---|---|---|
+| model clearly below baseline (e.g. 26 vs 37 mm at 0.5 s) | learned the task | go to the robot test |
+| model ≈ baseline | predicts "stay put" | more / more varied data, more steps, check the dataset (§15) |
+| low error on training episodes, high on held-out | memorised, does not generalise | more data with more varied positions |
+
+**Comparing two models (e.g. peg_v1 vs peg_v2):** evaluate both on **the same episodes**, preferably ones neither
+was trained on (the new model's held-out episodes are new for the old model too):
 ```bash
-# a) dry run: the model runs on the live cameras, robot does NOT move. Watch /policy/target_pose and
-#    /policy/chunk (nav_msgs/Path) in RViz, move the peg / hole by hand and see if the targets follow
-training/run_policy.sh ~/vla_data/runs/peg_v1 --dry-run
-# b) real run (defaults: 0.05 m/s, 0.3 rad/s)
-training/run_policy.sh ~/vla_data/runs/peg_v1
+~/miniconda3/envs/lerobot/bin/python training/eval_offline.py ~/vla_data/runs/peg_v1 \
+    --dataset ~/vla_data/lerobot_datasets/peg_in_hole \
+    --episodes 108 109 110 111 112 113 114 115 116 117 118 119 \
+    --out ~/vla_data/runs/peg_v1/eval_offline/on_v2_heldout
 ```
+Result for these 12 episodes: peg_v1 32.2 mm / peg_v2 26.0 mm at 0.5 s; overall 41.5 / 32.1 mm.
+
+**Other checks:**
+- **Which checkpoint is best?** Run with `--checkpoint 010000`, `020000`, ... and compare the `all` row. If an
+  earlier one is as good, the later steps did not help (peg_v1: 10000 ≈ 20000 steps).
+- **Did training itself work?** `--episodes 0 1 2` (training episodes) should give a much lower error than the
+  held-out ones. That only shows the model fitted the data, not that it generalises.
+- **Plots:** open a few `episode_XXX.png`. The predicted curves should follow the real ones, especially the z
+  drop at the insertion and the gripper close / open.
+
+### 16.2 Robot test (`training/run_policy.sh`)
+
+**How it works:** closed loop, like a human teleoperator: latest wrist + global image + state → SmolVLA →
+chunk of 50 target poses (+ gripper) → the **same P-controller as the teleop** (twist control), with lower speed
+limits. A new chunk is predicted every 10 actions (0.5 s); inference takes ~0.3–0.4 s on the RTX 3060 and is
+skipped automatically (the chunk is followed from the time the images were taken).
+
+**Setup**
+1. T1: robot launch as for recording (§6), cameras running.
+2. **Do not run `omega_twist_teleop`.** It also publishes twist commands; the script refuses to start while
+   another publisher exists. `episode_manager` is not needed either (the script has its own home key).
+3. Scene as in the training data: same camera positions, lighting, peg, hole block; robot at home (`h`).
+4. **E-stop in reach.**
+
+**Step 1: dry run (robot does NOT move)**
+```bash
+training/run_policy.sh ~/vla_data/runs/peg_v2 --dry-run
+```
+Press `SPACE`. The model runs on the live cameras and publishes its targets but no twist is sent.
+- In RViz add `/policy/target_pose` (Pose) and `/policy/chunk` (Path, the 2.5 s plan).
+- The plan should point from the gripper towards the peg / hole. Move the peg or the block by hand: the plan
+  should follow it.
+- The status line every second shows `inference ... ms` (should be ~300–400) and `target ... mm away`.
+- Plan points somewhere random or jumps around → do not do the real run; go back to 16.1 / more data.
+
+**Step 2: real run**
+```bash
+# first runs: slow (defaults 0.05 m/s, 0.3 rad/s, 90 s)
+training/run_policy.sh ~/vla_data/runs/peg_v2
+# after a few good runs: faster, closer to the teleop speed (teleop: 0.15 m/s, 0.5 rad/s)
+training/run_policy.sh ~/vla_data/runs/peg_v2 --max-lin-vel 0.10 --max-ang-vel 0.4 --max-time 150
+```
+The script starts **paused**. `SPACE` starts; watch the robot with a hand on the e-stop.
+
 | Key | Action |
 |---|---|
 | `SPACE` | start / pause (pause = zero twist, arm holds its pose) |
@@ -715,14 +806,38 @@ training/run_policy.sh ~/vla_data/runs/peg_v1
 | `q` | quit (zero twist sent) |
 
 Safety built in: starts paused; pauses itself on stale camera / joint data (> 0.3 s), a target more than
-`--abort-dist` (0.15 m) away, `--max-time` (90 s), or when `twist_controller` is not active at start. Targets
-are clipped to the training workspace box (`meta/stats.json` action min/max + 3 cm, never below the lowest
-training z) and to 5 cm from the current pose (`--max-target-dist`). **Keep the e-stop in reach.**
+`--abort-dist` (0.15 m) away, after `--max-time` seconds, or when `twist_controller` is not active at start.
+Targets are clipped to the training workspace box (`meta/stats.json` action min/max + 3 cm, never below the
+lowest training z) and to 5 cm from the current pose (`--max-target-dist`).
 
-Options: `--checkpoint 010000`, `--task "..."`, `--max-lin-vel 0.08` (teleop: 0.15), `--max-ang-vel`,
-`--exec-steps` (actions per chunk before re-planning), `--max-time`, `--box-margin`, `--abort-dist`.
-Start slow; raise the speed only after a few good runs. Tested with a replayed session (dry run): the policy
-targets were a median 7 mm from where the operator's robot was 0.25 s later.
+**Step 3: test protocol (the number you report)**
 
-**Data:** the SmolVLA authors found 25 episodes not enough and used 50 (5 start positions × 10).
-Vary peg / block positions, keep cameras, lighting and start pose fixed (§8).
+Do **10 trials** per model / setting, each one the same way:
+1. `h` → robot home, wait for `home: done`. Put the peg (and block) in a position **from the training range**;
+   use the same set of positions for every model you compare. Note which position.
+2. `SPACE` → start. Read the time from the status line (`run 42.3s | ...`).
+3. Stop with `SPACE` when the peg is inserted (**success**), or when it is clearly stuck, keeps retrying
+   without progress, collides, or hits `--max-time` (**fail**). Note the time and what went wrong.
+4. `h` → home, next trial.
+
+Write the results in a table:
+
+| Trial | Model | Peg / hole position | Result | Time [s] | Notes |
+|---|---|---|---|---|---|
+| 1 | peg_v2 | pos 1 (left) | success | 48 | small correction above hole |
+| 2 | peg_v2 | pos 2 (centre) | fail | 90 | missed grasp, gripper closed early |
+| ... | | | | | |
+
+Report: **success rate** (e.g. 7 / 10), **mean time of the successful trials**, and the most common failure.
+Compare with the teleop time for the same task (episode length from the dataset) and with the previous model.
+
+**What to try when it fails**
+
+| Symptom | Try |
+|---|---|
+| right path but very slow | `--max-lin-vel 0.10 --max-ang-vel 0.4` (up to teleop 0.15 / 0.5) |
+| reaches `--max-time` while still making progress | `--max-time 150` |
+| hesitates / oscillates above the hole | `--exec-steps 5` (re-plan more often) or `r` to re-plan |
+| pauses with "target ... away" | model unsure about the scene: check camera positions / lighting vs training |
+| fails only at some positions | record more episodes at those positions, retrain |
+| an older checkpoint behaves better | `--checkpoint 020000` |

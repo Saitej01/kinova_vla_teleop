@@ -14,6 +14,7 @@ What it does per bag:
   1. Splits episodes using /episode/status (s ... e/f/d in episode_manager).
      Only 'success' episodes are kept (add --include-fail to keep failures).
      'discard' (key d) episodes are always skipped.
+     Wrong key pressed? Put <session>/episode_labels.json, e.g. {"11": "fail"}, to correct labels.
   2. Builds a fixed-rate frame clock (--fps) over each episode.
   3. Drops frames where the clutch is off (/teleop/engaged == False): removes the idle
      start/end and the pauses while the Omega is repositioned.
@@ -196,14 +197,36 @@ def read_bag(path):
     return {k: v.finish() for k, v in s.items()}
 
 
-def find_episodes(status):
-    """[(start, end, result, instruction)] from /episode/status state changes."""
+LABELS_FILE = 'episode_labels.json'   # in a session folder: corrections, e.g. {"11": "fail"}
+LABELS = ('success', 'fail', 'discard')
+
+
+def load_labels(bag):
+    """Label corrections for a session: {episode number: 'success' | 'fail' | 'discard'}."""
+    f = Path(bag).expanduser() / LABELS_FILE
+    if not f.exists():
+        return {}
+    fixes = {int(k): v for k, v in json.loads(f.read_text()).items()}
+    bad = {k: v for k, v in fixes.items() if v not in LABELS}
+    if bad:
+        raise SystemExit(f'{f}: unknown labels {bad} (use {LABELS})')
+    return fixes
+
+
+def find_episodes(status, fixes=None):
+    """[(start, end, result, instruction)] from /episode/status state changes.
+    fixes: {episode number: label} from episode_labels.json overrides the recorded result."""
+    fixes = fixes or {}
     eps, cur = [], None
     for t, st in zip(status.t, status.v):
         if st['state'] == 'recording' and (cur is None or cur['ep'] != st['episode']):
             cur = {'ep': st['episode'], 'start': t, 'instr': st['instruction']}
-        elif st['state'] in ('success', 'fail', 'discard') and cur and cur['ep'] == st['episode']:
-            eps.append((cur['start'], t, st['state'], cur['instr'] or st['instruction']))
+        elif st['state'] in LABELS and cur and cur['ep'] == st['episode']:
+            result = st['state']
+            if cur['ep'] in fixes and fixes[cur['ep']] != result:
+                print(f'  episode {cur["ep"]}: recorded "{result}" -> "{fixes[cur["ep"]]}" ({LABELS_FILE})')
+                result = fixes[cur['ep']]
+            eps.append((cur['start'], t, result, cur['instr'] or st['instruction']))
             cur = None
     if cur:
         print(f'  warning: episode {cur["ep"]} never ended (no e/f) -> skipped')
@@ -390,7 +413,7 @@ def main():
                 raise SystemExit('  no /robot_description in this bag: use --state-mode latest')
             fk = EeFK(d['urdf'].v[0])
         t0 = d['img_' + cams[0]].t[0]
-        for start, end, result, instr in find_episodes(d['status']):
+        for start, end, result, instr in find_episodes(d['status'], load_labels(bag)):
             task = args.task or instr or 'peg in hole'
             tag = f'  episode {start - t0:7.1f}-{end - t0:7.1f} s [{result}]'
             if result == 'discard':

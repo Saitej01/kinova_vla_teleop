@@ -49,6 +49,13 @@ def main():
             eng_segs.append((eng_start, dur))
 
     print(f'{path}\nduration {dur / 60:.1f} min\n')
+    # label corrections (same file the converter uses): <session>/episode_labels.json, e.g. {"11": "fail"}
+    fixes_file = path / 'episode_labels.json'
+    fixes = {int(k): v for k, v in json.loads(fixes_file.read_text()).items()} if fixes_file.exists() else {}
+    for i, (s, ep, st, ins) in enumerate(eps):
+        if st in ('success', 'fail', 'discard') and ep in fixes and fixes[ep] != st:
+            eps[i] = (s, ep, fixes[ep], ins + f'   (recorded "{st}", corrected in episode_labels.json)')
+
     print('Episode state changes (episode_manager):')
     for s, ep, st, ins in eps:
         print(f'  {s:8.1f}s  episode {ep:3d}  {st:9s} "{ins}"')
